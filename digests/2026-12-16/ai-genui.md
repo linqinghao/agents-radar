@@ -1,6 +1,6 @@
 # 生成式 UI 生态日报 2026-12-16
 
-> Issues: 62 | PRs: 98 | 覆盖项目: 4 个 | 生成时间: 2026-12-15 18:55 UTC
+> Issues: 47 | PRs: 138 | 覆盖项目: 4 个 | 生成时间: 2026-12-16 11:22 UTC
 
 - [a2ui](https://github.com/a2ui-project/a2ui)
 - [OpenUI](https://github.com/thesysdev/openui)
@@ -13,112 +13,106 @@
 
 # 生成式 UI 生态横向对比分析报告
 
-**数据日期：** 2026-12-16 ｜ **覆盖项目：** a2ui · OpenUI · json-render · CopilotKit ｜ **数据窗口：** 各项目过去 24 小时
+**数据窗口**：2026-12-16 过去 24 小时 ｜ **覆盖项目**：a2ui、OpenUI、json-render、CopilotKit
 
 ---
 
-## 1. 生态全景
+## 一、生态全景
 
-生成式 UI 生态已整体从概念验证期进入**“规范化 + 生产化”双轨阶段**：背靠 Google 的 a2ui 正集中收敛 v1.0 规范一致性，商业化最成熟的 CopilotKit 在 2.0.0 发布前重构文档栈并深化企业能力，OpenUI 以 patch 级快节奏打磨智能体前端 DX，json-render 则以“一份 JSON、八端渲染”的引擎形态卡位 MCP 工具链。四个项目单日合计 160 条 Issue/PR 动态、无崩溃/回归级事故，问题全部集中在正确性、一致性与可观测性——这是生态从“能跑通”迈向“可托付生产”的典型信号。同时项目间竞合关系开始显性化：CopilotKit 主动部署 A2UI Playground 承接 a2ui 发布带来的外部流量，**协议层与应用层的分工结构正在成形**。
+生成式 UI 赛道整体处于**从演示走向生产的关键转折期**。四项目同日合计 185 条动态更新（47 条 Issue + 138 条 PR），其中三个项目处于发布前夜——a2ui v1.0 规范收官、json-render 0.25.x 酝酿、OpenUI 版本打包 PR 已开启——CopilotKit 则当日完成安全发版并推进 2.0 整合。三条主线贯穿全生态：**对 LLM 不完美输出的容错与诊断、对生成内容的安全沙箱化、对开放互操作协议（A2UI）的靠拢**。外部信号（Bloomberg 生产背书、LangChain 官方迁移通报、Lynx 渲染器跟进 v1.0）表明该领域已进入真实生产负载验证阶段，头部项目的外部贡献量普遍超过维护者评审吞吐。
 
 ---
 
-## 2. 各项目活跃度对比
+## 二、各项目活跃度对比
 
-| 项目 | Issue 新开/活跃 | Issue 关闭 | PR 待合并 | PR 合并/关闭 | 版本发布 | 单日动态总量 |
+| 项目 | Issue 更新 | 关闭 / 新开 | Issue 净变化 | PR 更新 | 待合并 PR | Release |
 |---|---|---|---|---|---|---|
-| **a2ui** | 39 | 3 | 46 | 4 | 0 | **92** |
-| **CopilotKit** | 3 | 0 | 16 | **5** | 0（2.0.0 WIP） | 24 |
-| **OpenUI** | 12 | 0 | 7 | 3 | **3**（全 patch） | 22 |
-| **json-render** | 5 | 0 | 17 | **0** | 0 | 22 |
-| **合计** | 59 | 3 | 86 | 12 | 3 | 160 |
+| **a2ui** | 22 条 | 16 / 6 | **净 -10** | 50 条（合并/关闭 10） | 40 | 0 |
+| **json-render** | 9 条 | 3 / 0 | **净 -3** | 39 条（合并/关闭 24） | 15 | 0（0.25.x 酝酿中） |
+| **CopilotKit** | 6 条 | 0 / 6 | 净 +6 | 32 条（合并/关闭 10） | 22 | **1（v1.93.0）** |
+| **OpenUI** | 10 条 | 0 / 10 | 净 +10 | 17 条（合并/关闭 5） | 12 | 0（#1992 打包 PR 在途） |
 
-**关键解读：**
-
-- **a2ui 动态量约为其余三者总和的 1.35 倍**，但峰值源于 gspencergoog 规范审计批次的集中释放（约 16 条 spec Issue + 总修复 PR #4798），属“攻坚型峰值”而非常态基线。
-- **OpenUI 是唯一有发布行为的项目**（3 个 patch、0 破坏性变更）；CopilotKit 合并数最高（5 条），但 2.0.0 发布 PR 已 WIP 约 6 周，被文档栈重构阻塞。
-- **json-render 呈“高输入、零输出”**：17 条 PR 全部待合并，含 CVE 修复在内的成果全部滞留在评审队列。
-- 全生态合计 **86 条 PR 待审 vs 12 条合并**，评审吞吐偏紧是四项目共性约束。
+**关键观察**：
+- **活跃度分化为两种模式**：a2ui（关闭/新开 2.7:1）与 json-render 呈“净去积压”的收敛型活跃；OpenUI 与 CopilotKit 呈“净增债”的扩张型活跃（当日 Issue 关闭数均为 0）。
+- **89 个待合并 PR** 分布在四个项目（40/22/15/12），评审吞吐是全生态共性瓶颈。
+- 三个项目逼近发布节点，CopilotKit 已当日发版——未来 1–2 周是集中观察窗口。
 
 ---
 
-## 3. 共同关注的功能方向
+## 三、共同关注的功能方向
 
-**① AI 智能体工具调用与 MCP 兼容性**（四项目全部涉及）
-- OpenUI #1866：MCP image/audio/resource 类工具结果被静默提取为 null，8 天无修复；
-- json-render #576–#578：JSON 字符串化 spec 被拒、union 校验错误坍缩为 "Invalid input"、递归 `$ref` 环致 Gemini/OpenAI 工具调用超限；
-- CopilotKit #8794/#8811：AG-UI/LangGraph 链路的并发竞态与流提前关闭；
-- a2ui #4772/#4774/#4782：wire 协议中 FunctionCall schema 与错误契约的统一。
+**1. A2UI 协议互操作**（跨项目信号最强）
+- a2ui：v1.0 规范偏差批量收官（13 条 spec Issue 以 1–2 天周期闭环）
+- CopilotKit：#8828 standardUI 与 A2UI 1.0 basic catalog 兼容缺口，官方 43 个示例中 36 个受影响——上层框架已在消费该协议
+- 诉求本质：渲染层可替换、组件目录遵循开放协议
 
-**② 流式渲染与状态一致性**（a2ui、CopilotKit）
-- a2ui：流式愈合组件与 `RendererState` 脱节（#4812，当日修复）、拒绝回退（#4813）、重连/迟到加入的状态重建 API（#4620，7 评论 P1）；
-- CopilotKit：LangGraph 流在服务端仍运行时提前关闭，`RUN_FINISHED` 早于最终状态（#8811）。
+**2. LLM 输出容错与可诊断性**
+- OpenUI：#1978（注释中一个撇号吞掉整个回复且无报错）、#1980（解析耗时指数增长）、#1967（类型校验回归）
+- json-render：#196（畸形行静默丢弃，积压 9 个月）、#420（onInvalid 钩子）、#611（有界修复器）
+- 诉求本质：**静默失败不可接受**，解析器必须容忍真实模型输出
 
-**③ AI 编码智能体成为第一类用户**（OpenUI、CopilotKit、a2ui）
-- OpenUI cli@0.6.5 检测 Claude Code/Codex/Cursor 自动放行 API Key（此前智能体侧失败尝试达三位数）；“智能体审阅页”项目 austere-axi 申请收录 ADOPTERS；
-- CopilotKit 维护 chatgpt-app-builder skill 文档与 `.claude` 架构文档；
-- a2ui 推进宏系统 DX 与示例体系（#4823/#4824）。
+**3. Prompt 与组件 Catalog 严格对齐**
+- json-render：#588（默认 prompt 诱导编造数据）、#271（全量 catalog 注入的 token 浪费）、#608/#612（catalog 派生 + 分区过滤）
+- a2ui：catalog skill 生态（#4830、#3261），面向 AI 编码代理
+- 诉求本质：反幻觉 + token 成本双驱动
 
-**④ 错误可观测性与反静默失败**（OpenUI、json-render、a2ui）
-- OpenUI 单日三例静默丢数据（#1978 撇号吞掉整条回复、#1962 引用标记连带删字、#1866），并发版以错误透传替代裸 500；
-- json-render #577 将校验错误展开为可操作信息、#605 建立错位属性警告机制；
-- a2ui #4772 统一 wire error 契约（错误码、surfaceId 互斥、空哨兵）。
+**4. 会话状态连续性**
+- a2ui：#4620 重连/迟到加入状态重建（全库最热，10 条评论、11 天无结论）
+- OpenUI：#1989 `@Each` 稳定 item ID（按位置匹配导致状态错位）
+- CopilotKit：#8837 chat/threads/memories 跨框架对齐
 
-**⑤ 安全与供应链加固**（CopilotKit、json-render、a2ui）
-- CopilotKit 主动合规：RFC 9116 security.txt、eval-webhook Cloudflare 来源锁定与请求体上限；
-- json-render：satori CVE-2026-94545 升级、tui peer 范围钉死密钥泄露版本（#562）；
-- a2ui：ReDoS 正则守卫 PR #4360 滞留 24 天。
+**5. 生成内容安全与沙箱**
+- CopilotKit：v1.93.0 widget sandbox CSP 收紧（**破坏性变更**）、Aikido critical 处置
+- json-render：Satori SVG 注入（#547）、tui secret 泄露（#562，3–6 天响应）
+- a2ui：URL 安全策略契约（#4102，待审 36 天）
 
-**⑥ 文档与版本迁移债务**（四项目全部出现）
-- a2ui v0.8→v1.0 后 README 失效、旧 MIME 残留，诉求 CI 防回归（#4805–#4811）；
-- CopilotKit 2.0 前堆叠式文档重构，v1→v2 出现能力视觉回归（#8820）；
-- json-render 构建断层 Issue #258 悬置 8.5 个月。
+**6. MCP 生态对接**
+- CopilotKit：MCP Apps host 迁入 core（#8821，2.0 关键重构）
+- OpenUI：#1866 MCP 工具结果 image/audio/resource 返回 null（阻塞 8 天无修复）
 
 ---
 
-## 4. 差异化定位分析
+## 四、差异化定位分析
 
 | 维度 | a2ui | OpenUI | json-render | CopilotKit |
 |---|---|---|---|---|
-| **生态定位** | 开放 UI 协议/规范 + 多语言参考实现 | 开箱即用的智能体前端产品栈 | JSON→UI 多端渲染引擎 | 商业化全栈 AI 副驾框架 |
-| **技术路线** | wire JSON Schema + catalog 治理 + conformance 测试；TS/Python/Dart/Swift 四端 SDK | react-ui / react-headless / cli / lang-core / channels 包体系，DX 优先 | 单 schema → 8 渲染器（React/Ink/Solid/Vue/Svelte/RN/PDF/Email）+ MCP 工具链 | React/Vue/Python SDK + Intelligence 运行时+ 多租户 Channels |
-| **目标用户** | 渲染器实现者、多语言生态团队 | 应用开发者、聊天产品团队 | 需一份 JSON 多端输出的 AI 应用团队 | 企业级产品团队（生产部署） |
-| **今日主线** | v1.0 一致性总修复（#4798/#4801） | 发布 3 patch + 当日 bug→fix 闭环 | 13 个修复 PR 堆积待审 | 2.0 前文档重构 + 安全合规合入 |
-| **扩张信号** | Delphi VCL 桌面渲染器、Foundation catalog v1 化 | Feishu channel 请求、ADOPTERS 收录 | Gemini/OpenAI 工具调用兼容 | A2UI Playground 生态卡位、Intelligence 集成 |
+| **核心定位** | Agent↔UI 协议规范 | 嵌入式对话 UI + 自有 DSL | 轻量 JSON 渲染库 + prompt 生成 | 全栈 Copilot 应用框架 |
+| **技术路线** | Spec-first：规范 + 四语言 SDK（Dart/Swift/TS/Python）+ conformance 套件 | OpenUI Lang 解析器 + React/Swift 渲染 + Cloud 服务 | Zod 类型系统 + React 渲染 + 流式解析修复 | 多框架运行时 + MCP Apps + HITL + channels |
+| **目标用户** | 需要跨端互操作的平台/企业团队（Bloomberg 已生产采用） | 将生成式 chat 嵌入宿主系统的开发团队 | 重视类型安全与 token 成本的 TypeScript 开发者 | 构建生产级 AI 助手的产品团队 |
+| **当前阶段** | v1.0 前收敛期 | 1.x 回归修复期 | 0.x → 生产级跃迁 | v1.93 稳定维护 + 2.0 架构整合 |
 
-**核心判断：** 四者生态位**互补大于竞争**——a2ui 提供协议互操作标准，OpenUI 与 CopilotKit 是应用层框架，json-render 是渲染基础设施。CopilotKit 部署 A2UI Playground、a2ui 生态支持 A2A 传输，显示协议层与应用层已开始互相借力，未来跨层组合（如 CopilotKit + a2ui 协议）值得持续观察。
-
----
-
-## 5. 社区热度与成熟度
-
-**热度排序（动态量 × 讨论深度）：** a2ui（92 条 + 7 评论级设计拉锯 #4620）> CopilotKit ≈ OpenUI > json-render。但 json-render 的 94% 动态来自单一贡献者，**热度不等于健康度**。
-
-**成熟度梯队：**
-
-| 梯队 | 项目 | 依据 |
-|---|---|---|
-| 商业成熟期 | CopilotKit | RFC 9116/security.txt、来源锁定等主动合规；发布列车治理；但外部贡献闭环周期约 53 天，流程偏重 |
-| 规范收敛期 | a2ui | 标签体系规范（P1/P2/组件/语言）、多例 24h bug→fix；但评审带宽集中于规范主线，正确性/安全类 PR 积压 3 周+ |
-| 快速迭代期 | OpenUI | 3 版本/日、当日 bug→fix 回路；但 issue 净流入 +12/0 关闭，lang-core 3 个高危解析器 bug（含静默丢数据与内存指数膨胀）无认领 |
-| 实验高风险期 | json-render | 0 合并吞吐、CVE 与密钥泄露修复滞留、8.5 个月构建 Issue、bus factor ≈ 1 |
-
-**协作模式差异：** OpenUI 呈最健康的双向回路（用户 shtefcs 单日 7 份高质量报告 → 社区成员当日提交 fix PR）；CopilotKit 出现“当天双修竞争”（#8817/#8818，待裁定）；a2ui 是规范作者主导攻坚 + 长尾贡献；json-render 是单人修复波 + 维护者评审缺位。
+四项目实际构成**协议层（a2ui）→ 库层→ 嵌入式框架层→ 产品框架层**的光谱，互补性大于竞争性：CopilotKit 对齐 A2UI 1.0 catalog、Lynx 独立实现 A2UI 渲染器，说明协议层价值正在被上层验证。风险侧差异明显：a2ui 的风险在内部评审吞吐，OpenUI 的风险在上游依赖断裂（LangGraph 事件流退役），json-render 在 peer 依赖锁死，CopilotKit 在 2.0 大重构的稳定性窗口。
 
 ---
 
-## 6. 值得关注的趋势信号
+## 五、社区热度与成熟度
 
-1. **互操作性正在成为资产。** a2ui 用 conformance/catalog 把“多实现可移植性”变成可验证承诺，CopilotKit 顺势卡位承接其流量。**参考价值：** 选型时优先评估 schema/协议稳定性与迁移成本，警惕深度绑定某一框架的私有 UI DSL。
-2. **编码智能体已是第一类 API 消费者。** OpenUI 专门为无 TTY 环境放行、智能体失败尝试曾达三位数，“审阅页式输出”成为典型落地场景。**参考价值：** CLI、鉴权与错误信息需为智能体优化（可解析、无交互依赖）；文档即智能体的接口。
-3. **流式 + 状态重建是生产化的分水岭。** 重连、迟到加入、愈合、拒绝回退、并发序列化问题只在真实部署中暴露（a2ui #4620/#4812、CopilotKit #8794/#8811）。**参考价值：** 将“弱网/多端下渲染器状态能否重建”列为任何方案的硬性验收项。
-4. **静默失败是 AI UI 可信度的头号敌人。** 四项目不约而同补建错误透传与可操作校验信息。**参考价值：** 把“模型输出非法时的行为”当一等公民设计——失败必须可见、可诊断。
-5. **部署面从 Web 聊天向企业 IM 与原生桌面扩张。** OpenUI 五大 IM 渠道 + Feishu 请求、CopilotKit 多租户 Channels、a2ui 的 Delphi/C++Builder VCL 渲染器。**参考价值：** 企业 IM 与桌面场景是下一波落地主战场，渠道适配能力应纳入选型。
-6. **健康度要看合并吞吐、贡献分布与安全响应时效，而非动态量。** json-render 修复了 CVE 但未合并即未发布；四项目合计 86 待审 vs 12 合并；安全执行从主动合规（CopilotKit）到滞留 3 周（a2ui）分层明显。**参考价值：** 引入依赖前检查其合并率、贡献者集中度与 CVE 响应时效——这比 star 数更能预测项目可持续性。
+**热度排名（按当日更新量）**：a2ui（72 条）> json-render（48 条）> CopilotKit（38 条）> OpenUI（27 条），四者均处高位。
+
+- **参与广度**：四项目活跃贡献者均达 10 人量级，外部贡献均过半——OpenUI 6 个 Bug 中 4 个当日收到社区修复 PR；json-render 当日关闭 PR 来自 ≥10 位贡献者；CopilotKit 有 Angular 专家 manfredsteyer 深度测试。
+- **响应速度**：CopilotKit 最快（#8816 报告→修复关闭 <24h）；json-render 次之（幻觉报告→PR 2 天、安全响应 3–6 天）；a2ui 规范类 1–2 天闭环但 P1 特性讨论 11 天未收敛；OpenUI 社区响应快、维护者合并滞后。
+- **成熟度分层**：CopilotKit 产品成熟度最高（稳定发版 + v1/v2 双线同步）；a2ui 规范成熟度最高（spec 债清零 + conformance 对齐）；json-render 处于质量跃迁期（月级积压批量终结）；OpenUI 处于最快迭代期但背负 1.x 回归债。
+- **共性瓶颈**：评审带宽。外部贡献增速普遍超过维护吞吐——OpenUI 四个当日修复 PR 零合并、json-render 需人工指定 8 个耦合 PR 的合并顺序，是社区繁荣的“成长烦恼”型风险。
 
 ---
 
-*方法说明：本报告基于四项目 2026-12-16 单日 GitHub 动态快照，横向结论受单日窗口局限；a2ui 的动态峰值含规范审计批次集中释放因素，跨项目对比时应予折算考虑。*
+## 六、值得关注的趋势信号
+
+1. **协议互操作正在成型（“A2UI 效应”）**：协议定义方收官 v1.0、产品框架对齐其 catalog、独立渲染器跟进——生态分层初步确立。*参考：选型时评估渲染层可替换性与协议开放性；跨项目集成注意协议版本协商陷阱（如 a2ui #4697 v0.9/v1.0 协商失败）。*
+
+2. **静默失败成为第一痛点**：OpenUI 与 json-render 的用户均以“无错误信号”为最尖锐反馈，容错流水线 + 显式诊断正从加分项变为基线能力。*参考：为生成管道引入可观测性与有界修复，勿假设模型输出“纯程序”。*
+
+3. **Prompt 生成生产化**：catalog 派生、移除“发明数据”指令、按需过滤组件，同时开发链路本身 AI 化（a2ui skill 文档、CopilotKit 多 PR 由 Claude Code 辅助生成）。*参考：运行时控幻觉与 token 成本，开发时投资 AI 可读文档。*
+
+4. **安全默认值进入收紧周期**：CopilotKit sandbox CSP 收紧已构成破坏性变更，三项目同期处理安全 Issue。*参考：升级前必查 sandbox/CSP 变更与迁移指引。*
+
+5. **状态连续性需求浮出水面**：断线重连、迟到加入、稳定 item ID，实时多端场景推动“回放式”架构设计。*参考：多端应用提前规划消息回放与状态重建机制。*
+
+6. **MCP 成为集成底座、上游依赖生命周期风险并存**：MCP 兼容质量直接影响体验；同时 LangGraph 事件流退役、zod/tui peer 锁死、Spring EOL 提示——适配层的上游断裂是共同隐患。*参考：评估依赖链的 API 退役时间表，避免被动断裂。*
+
+---
+
+**后续观察重点**：a2ui 下一次发版（Python SDK major + v1.0 文档）、json-render 0.25 的 lahfir 系列合并顺序、OpenUI #1992 是否纳入四个 lang-core 修复、CopilotKit #8825 Angular 生产崩溃的修复与 2.0.0 主 PR（43 天）的收敛节奏。
 
 ---
 
@@ -129,254 +123,251 @@
 
 # a2ui 项目动态日报 · 2026-12-16
 
-> 仓库：[a2ui-project/a2ui](https://github.com/a2ui-project/a2ui) ｜ 数据窗口：过去 24 小时
-> 核心数据：Issues 更新 42 条（新开/活跃 39、关闭 3）｜ PR 更新 50 条（待合并 46、合并/关闭 4）｜ 新版本发布：0
+> 数据窗口：过去 24 小时 | Issues 更新 22 条（新开/活跃 6，关闭 16）| PR 更新 50 条（在途 40，合并/关闭 10）| 新版本发布：0
 
 ---
 
-## 一、今日速览
+## 1. 今日速览
 
-过去 24 小时共记录 92 条动态（Issues 42 + PR 50），无新版本发布，属高强度迭代日。今日主线异常清晰——**v1.0 规范一致性攻坚**：gspencergoog 于 12-14 批量提交约 16 条 spec/blueprint/conformance 差异 Issue（#4772–#4795 区间），并同步开出对齐总修复 PR [#4798](https://redirect.github.com/a2ui-project/a2ui/pull/4798)，今日持续消化中，其中 [#4775](https://redirect.github.com/a2ui-project/a2ui/issues/4775)、[#4783](https://redirect.github.com/a2ui-project/a2ui/issues/4783) 已关闭。两条支线并进：**Express 流式渲染状态一致性实现当日闭环**（Issue #4812 → 修复 PR #4825）；**Python 宏系统推进破坏性无状态重构**（PR #4824）。社区侧还出现一轮集中的文档清欠批次（#4805–#4811）与生态扩展信号（Delphi/C++Builder VCL 渲染器）。整体健康度良好：标签体系规范（P1/P2、组件、语言齐备）、Bug→修复 PR 响应链路快（多例 24 小时内出修复），无崩溃/回归类报告，项目正处于 v1.0 落地后的收敛期。
+今日 a2ui 呈现高强度"收尾型"活跃：Issue 关闭与新开比约 **2.7 : 1**（16 关闭 / 6 新增），处于净去积压状态。主导事件是 **v1.0 规范一致性批量收官**——@​gspencergoog 于 12-13/14 集中提交的十余条 spec/blueprint/conformance 偏差 Issue 今日集中关闭，v1.0 的"规范债"基本清零。同时 Python SDK 进入破坏性变更集中期（宏系统无状态化、AST 反序列化 Phase 2），Angular 渲染器持续清理旧代码路径；生态侧收获 Bloomberg 生产背书与 Lynx 渲染器升级 v1.0 两个正面信号。今日无新版本发布，但多枚破坏性变更已合入/在途，下一次发版窗口值得关注。整体判断：**项目健康度高，活跃贡献者约 10 人（含 5+ 外部贡献者），处于版本发布前的收敛阶段**。
 
-## 二、版本发布
+---
 
-今日无新版本发布。
+## 2. 项目进展
 
-## 三、项目进展
+### 2.1 v1.0 规范一致性批量收官（今日最大进展）
+今日关闭的 16 个 Issue 中，**13 个属于 [v1.0][spec] 偏差系列**，从提交到关闭平均仅 1–2 天，体现维护者对规范质量的强掌控：
 
-### 今日合并/关闭的 PR（共 4 条，数据中可见 2 条）
+- **P1 级（6 条，全部关闭）**：[#4772](https://redirect.github.com/a2ui-project/a2ui/issues/4772) wire 错误契约统一、[#4774](https://redirect.github.com/a2ui-project/a2ui/issues/4774) FunctionCall/Component schema 解耦与深度限制、[#4776](https://redirect.github.com/a2ui-project/a2ui/issues/4776) surface 生命周期语义、[#4779](https://redirect.github.com/a2ui-project/a2ui/issues/4779) CheckRule.message 优先级、[#4782](https://redirect.github.com/a2ui-project/a2ui/issues/4782) agentOnly 函数校验时机、[#4784](https://redirect.github.com/a2ui-project/a2ui/issues/4784) ARIA 映射
+- **P2/P3 级（7 条，全部关闭）**：[#4785](https://redirect.github.com/a2ui-project/a2ui/issues/4785)、[#4787](https://redirect.github.com/a2ui-project/a2ui/issues/4787)、[#4789](https://redirect.github.com/a2ui-project/a2ui/issues/4789)、[#4791](https://redirect.github.com/a2ui-project/a2ui/issues/4791)、[#4793](https://redirect.github.com/a2ui-project/a2ui/issues/4793)、[#4794](https://redirect.github.com/a2ui-project/a2ui/issues/4794)、[#4777](https://redirect.github.com/a2ui-project/a2ui/issues/4777)
+- 另有历史功能 Issue 关闭：[#3607](https://redirect.github.com/a2ui-project/a2ui/issues/3607)（Python builder returnType 兼容性校验，10 月提出）、[#2434](https://redirect.github.com/a2ui-project/a2ui/issues/2434)（渲染组件回溯 A2UI Component，8 月提出）
 
-| PR | 内容 | 意义 |
+**意义**：协议文档、JSON Schema、模块 blueprint 与 conformance 套件四方对齐基本完成，为 v1.0 稳定发布扫清了规范层面的障碍。
+
+### 2.2 今日合并/关闭的 PR（共 10 个，数据可见 3 个）
+- [#4567](https://redirect.github.com/a2ui-project/a2ui/pull/4567) **[breaking-change]** Python builder 自动 stamped v1.0 catalog ID——经 13 天审查后关闭，多 catalog 混排场景的 builder 生成语义落地
+- [#4829](https://redirect.github.com/a2ui-project/a2ui/pull/4829) catalog skill 生成器——当日开合，由升级版 [#4830](https://redirect.github.com/a2ui-project/a2ui/pull/4830) 接替
+- [#4736](https://redirect.github.com/a2ui-project/a2ui/pull/4736) Bloomberg 引言上线 "Built with A2UI" 页面（外部贡献）
+
+### 2.3 今日新开的关键 PR
+- [#4831](https://redirect.github.com/a2ui-project/a2ui/pull/4831) **[breaking-change]** `fix(dart/a2ui_core)!`：`forCatalogIds` 默认协议版本从 v0.9 改为 v1.0（对应 Issue [#4697](https://redirect.github.com/a2ui-project/a2ui/issues/4697)）
+- [#4830](https://redirect.github.com/a2ui-project/a2ui/pull/4830) Foundation catalog 与 skill 同步至 `v1.0.0-alpha.12`
+- [#4819](https://redirect.github.com/a2ui-project/a2ui/pull/4819) Typesafe Builder API Phase 2：双向 AST 反序列化（属于 #2524 系列）
+
+### 2.4 在途大型 PR（今日仍有更新）
+- [#4102](https://redirect.github.com/a2ui-project/a2ui/pull/4102) URL 安全策略契约 + 基础 catalog 标注 + conformance 套件（已 36 天）
+- [#4824](https://redirect.github.com/a2ui-project/a2ui/pull/4824) **[breaking-change]** Python MacroExpander 无状态化
+- [#4802](https://redirect.github.com/a2ui-project/a2ui/pull/4802) 四语言 SDK（Dart/Swift/TS/Python）出站 RendererAction 发射可选 `catalogId`
+- Angular 现代化系列：[#4814](https://redirect.github.com/a2ui-project/a2ui/pull/4814)、[#4734](https://redirect.github.com/a2ui-project/a2ui/pull/4734)、[#4721](https://redirect.github.com/a2ui-project/a2ui/pull/4721)、[#4724](https://redirect.github.com/a2ui-project/a2ui/pull/4724)
+
+**整体推进评估**：规范层基本收官；SDK 层（Python/Dart/Angular）处于破坏性变更集中期，功能集趋于完整；工具链与社区文档（skills、triage、nightly CI）同步演进。项目正逼近下一个发布节点，但 40 个待合并 PR 的审查吞吐是当前主要瓶颈。
+
+---
+
+## 3. 社区热点
+
+| 热点 | 热度 | 分析 |
 |---|---|---|
-| [#4797](https://redirect.github.com/a2ui-project/a2ui/pull/4797) | Foundation catalog 从 v0.1 基线升级为 v1 schema（1.0.0-alpha.8），catalog ID 迁移至 `https://a2ui.org/specification/v1_0/catalogs/foundation/v1/catalog.json` | 消除 Google 内部副本与开源版本的目录偏差，基础目录正式进入 v1 治理轨道 |
-| [#3283](https://redirect.github.com/a2ui-project/a2ui/pull/3283) | docs(blueprints)：为 agent 模块蓝图补充 `RendererState`、`validate_payload` 与"响应成本（Cost of a response）"规则 | 悬置约 2 个月的文档 PR 完成闭环，恰与近期 RendererState 相关工作（#4620、#4812）形成概念呼应 |
-
-另有 2 条合并/关闭 PR 未进入展示列表。Issue 侧关闭 3 条（可见 #4775、#4783），关闭时点与 #4798 提交同步，大概率属其修复清单。
-
-### 在途主线 PR（推进中的关键工作）
-
-- **[#4798](https://redirect.github.com/a2ui-project/a2ui/pull/4798)**（gspencergoog）：对齐 v1.0 wire JSON Schema、协议文档、basic catalog 元数据、模块蓝图与生成 SDK 工件，明确 Resolves #4772 等一批差异 Issue——本轮规范攻坚的**总修复 PR**，今日仍在更新。
-- **[#4801](https://redirect.github.com/a2ui-project/a2ui/pull/4801)**（gspencergoog，⚠️ breaking-change）：将 `addCatalog` 注册传播至既有兼容 surface（覆盖 TS/Python/Dart/Swift 四端），并在 `ExpressionParser` 中解析 `null` 字面量——直接回应 #4785、#4788。
-- **[#4825](https://redirect.github.com/a2ui-project/a2ui/pull/4825)**（Varun-S10）：修复 Express 流中被 `id="..."` 覆写的愈合组件导致 `RendererState` 与实际消息不同步的问题——当日开出的 #4812 修复。
-- **[#4824](https://redirect.github.com/a2ui-project/a2ui/pull/4824)**（jacobsimionato，⚠️ breaking-change）：`MacroExpander` 无状态化，移除跨调用的 per-surface 可变状态——Python 宏系统架构升级。
-- **[#4693](https://redirect.github.com/a2ui-project/a2ui/pull/4693)**（polina-c）：simple_chat 示例刷新，属 [#4183](https://redirect.github.com/a2ui-project/a2ui/issues/4183)（1.0 示例重做）计划。
-
-### 进展小结
-
-今日实质推进集中在**v1.0 跨端一致性**：若 #4798 合并，将一次性收口约十条级规范差异 Issue；配合 #4801 的四端行为统一与 Foundation catalog v1 化落地，v1.0 生态的"多实现可移植性"短板正在快速补齐。单日关闭 4 PR + 3 Issue，在无发版的情况下属于扎实的收敛节奏。
-
-## 四、社区热点
-
-1. **[#4620](https://redirect.github.com/a2ui-project/a2ui/issues/4620)（7 条评论，全站最热）**：提议新增"返回重建 `RendererState` 所需消息"的调用，服务渲染器**断线重连或迟到加入**场景（P1 feature，12-05 起，今日仍活跃）。诉求本质：弱网/多端真实部署下，agent 侧需具备状态重建能力，这是协议健壮性的硬缺口，7 条评论显示 API 形态尚在拉锯。
-2. **gspencergoog 规范审计批次**（[#4773](https://redirect.github.com/a2ui-project/a2ui/issues/4773)、[#4781](https://redirect.github.com/a2ui-project/a2ui/issues/4781)、[#4788](https://redirect.github.com/a2ui-project/a2ui/issues/4788) 等，各 2 条评论）：源于"将渲染器移植到 1.0"过程中系统性发现的三方（Schema/文档/一致性测试）矛盾。诉求：单一事实来源、可预期的 conformance 行为——直接关系第三方实现者的采纳意愿。
-3. **[#4812](https://redirect.github.com/a2ui-project/a2ui/issues/4812)（2 条评论）**：Express 流式愈合组件在 `RendererState` 恢复但渲染器画面未恢复。反映流式用户已进入边界条件深水区，当日即获修复 PR #4825。
-4. **[#4009](https://redirect.github.com/a2ui-project/a2ui/issues/4009)（今日复活更新）**：Angular 适配器 `<a2ui-surface>` selector 跨协议版本统一的长期请求（11-05 提交，needs-triage）。
-
-## 五、Bug 与稳定性
-
-今日无崩溃、回归或可用性事故报告；Bug 全部为**正确性与规范一致性**问题，且修复链路响应快。按严重程度排列：
-
-**A. v1.0 规范一致性批次（gspencergoog，12-14 提交，今日处理中）**
-
-| Issue | 级别 | 问题 | 修复进展 |
-|---|---|---|---|
-| [#4772](https://redirect.github.com/a2ui-project/a2ui/issues/4772) | P1 | wire error 契约不统一（错误码、surfaceId/functionCallId 互斥、空 surfaceId 哨兵） | ✅ #4798 明确 Resolves |
-| [#4773](https://redirect.github.com/a2ui-project/a2ui/issues/4773) | P1 | 出站 action schema 与 `A2uiRendererAction` 接口三处分歧 | 疑由 #4798 覆盖 |
-| [#4774](https://redirect.github.com/a2ui-project/a2ui/issues/4774) | P1 | FunctionCall/Component schema 未解耦（多 catalog、深度限制未文档化） | 待确认 |
-| [#4776](https://redirect.github.com/a2ui-project/a2ui/issues/4776) | P1 | surface 生命周期语义（deleteSurface 未知 surface、surfaceId 复用） | 疑由 #4798 覆盖 |
-| [#4778](https://redirect.github.com/a2ui-project/a2ui/issues/4778) | P1 | `requiresUserActivation: true` × `allowedCallers` 组合校验矛盾 | 相关 PR [#4770](https://redirect.github.com/a2ui-project/a2ui/pull/4770)（Python 侧拦截） |
-| [#4779](https://redirect.github.com/a2ui-project/a2ui/issues/4779) | P1 | CheckRule.message 与 ValidationResult.message 优先级矛盾 | 待确认 |
-| [#4780](https://redirect.github.com/a2ui-project/a2ui/issues/4780) | P1 | 越界 `@index` 的错误类别与 throw/dispatch 语义三处不一致 | 待确认 |
-| [#4781](https://redirect.github.com/a2ui-project/a2ui/issues/4781) | P1 | DynamicNumber/DynamicString 强制转换规则（null→0）矛盾 | 待确认 |
-| [#4782](https://redirect.github.com/a2ui-project/a2ui/issues/4782) | P1 | agentOnly 函数校验期 vs 求值期拒绝时机 | 待确认 |
-| [#4775](https://redirect.github.com/a2ui-project/a2ui/issues/4775) | P1 | catalog 定义 schema 与编写规则对齐 | ✅ 已关闭 |
-| [#4785](https://redirect.github.com/a2ui-project/a2ui/issues/4785) | P2 | addCatalog 是否作用于既有 surface | ✅ #4801 传播至活跃 surface |
-| [#4788](https://redirect.github.com/a2ui-project/a2ui/issues/4788) | P2 | formatString null 参数解析与错误时机 | 🟡 #4801 部分覆盖（null 字面量解析） |
-| [#4791](https://redirect.github.com/a2ui-project/a2ui/issues/4791) / [#4795](https://redirect.github.com/a2ui-project/a2ui/issues/4795) / [#4789](https://redirect.github.com/a2ui-project/a2ui/issues/4789) | P2 | capabilities 严格性 / 根级组合器 / DataModel 与 RFC 6901 偏差 | 待确认 |
-| [#4783](https://redirect.github.com/a2ui-project/a2ui/issues/4783) | P2 | UAX 31 错误类别与 @​-mixin 豁免 | ✅ 已关闭 |
-
-**B. SDK / 运行时 Bug**
-
-| Issue | 级别 | 问题 | 修复进展 |
-|---|---|---|---|
-| [#4766](https://redirect.github.com/a2ui-project/a2ui/issues/4766) | P1 | Python 宏：同一 surface 跨消息 auto-ID 冲突（#4564 后续） | 疑由 #4824 无状态化重构根治 |
-| [#4812](https://redirect.github.com/a2ui-project/a2ui/issues/4812) | P2 | Express 流：被 `id` 覆写的愈合组件状态与画面脱节 | ✅ 当日修复 PR [#4825](https://redirect.github.com/a2ui-project/a2ui/pull/4825) |
-
-## 六、功能请求与路线图信号
-
-**大概率进入下一版本（已有在途 PR 或同作者既定路线）：**
-- [#4813](https://redirect.github.com/a2ui-project/a2ui/issues/4813)（P2）：Express 语句被拒绝时回退已发送的愈合 `text`——与 #4825 同属 Express 愈合语义收尾，修复管线已建立。
-- [#4823](https://redirect.github.com/a2ui-project/a2ui/issues/4823)：宏化 prompt 示例的编写/打包/校验——需求方 jacobsimionato 正是 #4824/#4533/#4534/#4528 系列 PR 作者，属其既定 roadmap。
-- [#4811](https://redirect.github.com/a2ui-project/a2ui/issues/4811)（P2）：CI 检查文档/README 中已移除 API 与废弃 MIME 类型——文档清欠批次组成部分，scope 小、易落地。
-
-**观察名单（有热度但需设计决策）：**
-- [#4620](https://redirect.github.com/a2ui-project/a2ui/issues/4620)（P1，7 评论）：RendererState 重建 API——需求刚性，但涉及协议面新增调用，需先定 API 形态。
-- [#4806](https://redirect.github.com/a2ui-project/a2ui/issues/4806)（P2）：a2ui.org 文档页输出 JSON-LD `datePublished/dateModified`——承接 #4796 的站点 SEO 工作链。
-- [#4817](https://redirect.github.com/a2ui-project/a2ui/issues/4817)（P2）：移除 Angular 遗留导出——依赖 #4148/#4814 先行。
-- [#4009](https://redirect.github.com/a2ui-project/a2ui/issues/4009)（P1，滞留 41 天）：Angular selector 统一——长期未分诊。
-
-**路线图信号总结**：① v1.0 三层一致性收敛（Schema/蓝图/conformance）；② Express 流式协议稳健化（愈合、拒绝回退、重连重建）；③ Python 宏生态工程化（无状态化 + TransformerPipeline + 示例体系）；④ 渲染器生态扩张（Foundation catalog v1 已落地、Delphi VCL [#4624](https://redirect.github.com/a2ui-project/a2ui/pull/4624) 待评审）；⑤ 文档与站点质量清欠。
-
-## 七、用户反馈摘要
-
-- **实现方移植成本高**（gspencergoog，#4798 背景）：移植渲染器到 1.0 时发现 Schema、协议文档、蓝图、conformance 四处互相矛盾，第三方实现者被迫自行裁决——这是阻碍生态采纳的头号痛点。
-- **流式功能已被严肃使用**（mogera551，#4812/#4813）：渐进渲染 + 愈合机制在生产边界条件（`id` 覆写、语句被拒）下暴露状态脱节，用户要求愈合语义有完备的回退与恢复保证。
-- **重连/迟到加入是真实硬需求**（#4620，7 评论）：弱网与多端场景要求 agent 能重建渲染器状态，社区讨论热度说明这是普遍部署形态。
-- **版本演进过快导致文档腐化**（yjbanov，#4805–#4811）：v0.8→v1.0 快速迭代后，README 链接失效、spec 日期/消息数过期、旧 MIME 残留，新人上手成本上升，用户希望引入 CI 防回归。
-- **宏系统 DX 待改善**（jacobsimionato，#4823/#4766）：宏能力可用但示例定义繁琐，且有状态实现在多消息场景不可靠——Python agent 开发者要求更直觉的编写体验。
-- **生态多样性诉求**（dion-yvr，#4624）：Delphi 13 / C++Builder 原生 Windows VCL 渲染器 + 双 A2A 传输，指向企业桌面场景。
-- **Angular 适配器 API 一致性**（josemontespg，#4009/#4817）：selector 命名统一、清理死代码，跨版本迁移体验是长期诉求。
-
-## 八、待处理积压
-
-**滞留待评审 PR（按滞留时长，截至 2026-12-16）：**
-
-| PR | 提交日 | 滞留 | 主题 | 风险提示 |
-|---|---|---|---|---|
-| [#4360](https://redirect.github.com/a2ui-project/a2ui/pull/4360) | 11-22 | 24 天 | Dart 正则守卫拒绝歧义可空组重复 | ⚠️ 涉及 ReDoS（#4236），安全相关 |
-| [#4397](https://redirect.github.com/a2ui-project/a2ui/pull/4397) | 11-24 | 22 天 | web_core number/currency 格式化缓存无淘汰 | ⚠️ 内存泄漏隐患 |
-| [#4410](https://redirect.github.com/a2ui-project/a2ui/pull/4410) | 11-25 | 21 天 | v1.0 函数返回值按 catalog returnType 校验 | 正确性缺口 |
-| [#4449](https://redirect.github.com/a2ui-project/a2ui/pull/4449) | 11-29 | 17 天 | Angular 渲染元素输出 `data-a2ui-id` | 依赖 #4445 已就绪 |
-| [#4667](https://redirect.github.com/a2ui-project/a2ui/pull/4667) / [#4668](https://redirect.github.com/a2ui-project/a2ui/pull/4668) | 12-08 | 8 天 | basic catalog Unicode 码点计数 / email RFC 5321 对齐 | 四端一致性 |
-
-**滞留 Issue：** [#4009](https://redirect.github.com/a2ui-project/a2ui/issues/4009)（11-05，41 天，needs-triage，今日有活跃但未分诊）；[#4620](https://redirect.github.com/a2ui-project/a2ui/issues/4620)（12-05，7 评论，等待 API 设计定案）；[#4624](https://redirect.github.com/a2ui-project/a2ui/pull/4624)（12-05，生态目录收录类，低风险）。
-
-**维护者提醒**：当前评审带宽明显集中于 #4798/#4801 规范攻坚主线，而正确性/资源安全类 PR（#4360、#4397、#4410）已积压 3 周以上。建议在规范对齐批次合入后，安排一轮针对 core/web_core/dart 正确性 PR 的集中评审，避免安全类修复持续滞后于主线。
+| [#4620](https://redirect.github.com/a2ui-project/a2ui/issues/4620) 渲染器重连/迟到加入时重建 `RendererState` 的 API 请求 | **10 条评论，全库最活跃** | P1 特性请求，由 @​mogera551 提出。直指生产核心场景：断线重连、迟到加入的渲染端需要 agent 回放消息以重建 surface 状态。11 天 10 条评论说明核心团队与社区正在深入设计讨论，是当前最有可能塑造下一版本架构的需求。 |
+| [#4716](https://redirect.github.com/a2ui-project/a2ui/pull/4716) Lynx 渲染器升级 A2UI v1.0 文档 | 外部生态贡献 | @​gaoachao（Lynx/字节生态）更新：Lynx 渲染器已在 `@lynx-js/genui@0.8.0` 切换 v1.0，GenUI Playground 支持源码与消息对比。反映社区渲染器对 v1.0 的跟进速度。 |
+| [#4736](https://redirect.github.com/a2ui-project/a2ui/pull/4736) Bloomberg 生产背书 | 今日落地 | Bloomberg（Market Applications 工程经理 Yan Meng）批准的引言上线官网，是重量级生产采用信号。 |
+| [#2434](https://redirect.github.com/a2ui-project/a2ui/issues/2434) 渲染组件可回溯 A2UI Component | 开放近 4 个月后关闭 | 来自 A2UI Composer（可视化编辑器）作者 @​jgindin，反映工具链生态对"渲染层 ↔ 数据层"可追溯性的刚需，关闭意味着已有结论或落地。 |
+| [#4567](https://redirect.github.com/a2ui-project/a2ui/pull/4567)（PR） | 13 天审查周期 | 破坏性变更的长周期评审本身即是社区关注点的体现。 |
 
 ---
-*数据来源：GitHub 过去 24 小时 Issue/PR 更新流水；PR 评论数字段缺失，热度排序以 Issue 评论数与动态时间为准。*
+
+## 4. Bug 与稳定性
+
+### 仍开放（按严重程度）
+
+| 级别 | 问题 | 状态 |
+|---|---|---|
+| P1 | [#4766](https://redirect.github.com/a2ui-project/a2ui/issues/4766) Python macros 跨消息 auto-ID 冲突（同 surface 上两条消息的组件可能 ID 撞车） | 无直接修复 PR；相关重构 [#4824](https://redirect.github.com/a2ui-project/a2ui/pull/4824)/[#4528](https://redirect.github.com/a2ui-project/a2ui/pull/4528) 在途，建议确认是否覆盖 |
+| P2 | [#4697](https://redirect.github.com/a2ui-project/a2ui/issues/4697) Dart `forCatalogIds` 默认 v0.9 导致 v1.0 catalog 协商失败 | ✅ **修复 PR [#4831](https://redirect.github.com/a2ui-project/a2ui/pull/4831) 今日提交** |
+| P2 | [#4788](https://redirect.github.com/a2ui-project/a2ui/issues/4788) `formatString` null 参数解析及校验期/求值期错误混淆 | 尚无修复 PR |
+| P2 | [#4399](https://redirect.github.com/a2ui-project/a2ui/pull/4399)（PR）web_core Zod `maxItems` 失败后仍全量解析数组，超长数组引发性能问题 | 修复 PR 待合并（22 天） |
+| P2 | [#4724](https://redirect.github.com/a2ui-project/a2ui/pull/4724)（PR）Angular `MarkdownRenderer` 全局单例导致并发 surface 互相覆盖 | 修复 PR 待合并 |
+
+### 今日关闭（已修复/对齐）
+- **P1**：[#4763](https://redirect.github.com/a2ui-project/a2ui/issues/4763) DataModel 对 >4300 位数字数组索引抛 `ValueError`（非受控 JSON Pointer 路径的健壮性）
+- **P1 规范类 ×6**：#4772 / #4774 / #4776 / #4779 / #4782 / #4784（见第 2.1 节）
+- **P2/P3 规范类 ×7**：#4785 / #4787 / #4789 / #4791 / #4793 / #4794 / #4777
+
+**稳定性小结**：今日无崩溃/回归类新报告；关闭的 16 个 Issue 中 15 个带 `type: bug` 标签，缺陷清偿速率显著。剩余开放 Bug 中，#4766（P1）是唯一无明确修复路径的高优先级项，建议维护者优先排期。
+
+---
+
+## 5. 功能请求与路线图信号
+
+| 信号 | 相关 Issue/PR | 路线图判断 |
+|---|---|---|
+| 渲染器重连/迟到加入的状态重建 API | [#4620](https://redirect.github.com/a2ui-project/a2ui/issues/4620)（P1，10 评论） | 生产刚需 + 活跃讨论，**最有可能进入下一版本的核心特性** |
+| Typesafe Builder API Phase 2（双向反序列化） | [#4819](https://redirect.github.com/a2ui-project/a2ui/pull/4819)、[#4660](https://redirect.github.com/a2ui-project/a2ui/pull/4660)、#2524/#2571 | PR 与 blueprint 文档同步推进，落地概率高 |
+| URL 安全策略契约 + conformance | [#4102](https://redirect.github.com/a2ui-project/a2ui/pull/4102)（#4045） | 大型跨 SDK 契约，等待审查 36 天，需维护者优先排期 |
+| 多 catalog ID 语义补全 | [#4802](https://redirect.github.com/a2ui-project/a2ui/pull/4802)、[#4567](https://redirect.github.com/a2ui-project/a2ui/pull/4567) | v1.0 多 catalog 能力的收尾工作，接近完成 |
+| 面向 AI 编码代理的 catalog skill 生态 | [#4830](https://redirect.github.com/a2ui-project/a2ui/pull/4830)、[#3261](https://redirect.github.com/a2ui-project/a2ui/pull/3261) | "skill 化"策略（Foundation Catalog skill、Dart 语言版本指南）显示项目在积极经营 AI 辅助开发体验 |
+| Angular 全面转向 Universal Web Components | [#4814](https://redirect.github.com/a2ui-project/a2ui/pull/4814)、[#4734](https://redirect.github.com/a2ui-project/a2ui/pull/4734) | 移除 legacy 双模式，预示 `@a2ui/angular` 下一个 major |
+| 工程基建 | [#3754](https://redirect.github.com/a2ui-project/a2ui/pull/3754)（夜间 CI + 失败自动开 Issue）、[#4739](https://redirect.github.com/a2ui-project/a2ui/pull/4739)（triage UI） | 维护流程自动化投入持续 |
+
+**版本信号汇总**：Python SDK（#4528 + #4824 + #4567 + #4819 四连破坏性变更）与 Dart core（#4831）均在堆积 major 级变更，规范层已就绪——**下一个发版大概率是 Python SDK 的 major + 规范 v1.0.x 文档修订**。
+
+---
+
+## 6. 用户反馈摘要
+
+**核心痛点**
+- **会话恢复与多端同步**：[#4620](https://redirect.github.com/a2ui-project/a2ui/issues/4620) 反映真实生产场景——渲染端断线重连或迟到加入时无从重建 surface 状态，用户需要"回放式"消息重建 API。
+- **生产并发正确性**：[#4724](https://redirect.github.com/a2ui-project/a2ui/pull/4724) 报告并发 surface 的 `MarkdownRenderer` 单例互相覆盖，说明已有多 surface 并行使用的真实负载。
+- **工具链可追溯性**：[#2434](https://redirect.github.com/a2ui-project/a2ui/issues/2434) 中 Composer 作者无法从渲染组件反向定位 A2UI 组件，制约可视化编辑能力。
+- **AI 辅助开发的版本陷阱**：[#3261](https://redirect.github.com/a2ui-project/a2ui/pull/3261) 指出 AI 助手对 Dart 新语法（3.8/3.10/3.13 特性）频繁误判，项目以 skill 文档形式主动解决。
+- **解析性能**：[#4399](https://redirect.github.com/a2ui-project/a2ui/pull/4399) 的 Zod `maxItems` 全量解析问题在超长数组场景造成性能退化。
+
+**正面信号**
+- Bloomberg 生产环境背书（[#4736](https://redirect.github.com/a2ui-project/a2ui/pull/4736)）与 Lynx 社区渲染器跟进 v1.0（[#4716](https://redirect.github.com/a2ui-project/a2ui/pull/4716)），生态成熟度双确认。
+- 外部贡献者（@​gaoachao、@​josemontespg、@​pierreespitia、@​mogera551、@​abdallahshaban557）持续输出高质量 PR/Issue，社区参与结构健康。
+- Issue 模板执行规范（搜索确认、复现信息完整），报告质量普遍较高，降低维护成本。
+
+---
+
+## 7. 待处理积压
+
+> 提醒维护者关注以下在途时间较长的项目（按等待时长排序，均至今日仍有活动，非失联状态）：
+
+| 编号 | 类型 | 已等待 | 说明 | 建议 |
+|---|---|---|---|---|
+| [#3261](https://redirect.github.com/a2ui-project/a2ui/pull/3261) | PR | **61 天** | Dart 语言版本与验证指南 skill | 长期未合，建议明确评审结论 |
+| [#3754](https://redirect.github.com/a2ui-project/a2ui/pull/3754) | PR | **48 天** | 夜间 CI + 失败自动开 Issue | 基建收益高，宜尽快落地 |
+| [#4102](https://redirect.github.com/a2ui-project/a2ui/pull/4102) | PR | **36 天** | URL 安全策略契约（含 conformance） | 大型契约变更，需专项评审排期 |
+| [#4183](https://redirect.github.com/a2ui-project/a2ui/issues/4183) | Issue | **34 天** | P1 示例集审查，checklist 未完成项（genui 等清理） | v1.0 后示例质量直接影响开发者上手 |
+| [#4399](https://redirect.github.com/a2ui-project/a2ui/pull/4399) | PR | 22 天 | web_core maxItems 性能修复 | 外部贡献者修复，避免流失 |
+| [#4528](https://redirect.github.com/a2ui-project/a2ui/pull/4528) | PR | 14 天 | **[breaking-change]** Python macros 错误抛出策略 | 与 #4824 存在耦合，建议统一评审 |
+| [#4620](https://redirect.github.com/a2ui-project/a2ui/issues/4620) | Issue | 11 天 | P1 重连状态重建，10 条评论仍在讨论 | 讨论活跃但 11 天无结论落地，建议尽快收敛设计决策 |
+| [#4660](https://redirect.github.com/a2ui-project/a2ui/pull/4660) | PR | 8 天 | Typesafe Builder blueprint 文档 | 与 #4819 配套，宜同步推进 |
+
+---
+
+**结语**：今日数据描绘出一个处于"发布前收敛期"的健康项目——规范债快速清偿、破坏性变更有序堆积、外部生态（Bloomberg/Lynx）持续输血。**两项风险值得跟踪**：① 40 个待合并 PR 的审查吞吐能力；② #4620（P1）这一生产核心诉求尚未形成落地结论。建议下期日报重点关注下一次 release 的内容构成。
 
 </details>
 
 <details>
 <summary><strong>OpenUI</strong> — <a href="https://github.com/thesysdev/openui">thesysdev/openui</a></summary>
 
-# OpenUI 项目动态日报
+# OpenUI 项目日报 · 2026-12-16
 
-**项目**: [thesysdev/openui](https://github.com/thesysdev/openui) | **报告日期**: 2026-12-16 | **数据窗口**: 过去 24 小时（2026-12-15）
-
----
-
-## 1. 今日速览
-
-- 过去 24 小时项目保持**高活跃度**：12 条 Issue 更新（全部为新增/活跃，0 关闭）、10 条 PR 更新（7 条待合并、3 条完成合入/关闭），并发布 **3 个 patch 版本**。
-- 发布节奏集中在**开发者体验（DX）与错误信息透明化**：CLI 支持编码智能体直接生成 API Key，前端 token 铸造失败与 Gateway 拒绝不再返回裸 500。
-- 社区贡献回路健康：当日新报的 3 个 bug（GFM 渲染、DatePicker 无障碍、ScatterChart 边界）**当天即有社区成员提交对应 fix PR**，issue→PR 响应速度是本项目的显著优势。
-- 需要关注的风险信号：**Issue 净流入为 +12**（今日 0 关闭），lang-core 连续出现两个高严重度解析器 bug（#1978、#1980），暂无 fix PR。
+> 数据窗口：过去 24 小时 | 仓库：[thesysdev/openui](https://github.com/thesysdev/openui)
+> 统计：Issue 更新 10 条（新增/活跃 10，关闭 0）· PR 更新 17 条（待合并 12，已合并/关闭 5）· 新版本发布 0
 
 ---
 
-## 2. 版本发布
+## 一、今日速览
 
-今日发布 3 个版本，**全部为 patch 级，无破坏性变更，可安全升级**。
+过去 24 小时项目活跃度处于高位：10 条 Issue 活跃、17 条 PR 更新、5 条 PR 收尾，且**外部社区贡献者贡献了至少 6 个功能/修复 PR**，参与广度是今日最大亮点。焦点集中在 **lang-core 解析器**——24 小时内 4 个回归类 Bug（[#1978](https://redirect.github.com/thesysdev/openui/issues/1978)、[#1980](https://redirect.github.com/thesysdev/openui/issues/1980)、[#1967](https://redirect.github.com/thesysdev/openui/issues/1967)、[#1968](https://redirect.github.com/thesysdev/openui/issues/1968)）集中曝光，每个均在当天收到社区提交的修复 PR，但**尚无一例完成合并**。与此同时，changesets 机器人开启了版本打包 PR [#1992](https://redirect.github.com/thesysdev/openui/pull/1992)，下一个小版本已在准备中，需关注上述修复能否赶上发版窗口。另一条高权重信号：LangChain 官方成员就 LangGraph 事件流退役发出迁移提醒（[#1981](https://redirect.github.com/thesysdev/openui/issues/1981)），属于时间敏感的生态兼容事项。**Issue 关闭数为 0，修复产出速度暂时落后于新增速度。**
 
-| 版本 | 关联 PR | 核心变更 |
+---
+
+## 二、项目进展
+
+*（今日无新版本发布，本节省略；发版信号见下方 [#1992](https://redirect.github.com/thesysdev/openui/pull/1992)）*
+
+### 已合并/关闭的 PR（5 条）
+
+| PR | 内容 | 影响 |
 |---|---|---|
-| [@​openuidev/cli@0.6.5](https://github.com/thesysdev/openui/releases) | [#1966](https://redirect.github.com/thesysdev/openui/pull/1966) | `generate-api-key` 支持在无 TTY 环境运行，检测到编码智能体（Claude Code、Codex、Cursor）时自动放行；API Key 名称可作参数或 `--name` 传入 |
-| [@​openuidev/react-headless@0.20.6](https://github.com/thesysdev/openui/releases) | [#1965](https://redirect.github.com/thesysdev/openui/pull/1965) | 前端 token 铸造失败时透传 mint 路由自身的错误信息；模板（openui-cloud、LangGraph、Vercel AI SDK）聊天路由返回 Gateway 的具体错误说明，替代裸 500 |
-| [@​openuidev/react-ui@0.20.6](https://github.com/thesysdev/openui/releases) | — | 依赖升级至 react-headless@0.20.6 |
+| [#1994](https://redirect.github.com/thesysdev/openui/pull/1994) | docs: Gemini 4 Neon 仪表盘默认 `reasoningEffort: "low"` | 示例/文档优化，当日提交当日关闭 |
+| [#1993](https://redirect.github.com/thesysdev/openui/pull/1993) | docs(cloud): Reliability 配置提示新增 verify 步骤 | 文档完善，当日提交当日关闭 |
+| [#1986](https://redirect.github.com/thesysdev/openui/pull/1986) | templates+cli: 引导编码代理自行运行 `generate-api-key` | 改善 AI 编码代理脚手架体验 |
+| [#1987](https://redirect.github.com/thesysdev/openui/pull/1987) | cli: 同主题补充修复（代理确认 key 为空仍交付用户的问题） | 与 #1986 同主题、同日关闭 |
+| [#1932](https://github.com/thesysdev/openui/issues) — [PR #1932](https://redirect.github.com/thesysdev/openui/pull/1932) | chore: 模板/示例依赖刷新 | 被同日新开的 [#1988](https://redirect.github.com/thesysdev/openui/pull/1988) 取代后关闭 |
 
-**迁移提示**：无需操作。若此前在无 credits 的组织中选择付费模型遇到 500 错误，升级后可看到具体原因；编码智能体用户升级 CLI 后可首次完成 `create` 流程（PR #1966 记录了此前三位数的智能体侧失败尝试）。
+> 注：当前数据无法严格区分"合并"与"关闭"，其中 #1932 可确认是被新 PR 替代；#1986/#1987 主题高度重叠，疑似迭代或互补关系。整体看，今日收尾集中在**文档与 CLI 体验**，周转速度很快（两条 docs PR 当日闭环）。
 
----
+### 推进中的关键 PR（12 条待合并，择要）
 
-## 3. 项目进展
+- **Swift 架构大重构**：[#1985](https://redirect.github.com/thesysdev/openui/pull/1985)（对应 Issue [#1984](https://redirect.github.com/thesysdev/openui/issues/1984)）将 app-only 产品（实时聊天视图与交互控件）从渲染器中拆出，新增同步快照与宿主端按钮处理，使 WidgetKit 扩展进程可用——Swift 生态的关键一步。
+- **四个 lang-core/react-ui 回归修复待评审**：[#1990](https://redirect.github.com/thesysdev/openui/pull/1990)、[#1991](https://redirect.github.com/thesysdev/openui/pull/1991)、[#1983](https://redirect.github.com/thesysdev/openui/pull/1983)、[#1979](https://redirect.github.com/thesysdev/openui/pull/1979)。
+- **UX 改进**：[#1982](https://redirect.github.com/thesysdev/openui/pull/1982) `artifactAutoOpen` 改为工具调用一开始即打开面板并展示 pending 状态，慢工具（如仪表盘构建）期间不再长时间无反馈。
+- **兼容性修复**：[#1974](https://redirect.github.com/thesysdev/openui/pull/1974) 修复 spec 的 `promptOptions` 被错误写入 `chatLibrary` 导致 Cloud 返回 400 的问题。
+- **长线功能持续活跃**：[#1730](https://redirect.github.com/thesysdev/openui/pull/1730)（`toolChoice: "none"` 单请求构建仪表盘，第 20 天）、[#1953](https://redirect.github.com/thesysdev/openui/pull/1953)（Intelligent UI QA 修复）、[#1848](https://redirect.github.com/thesysdev/openui/pull/1848)（Observability 文档重建，第 10 天）。
+- **发版信号**：[#1992](https://redirect.github.com/thesysdev/openui/pull/1992) 版本打包 PR 今日由 changesets 机器人开启，合并后自动发布到 npm。
 
-**已合入/关闭（3 条）**：
-- [#1966](https://redirect.github.com/thesysdev/openui/pull/1966)（Aditya-thesys）：打通编码智能体的 API Key 铸造链路，移除 `INTERACTIVE_REQUIRED` 限制。直接解决智能体用户首次 `create` 即失败的漏斗问题，已随 cli@0.6.5 发布。
-- [#1965](https://redirect.github.com/thesysdev/openui/pull/1965)（Aditya-thesys）：三大官方模板错误透传，新用户首次运行体验显著改善，已随 react-headless@0.20.6 发布。
-- [#1969](https://redirect.github.com/thesysdev/openui/pull/1969)（changesets bot）：版本发布 PR，完成上述 3 个版本的自动发布。
+### 进展评估
 
-**待合并、正在推进（7 条）**，覆盖面较广：
-- [#1979](https://redirect.github.com/thesysdev/openui/pull/1979)：MarkDownRenderer 默认启用 GFM 插件（对应 bug #1968）；
-- [#1973](https://redirect.github.com/thesysdev/openui/pull/1973)：FloatingDatePicker 触发器改为可访问 `<button>`（对应 #1972）；
-- [#1971](https://redirect.github.com/thesysdev/openui/pull/1971)：ScatterChart 增加 domain padding（对应 #1970）；
-- [#1953](https://redirect.github.com/thesysdev/openui/pull/1953)：Intelligent UI QA 批量修复（Flashcard 翻转、`$variable` 字段绑定读写等，逐 commit 对应单 issue）；
-- [#1974](https://redirect.github.com/thesysdev/openui/pull/1974)：spec 的 `promptOptions` 改以 `systemPromptOptions` 发送，修复 OpenUI Cloud 400 拒绝；
-- [#1961](https://redirect.github.com/thesysdev/openui/pull/1961)、[#1932](https://redirect.github.com/thesysdev/openui/pull/1932)：集成文档与模板依赖更新。
-
-**整体评估**：今日合入量不大（2 个功能性 fix + 1 个发布 PR），但待合并管线充实，且 3 个当日 bug 已有对应 PR。若 #1979/#1973/#1971 合入，预计形成 react-ui 的下一个 patch（0.20.7）。项目处于**稳定修整期**，前进节奏为增量式。
+今日净推进：5 条 PR 闭环 + 4 个 Bug 已有对应修复方案 + Swift 大重构成形 + 发版流程启动，**前进速度可观**。当前瓶颈在**评审带宽**：12 条待合并 PR 中多数来自外部贡献者，若 4 个 lang-core 修复赶不上 #1992 的发版窗口，相关回归将延续到下个版本。
 
 ---
 
-## 4. 社区热点
+## 三、社区热点
 
-**讨论最活跃（按评论数）**：
+**1. [#1968](https://redirect.github.com/thesysdev/openui/issues/1968) — MarkDownRenderer 不渲染 GFM（4 评论，今日最热 Issue）**
+`MarkDownRenderer` 只按 CommonMark 解析，GFM 表格、`~~删除线~~`、裸链接均显示为纯文本，而 `TextContent` 却能正确渲染——同一份内容两个组件行为不一致，是用户讨论的核心矛盾。社区成员 Soumo444 当天提交修复 [#1979](https://redirect.github.com/thesysdev/openui/pull/1979)（补充 `remark-gfm` 插件即可，组件本身已具备 table 映射）。**诉求本质：组件间渲染行为一致性。**
 
-1. **[#1968](https://redirect.github.com/thesysdev/openui/issues/1968)**（4 评论）— MarkDownRenderer 不渲染 GFM 表格/删除线/裸链接。用户 shtefcs 给出与 `TextContent` 行为不一致的对照复现，诉求是**渲染一致性与 Markdown 保真度**。当日即由 Soumo444 提交 fix PR [#1979](https://redirect.github.com/thesysdev/openui/pull/1979)，是"报告→修复"协作的典型样本。
-2. **[#1866](https://redirect.github.com/thesysdev/openui/issues/1866)**（4 评论，已持续 8 天）— `extractToolResult` 对 image/audio/resource 类 MCP 工具结果返回 null，文本块拼接无分隔符。诉求来自**重度 MCP 集成用户**：非文本工具产物被静默丢弃。讨论充分但**至今无 fix PR**，是当前最值得维护者介入的讨论串。
-3. **[#1924](https://redirect.github.com/thesysdev/openui/issues/1924)**（1 评论）— 申请将 austere-axi 收录至 ADOPTERS.md 与集成页。该项目为编码智能体提供"审阅页面"式输出，反映**智能体输出 UI** 正成为 OpenUI 的典型落地场景，且 PR [#1961](https://redirect.github.com/thesysdev/openui/pull/1961) 已覆盖此请求（连同 PaperButterfly，关闭 #1879）。
+**2. [#1866](https://redirect.github.com/thesysdev/openui/issues/1866) — extractToolResult 处理错误（4 评论，持续 8 天）**
+MCP 工具返回 `image`/`audio`/`resource` 块时结果为 `null`，多个 text 块被无分隔符拼接。该 Issue 自 12-08 讨论至今仍无修复 PR，是 MCP 集成用户的实际阻塞点。**诉求本质：对 MCP 规范的完整遵循。**
 
-**观察**：用户 shtefcs 单日提交 7 份高质量 bug 报告（#1962–#1968、#1970、#1972），集中在渲染保真、无障碍与细节打磨，社区 QA 贡献集中度较高，属于健康但需及时消化的信号。
+**3. [#1981](https://redirect.github.com/thesysdev/openui/issues/1981) — LangGraph 事件流退役（0 评论，权重最高）**
+来自 LangChain 官方的主动通报：`@openuidev/langchain` 建立在即将移除的 "protocol v2" 事件流之上，建议迁移至 `runs/stream` 端点 + stream modes。评论数为 0 但战略权重最高——上游一旦移除，该适配层将整体失效。**诉求本质：生态依赖的主动维护与升级。**
+
+**4. [#390](https://redirect.github.com/thesysdev/openui/issues/390) — 宿主注册格式化函数（约 9 个月前的需求，昨日再度活跃）**
+2026-03 提出的 enhancement 昨日出现更新，说明"生成式 UI 可安全调用宿主提供的格式化函数"仍是持续的长尾需求。
 
 ---
 
-## 5. Bug 与稳定性
+## 四、Bug 与稳定性
 
-今日新增/活跃 bug 共 11 条（含 2 条跨日活跃）。按严重程度排列：
+今日报告的 Bug 按严重程度排列（数据：10 条 Issue 中 6 条为 bug）：
 
-| 严重度 | Issue | 问题概述 | Fix PR |
+| 级别 | Issue | 问题 | 修复 PR |
 |---|---|---|---|
-| 🔴 高 | [#1978](https://redirect.github.com/thesysdev/openui/issues/1978) | lang-core：模型输出备注中单个撇号/开括号导致**整条回复被吞**，无任何报错（静默数据丢失） | ❌ 无 |
-| 🔴 高 | [#1980](https://redirect.github.com/thesysdev/openui/issues/1980) | lang-core 1.3.0：未解析/循环引用导致共享语句每次引用重复展开，**解析时间与堆内存指数级膨胀** | ❌ 无 |
-| 🔴 高 | [#1962](https://redirect.github.com/thesysdev/openui/issues/1962) | 行内引用：无来源对应的 `[n]` 标记连同文字被**静默删除** | ❌ 无 |
-| 🟠 中 | [#1866](https://redirect.github.com/thesysdev/openui/issues/1866) | MCP 非文本工具结果（image/audio/resource）被提取为 null | ❌ 无（8 天） |
-| 🟠 中 | [#1967](https://redirect.github.com/thesysdev/openui/issues/1967) | lang-core 1.x：union 类型数组（如 `(number\|null)[]`）**不再检查元素类型**，属 1.x 回归 | ❌ 无 |
-| 🟠 中 | [#1968](https://redirect.github.com/thesysdev/openui/issues/1968) | MarkDownRenderer 不渲染 GFM（表格/删除线/裸链接） | ✅ [#1979](https://redirect.github.com/thesysdev/openui/pull/1979) |
-| 🟠 中 | [#1972](https://redirect.github.com/thesysdev/openui/issues/1972) | 表单内 DatePicker 键盘不可达、不可开（触发器为仅有 onClick 的 div） | ✅ [#1973](https://redirect.github.com/thesysdev/openui/pull/1973) |
-| 🟡 中低 | [#1970](https://redirect.github.com/thesysdev/openui/issues/1970) | ScatterChart 极值点贴边绘制，无 domain padding | ✅ [#1971](https://redirect.github.com/thesysdev/openui/pull/1971) |
-| 🟢 低 | [#1964](https://redirect.github.com/thesysdev/openui/issues/1964) | MarkDownRenderer 将 hast `node` 泄漏为 DOM 属性 `node="[object Object]"` | ❌ 无 |
-| 🟢 低 | [#1963](https://redirect.github.com/thesysdev/openui/issues/1963) | 行内引用无编号、Sources 条未编号、`[n]` 在表格单元格中不解析 | ❌ 无 |
+| 🔴 高 | [#1980](https://redirect.github.com/thesysdev/openui/issues/1980) | lang-core 1.3.0 解析器在存在未解析/循环引用时对共享语句反复展开，**解析时间与堆内存随源码规模指数增长**（挂起/OOM 风险） | [#1990](https://redirect.github.com/thesysdev/openui/pull/1990) ✅ 待评审 |
+| 🔴 高 | [#1978](https://redirect.github.com/thesysdev/openui/issues/1978) | 模型注释中的**一个撇号或开放括号即吞掉整个后续回复，且无任何报错**；模型输出普遍含此类自然语言注释，触发概率极高 | [#1991](https://redirect.github.com/thesysdev/openui/pull/1991) ⚠️ 仅覆盖已报告模式，非通用容错 |
+| 🟠 中 | [#1967](https://redirect.github.com/thesysdev/openui/issues/1967) | 1.x 回归：`(number \| null)[]` 等联合类型数组不再校验元素，字符串/组件混入不再报 `type-mismatch` | [#1983](https://redirect.github.com/thesysdev/openui/pull/1983) ✅ 待评审 |
+| 🟠 中 | [#1866](https://redirect.github.com/thesysdev/openui/issues/1866) | MCP 工具结果中 image/audio/resource 返回 `null`，text 块无分隔符拼接 | 暂无 ⚠️ 已 8 天 |
+| 🟠 中 | [#1981](https://redirect.github.com/thesysdev/openui/issues/1981) | `@openuidev/langchain` 依赖即将被上游移除的事件流 API（未来整体失效） | 暂无 ⚠️ 时间敏感 |
+| 🟡 低 | [#1968](https://redirect.github.com/thesysdev/openui/issues/1968) | GFM 表格/删除线/裸链接渲染为纯文本（影响面广但属展示层） | [#1979](https://redirect.github.com/thesysdev/openui/pull/1979) ✅ 待评审 |
 
-**稳定性判断**：lang-core 今日集中暴露 **3 个解析器问题**（#1967、#1978、#1980），其中两个涉及静默失败或资源失控，均无 fix PR，是当前稳定性最薄弱的模块；UI 层 bug 质量高、修复响应快，风险可控。
+**趋势判断**：lang-core 1.x 系列连续暴露解析器回归（类型校验、注释容错、循环引用性能），提示 1.x 大版本改造后需要一轮集中的回归测试。积极面：6 个 Bug 中 4 个当天即有社区修复 PR，响应链条健康，**卡点仅在合并评审**。
 
 ---
 
-## 6. 功能请求与路线图信号
+## 五、功能请求与路线图信号
 
-| 请求 | 内容 | 纳入判断 |
+结合今日 Issue 与在途 PR，可识别以下路线图信号：
+
+- **Swift/WidgetKit 方向（最接近落地）**：[#1984](https://redirect.github.com/thesysdev/openui/issues/1984) 与实现 PR [#1985](https://redirect.github.com/thesysdev/openui/pull/1985) 同日出现——app-only 产品拆分、同步快照、宿主端按钮处理，直击 WidgetKit 跨进程场景刚需，**大概率随下个版本发布**。
+- **单请求仪表盘构建**：[#1730](https://redirect.github.com/thesysdev/openui/pull/1730)（`toolChoice: "none"`）已进入第 20 天评审期，纳入下版本概率高。
+- **新语言能力需求**：[#1995](https://redirect.github.com/thesysdev/openui/issues/1995) 内置 Timer 语句（如"30 秒无操作自动关闭的清单卡片"）——OpenUI Lang 从静态布局走向时间驱动/有状态 UI 的信号，尚无实现；[#1989](https://redirect.github.com/thesysdev/openui/issues/1989) `@Each` 稳定 item ID（Swift 渲染器按位置匹配导致状态错位），与 Swift 系列工作主题一致，有望跟进。
+- **长尾需求**：[#390](https://redirect.github.com/thesysdev/openui/issues/390) 宿主注册格式化函数，约 9 个月持续有回声，建议纳入 roadmap 明确表态。
+- **版本窗口提醒**：[#1992](https://redirect.github.com/thesysdev/openui/pull/1992) 发版 PR 已开启，**4 个 lang-core 修复是否被包含将直接决定下个版本的稳定性口碑**。
+
+---
+
+## 六、用户反馈摘要
+
+从 Issue 描述与讨论中提炼的真实用户痛点：
+
+- **静默失败是最大痛点**：[#1978](https://redirect.github.com/thesysdev/openui/issues/1978) 的表述极具代表性——"整个回复消失且没有任何错误提示"。用户不苛求完美，但要求失败可诊断。
+- **解析器必须容忍真实模型输出**：多个 Issue 印证模型常在程序行间插入自然语言注释（"I'll check the records first."），语言规范假设"纯程序输出"在真实场景不成立。
+- **升级遭遇回归**：用户 shtefcs 连续对比 1.x 前后的行为差异（[#1967](https://redirect.github.com/thesysdev/openui/issues/1967)、[#1968](https://redirect.github.com/thesysdev/openui/issues/1968)），表明存在**生产环境升级用户**，依赖既有的类型校验与渲染行为。
+- **嵌入式场景的边界需求上升**：MCP 工具集成（[#1866](https://redirect.github.com/thesysdev/openui/issues/1866)）、LangGraph 流式（[#1981](https://redirect.github.com/thesysdev/openui/issues/1981)）、WidgetKit 跨进程按钮（[#1984](https://redirect.github.com/thesysdev/openui/issues/1984)）——用户正把 OpenUI 嵌入更大的系统，对规范遵循与进程边界的要求在提高。
+- **规模化性能**：[#1980](https://redirect.github.com/thesysdev/openui/issues/1980) 显示大源码场景下的性能塌陷，且由普通用户而非内部基准测试发现。
+
+---
+
+## 七、待处理积压
+
+以下事项建议维护者优先关注：
+
+| 事项 | 状态 | 建议 |
 |---|---|---|
-| [#1951](https://redirect.github.com/thesysdev/openui/issues/1951) | 新增 **Feishu/Lark 卡片 channel**，基于 Card JSON 2.0 原生渲染 | `@openuidev/channels` 已覆盖 Slack/Teams/Discord/Telegram/WhatsApp，channel 扩展是明确的产品线；但**尚无 PR、无维护者回应**，短期纳入概率中低 |
-| [#1924](https://redirect.github.com/thesysdev/openui/issues/1924) | austere-axi 收录 ADOPTERS/集成页 | **已有 PR [#1961](https://redirect.github.com/thesysdev/openui/pull/1961)**（同时收录 PaperButterfly，关闭 #1879），大概率随下个 docs 变更合入 |
+| [#1866](https://redirect.github.com/thesysdev/openui/issues/1866) MCP 工具结果处理 | 开放 8 天、4 评论、无修复 PR | MCP 用户实际受阻，建议排期修复或回应 |
+| [#1981](https://redirect.github.com/thesysdev/openui/issues/1981) LangGraph 事件流退役 | 上游移除倒计时 | 建议尽快立项迁移至 `runs/stream`，避免被动断裂 |
+| [#390](https://redirect.github.com/thesysdev/openui/issues/390) 格式化函数注册 | 2026-03-25 提出至今约 **9 个月** | 长尾需求持续活跃，建议纳入 roadmap 讨论 |
+| [PR #1730](https://redirect.github.com/thesysdev/openui/pull/1730) toolChoice none | 开放 **20 天** | 大型功能评审周期偏长，注意与 #1992 发版的取舍 |
+| [PR #1848](https://redirect.github.com/thesysdev/openui/pull/1848) Observability 文档 | 开放 10 天，栈式依赖 #1839 | 注意栈式 PR 链路阻塞 |
+| [#1991](https://redirect.github.com/thesysdev/openui/pull/1991) 注释容错修复 | 仅覆盖已报告模式 | 合并后建议扩展为通用容错方案 |
 
-**从已合入工作推断的方向**：
-- **智能体优先 DX**：cli@0.6.5 专门为 Claude Code/Codex/Cursor 打通 onboarding，叠加 #1924 的智能体审阅页场景，"AI 智能体输出前端" 是清晰的战略主线；
-- **错误透明化**：#1965/#1974 均为"让失败原因可见"，可预期延续；
-- **稳定化冲刺**：#1953 的 QA 批量修复 + 当日三个 UI fix PR，指向 react-ui 下一个 patch 将以**渲染保真 + 无障碍**为主题（#1979、#1973、#1971 合入后即为 0.20.7 候选内容）。
-
----
-
-## 7. 用户反馈摘要
-
-**核心痛点**（源自 Issue 描述与评论）：
-- **静默失败是最大不满**：#1978（撇号吞掉整条回复）、#1962（引用标记连带删字）、#1866（非文本工具结果无声丢弃）——用户反复强调"没有任何报错"，排障成本高；
-- **渲染保真度差距**：GFM 表格/删除线不渲染（#1968）、`[object Object]` 属性泄漏（#1964），说明在"聊天产品内嵌 OpenUI"场景（openuiChatLibrary）下，Markdown 一致性直接影响可用性；
-- **企业渠道缺口**：#1951 反映 Feishu 用户被迫降级为纯 markdown 或自建适配层；
-- **键盘/读屏用户被排除**：#1972 显示表单类组件的无Keyboard 访问尚未系统覆盖。
-
-**正面信号**：
-- 发布节奏快、patch 粒度小，升级无负担；
-- 社区 fix 响应极快（#1968 当天出 PR）；
-- 生态在生长：austere-axi、PaperButterfly 等第三方项目主动申请收录，表明 OpenUI 作为智能体 UI 底座的采用在扩大。
-
----
-
-## 8. 待处理积压
-
-**Issue 侧（需维护者关注）**：
-
-| Issue | 状态 | 提醒 |
-|---|---|---|
-| [#1866](https://redirect.github.com/thesysdev/openui/issues/1866) | 开放 8 天、4 评论、无 fix PR | MCP 集成用户的头号诉求，**积压优先级第一** |
-| [#1951](https://redirect.github.com/thesysdev/openui/issues/1951) | 开放 2 天、无维护者回应 | 需要明确"是否接受 Feishu channel"的路线图答复 |
-| [#1967](https://redirect.github.com/thesysdev/openui/issues/1967) | 1.x 类型检查回归、无 PR | 类型安全承诺受损，建议纳入 lang-core 修复批次 |
-
-**PR 侧（排队等待 review）**：
-- [#1932](https://redirect.github.com/thesysdev/openui/pull/1932)：模板/示例依赖批量更新，已排队 **5 天**（bot 创建，合入风险低，建议尽快处理以免与其他 PR 冲突）；
-- [#1953](https://redirect.github.com/thesysdev/openui/pull/1953)：Intelligent UI 多项 QA 修复，排队 2 天，体量大、涉及 lang-core 字段绑定语义，值得优先评审；
-- [#1961](https://redirect.github.com/thesysdev/openui/pull/1961)：集成文档增补，内容简单，可快速合入闭环 #1879/#1924。
-
-**总结**：今日 OpenUI 呈现"社区供给旺盛、核心维护吞吐偏紧"的形态——12 条新 issue 对 0 条关闭，7 个 PR 待审，而 lang-core 的三个高危解析器 bug（#1967/#1978/#1980）尚无人认领。建议维护者优先评审已就绪的 fix PR 集群（#1979/#1973/#1971/#1961），并为 lang-core 安排一轮专项修复。
+**健康度速记**：活跃度 **高**（24h 27 条更新）；外部贡献 **强**（Bug 报告→社区修复 PR 当天响应率 4/10）；评审吞吐 **偏紧**（12 条待合并、0 条 Issue 关闭）；风险点集中在 **lang-core 回归集中、上游 API 退役、发版窗口与修复节奏的错配**。
 
 </details>
 
@@ -385,106 +376,108 @@
 
 # json-render 项目动态日报
 
-**报告日期：** 2026-12-16（数据窗口：过去 24 小时，主要覆盖 2026-12-15 活动）
-**项目地址：** [vercel-labs/json-render](https://github.com/vercel-labs/json-render)
+**仓库**：[vercel-labs/json-render](https://github.com/vercel-labs/json-render) ｜ **日期**：2026-12-16
 
 ---
 
-## 1. 今日速览
+## 一、今日速览
 
-过去 24 小时 json-render 呈现**"高产出、零吞吐"**的鲜明特征：5 条 Issue 全部保持 Open（无关闭），17 条 PR 更新全部处于待合并状态（无合并），且无新版本发布。贡献者 [lahfir](https://redirect.github.com/vercel-labs/json-render/pull/594) 单日在 12-15 提交了 **13 个新 PR**（占本轮 17 个 PR 中的 16 个），形成一波覆盖安全漏洞、构建阻断、核心校验、MCP 兼容性的系统性修复浪潮。值得注意的是，当前活跃的 5 个 Issue 中有 **4 个已经出现对应的修复 PR**，问题闭环率在数据层面表现良好，但全部堆积在评审队列中——**评审/合并吞吐量为零**是当前最突出的健康度风险，叠加单一贡献者主导（94%）的提交结构，项目存在明显的评审瓶颈与协作集中度隐患。
+- 过去 24 小时项目呈**高度活跃**状态：PR 更新 39 条（待合并 15、已合并/关闭 24），Issue 更新 9 条（活跃 6、关闭 3），无新版本发布，且**今日无全新创建的 Issue**（9 条均为历史 Issue 的更新）。
+- 贡献者 lahfir 单日密集提交 **7 个系统性 PR（#607–#615）**，集中攻克 zod 4 适配、prompt 幻觉、流式诊断、类型推断等多个积压数月的问题，是今日最大事件。
+- 24 个 PR 被批量合并/关闭，其中包含多个可追溯至 2026 年 1 月的社区 PR，呈现明显的**积压清理**特征，疑似为下一版本发布做准备。
+- **活跃度评级：非常高**（PR 活动量显著高于常态）；**健康度：良好**，但 15 个待合并 PR 已形成审查压力，需关注 review 吞吐能力。
 
----
+## 二、版本发布
 
-## 2. 版本发布
+本日无新版本发布（最新版本仍为 0.24.0 系列）。鉴于今日已合入大量修复且待审系列 PR 含依赖结构调整（zod peerDependency 化），预计 [0.25.x](https://github.com/vercel-labs/json-render/releases) 版本正在酝酿，建议持续关注。
 
-本报告周期内无新版本发布（当前最新版仍为 0.24.0 系）。当前 17 个待合并修复若集中合入，具备形成一次较大版本（如 0.25.0）的体量，其中包含安全升级与 peer 依赖范围变更，建议关注潜在破坏性变更（详见第 5、6 节）。
+## 三、项目进展
 
----
+> 注：GitHub 的 closed 状态不区分"合并"与"关闭退回"。其中 [#491](https://redirect.github.com/vercel-labs/json-render/pull/491)、[#581](https://redirect.github.com/vercel-labs/json-render/pull/581) 等关联 Issue 同日关闭，可高度确信为实际合并；1 月份的陈旧 PR 合并与否建议人工核实。
 
-## 3. 项目进展
+**已合并/关闭的 PR（24 个，以下为有详情的 12 个）**
 
-今日**无任何 PR 被合并**，因此代码主干未实际前移；但待评审修复的规模与系统性值得重点记录：
+| 主线 | PR | 内容 |
+|---|---|---|
+| 开发体验 | [#491](https://redirect.github.com/vercel-labs/json-render/pull/491) | dev 任务并发上限 50→64（Turbo 2.9.7 要求 ≥56），解决"项目跑不起来"问题，8.5 个月老 Issue [#258](https://redirect.github.com/vercel-labs/json-render/issues/258) 同日关闭 |
+| 安全 | [#547](https://redirect.github.com/vercel-labs/json-render/pull/547) | 升级 Satori ≥0.33.5，修复 SVG 输出未转义注入漏洞 |
+| 安全 | [#581](https://redirect.github.com/vercel-labs/json-render/pull/581) | tui peer range 升至 `>=0.3.0 <0.6.0`，修复 [#562](https://redirect.github.com/vercel-labs/json-render/issues/562) 的快照 secret 泄露 |
+| 校验正确性 | [#587](https://redirect.github.com/vercel-labs/json-render/pull/587) | `repeat: null` 不再抛 TypeError 崩溃，改为 validateSpec 报告 |
+| 校验正确性 | [#546](https://redirect.github.com/vercel-labs/json-render/pull/546) | JSON Pointer 按 RFC 6901 转义 `~0`/`~1` |
+| 长期积压清理 | [#50](https://redirect.github.com/vercel-labs/json-render/pull/50)、[#52](https://redirect.github.com/vercel-labs/json-render/pull/52)、[#214](https://redirect.github.com/vercel-labs/json-render/pull/214)、[#215](https://redirect.github.com/vercel-labs/json-render/pull/215)、[#306](https://redirect.github.com/vercel-labs/json-render/pull/306)、[#348](https://redirect.github.com/vercel-labs/json-render/pull/348)、[#349](https://redirect.github.com/vercel-labs/json-render/pull/349) | 1–9 月积压的社区 PR：validation 触发修复与文档、between/lengthBetween 校验、numeric 拒绝 `"123abc"`、date-only 时区偏移、visibility 数字字符串比较等 |
 
-- **安全修复**：[#598](https://redirect.github.com/vercel-labs/json-render/pull/598) 将 `satori` 从受 CVE-2026-94545（GHSA-wx4j-mvgx-mqwp）影响的 0.19.3/0.25.0 升级至 0.65.0，同时修复 border-box 布局。
-- **MCP 工具链系列（PR 栈 #575–#578 中的 3 个）**：[#576](https://redirect.github.com/vercel-labs/json-render/pull/576)（接受 JSON 字符串化的 spec 参数）、[#577](https://redirect.github.com/vercel-labs/json-render/pull/577)（展开 union 校验错误为可操作信息）、[#578](https://redirect.github.com/vercel-labs/json-render/pull/578)（消除 flat-tree 工具 schema 的递归 `$ref` 环，修复 Gemini/OpenAI 工具调用超限问题）。
-- **核心校验系列**：[#592](https://redirect.github.com/vercel-labs/json-render/pull/592)（repeat 结构前置校验）、[#593](https://redirect.github.com/vercel-labs/json-render/pull/593)（对齐 DynamicValueSchema 与 resolveActionParam）、[#594](https://redirect.github.com/vercel-labs/json-render/pull/594)（可见性排序支持数字字符串）、[#603](https://redirect.github.com/vercel-labs/json-render/pull/603)（新增 between/lengthBetween 校验器）、[#605](https://redirect.github.com/vercel-labs/json-render/pull/605)（错位属性校验/修复统一查表）。
-- **JSON Pointer 规范化**：[#589](https://redirect.github.com/vercel-labs/json-render/pull/589)（RFC 6901/6902 编解码抽取与转义）+ [#590](https://redirect.github.com/vercel-labs/json-render/pull/590)（8 个渲染器的校验上下文统一改用 `getByPath`，横跨 React/Ink/Solid/Vue/Svelte/RN/PDF/Email）。
-- **指令修复**：[#595](https://redirect.github.com/vercel-labs/json-render/pull/595)（date-only ISO 日期偏移与非法日期崩溃）、[#596](https://redirect.github.com/vercel-labs/json-render/pull/596)（`$truncate` 后缀计入长度预算）。
-- **构建与生态兼容**：[#600](https://redirect.github.com/vercel-labs/json-render/pull/600)（动态计算 workspace dev 并发，修复 #258）、[#601](https://redirect.github.com/vercel-labs/json-render/pull/601)（scriptc 0.5.2 降级阻断）、[#599](https://redirect.github.com/vercel-labs/json-render/pull/599)（tui peer 范围收紧至 >=0.5.0 <0.6.0）。
+**新增待合并 PR（8 个，lahfir 系列）**
 
-**进展评估**：若这批 PR 全部合入，预计可关闭至少 5 个追踪中的 Issue 并消解一个 CVE。但目前推进度为 0，实际前移幅度取决于维护者的评审节奏。
+- [#607](https://redirect.github.com/vercel-labs/json-render/pull/607) — zod 改为纯 peerDependency，解决双安装类型冲突（对应 [#297](https://redirect.github.com/vercel-labs/json-render/issues/297)）
+- [#612](https://redirect.github.com/vercel-labs/json-render/pull/612) — 移除 invented-data 规则，prompt 示例从 catalog 派生（对应 [#588](https://redirect.github.com/vercel-labs/json-render/issues/588)）
+- [#608](https://redirect.github.com/vercel-labs/json-render/pull/608) — generatePrompt 重构为命名分区 + 组件/分区过滤（对应 [#271](https://redirect.github.com/vercel-labs/json-render/issues/271)）
+- [#609](https://redirect.github.com/vercel-labs/json-render/pull/609) — SpecStream 显式行结果、patch 校验、统一诊断（对应 [#196](https://redirect.github.com/vercel-labs/json-render/issues/196)、[#420](https://redirect.github.com/vercel-labs/json-render/issues/420)）
+- [#611](https://redirect.github.com/vercel-labs/json-render/pull/611) — 尾部多余 `}`/`]` 的有界修复（≤8 字符）
+- [#614](https://redirect.github.com/vercel-labs/json-render/pull/614) — 流式 state 路径级不可变快照（修复 repeat 列表在流结束前为空）
+- [#615](https://redirect.github.com/vercel-labs/json-render/pull/615) — 保留 catalog 键字面量类型 + Zod 4 `def.values` 适配
+- [#593](https://redirect.github.com/vercel-labs/json-render/pull/593) — DynamicValueSchema 与 resolveActionParam 表达式对齐
 
----
+**进展评估**：今日在「LLM 输出健壮性」「prompt 质量与成本」「依赖现代化」三条主线均有实质推进；Issue 库净减少 3 个（关闭 3、新增 0）。若 lahfir 系列通过审查，将一次性终结 5 个存在 1–9 个月的 Issue，项目成熟度预计上一个台阶。
 
-## 4. 社区热点
+## 四、社区热点
 
-1. **[#258 "How is anyone able to run this project?"](https://redirect.github.com/vercel-labs/json-render/issues/258)**（4 条评论，今日最热）
-   自 2026-04-02 开放至今的构建问题，标题措辞（"这不是一个刁钻的问题"）直接表达了用户的挫败感。诉求非常明确：**基础构建体验存在断层**，clone 后无法顺利 build/run。今日因 PR #600 声明 "Fixes #258" 而再度活跃——但注意 #600 仅解决 Turborepo 并发上限问题（硬编码 `--concurrency 50`），是否覆盖该 Issue 中全部报错场景仍有待验证。
+1. **[#588](https://redirect.github.com/vercel-labs/json-render/issues/588)（评论 2，今日持续活跃）** — catalog.prompt() 默认规则硬编码 Card/Select/loadCities 等未注册示例，并指示模型"发明真实感数据"。用户核心诉求：**prompt 生成必须与实际 catalog 严格对齐，杜绝幻觉**。48 小时内即出现 [#612](https://redirect.github.com/vercel-labs/json-render/pull/612)/[#608](https://redirect.github.com/vercel-labs/json-render/pull/608) 两个响应 PR，反馈→修复闭环形成迅速。
+2. **[#258](https://redirect.github.com/vercel-labs/json-render/issues/258)（评论 4，Issue 中讨论最多，今日关闭）** — 标题"How is anyone able to run this project?"是社区对 onboarding 的最尖锐反馈，历经 8.5 个月随 [#491](https://redirect.github.com/vercel-labs/json-render/pull/491) 关闭，暴露 monorepo 构建文档长期缺口。
+3. **lahfir PR 系列（#607–#615）** — 今日更新最密集的一组变更，横跨依赖、类型、流解析、prompt 四大领域。
+4. **[#562](https://redirect.github.com/vercel-labs/json-render/issues/562)** — tui secret 泄露：12-10 报告 → 12-13 修复 PR → 今日关闭，**3–6 天完成安全响应**，为正面样本。
 
-2. **[#588 catalog.prompt() 默认提示词诱导模型编造数据](https://redirect.github.com/vercel-labs/json-render/issues/588)**（2 条评论，昨日新开、今日持续讨论）
-   用户 markedwards 指出默认 prompt 会让模型**虚构数据、使用 catalog 之外的组件名**。这触及本项目的核心价值主张——JSON→UI 的 AI 渲染可靠性，对生产环境 AI 应用影响直接。该 Issue 是当前唯一**尚无对应修复 PR** 的活跃 Issue。
+## 五、Bug 与稳定性
 
-3. **[#562 tui peer 依赖将用户锁定在泄露密钥的版本](https://redirect.github.com/vercel-labs/json-render/issues/562)**（2 条评论）
-   用户指出 `@json-render/tui` 声明的 `tui ^0.2.1` 会将 npm 用户钉死在一个会在 `snapshot.screen` 中泄露 `agent: "secret"` 文本的版本（tui 0.3.0 起已脱敏）。诉求本质是**依赖治理滞后于上游安全修复**。
-
----
-
-## 5. Bug 与稳定性
-
-按严重程度排列（标注修复 PR 状态）：
-
-| 严重度 | 问题 | 详情 | 修复 PR |
+| 严重度 | 状态 | 问题 | 关联修复 |
 |---|---|---|---|
-| 🔴 高 | satori CVE-2026-94545 | 依赖受 GHSA-wx4j-mvgx-mqwp 影响的 satori 0.19.3/0.25.0，波及 root、`@json-render/image`、examples | [#598](https://redirect.github.com/vercel-labs/json-render/pull/598)（待合并） |
-| 🔴 高 | tui 密钥泄露风险 | peer 范围 `^0.2.1` 允许在 `snapshot.screen` 中暴露 secret 文本的版本（Issue [#562](https://redirect.github.com/vercel-labs/json-render/issues/562)） | [#599](https://redirect.github.com/vercel-labs/json-render/pull/599)（待合并） |
-| 🟠 中 | 项目无法构建运行 | Turborepo 持续 dev 任务数超过硬编码并发 50（Issue [#258](https://redirect.github.com/vercel-labs/json-render/issues/258)，悬置 8 个多月） | [#600](https://redirect.github.com/vercel-labs/json-render/pull/600)（待合并） |
-| 🟠 中 | scriptc 0.5.2 不兼容 | `Promise.race` 迭代器类型、动态索引、`Object.defineProperty` 三处阻断降级（Issue [#573](https://redirect.github.com/vercel-labs/json-render/issues/573)） | [#601](https://redirect.github.com/vercel-labs/json-render/pull/601)（待合并） |
-| 🟠 中 | MCP 工具调用断裂 | 递归 `$ref` 环导致 Gemini/OpenAI 工具 schema 超限/报错；union 校验错误坍缩为 "Invalid input"；JSON 字符串化 spec 被拒 | [#578](https://redirect.github.com/vercel-labs/json-render/pull/578) / [#577](https://redirect.github.com/vercel-labs/json-render/pull/577) / [#576](https://redirect.github.com/vercel-labs/json-render/pull/576)（均待合并） |
-| 🟡 低 | Schema 假阳性 | DynamicValueSchema 拒绝运行时可正常解析的形状（Issue [#296](https://redirect.github.com/vercel-labs/json-render/issues/296)） | [#593](https://redirect.github.com/vercel-labs/json-render/pull/593)（待合并） |
-| 🟡 低 | 校验/指令正确性 | repeat 畸形值抛异常而非报校验问题（#592）；数字字符串排序失效（#594）；`$truncate` 超长（#596）；date-only 日期偏移一天及 RangeError（#595） | 均待合并 |
-| 🟡 低 | 默认提示词诱导幻觉 | 模型编造数据与 catalog 外组件名（Issue [#588](https://redirect.github.com/vercel-labs/json-render/issues/588)） | ⚠️ **暂无修复 PR** |
+| 高（安全） | **已修复**（PR 已关闭） | [#562](https://redirect.github.com/vercel-labs/json-render/issues/562)：tui ^0.2.1 在 `snapshot.screen` 明文输出 `agent: "secret"`，peer range 锁死泄露版本 | [#581](https://redirect.github.com/vercel-labs/json-render/pull/581) |
+| 高（幻觉/正确性） | **修复待审** | [#588](https://redirect.github.com/vercel-labs/json-render/issues/588)：默认 prompt 诱导编造数据、引用 catalog 外组件 | [#612](https://redirect.github.com/vercel-labs/json-render/pull/612)、[#608](https://redirect.github.com/vercel-labs/json-render/pull/608) |
+| 中（兼容性） | **修复待审** | [#297](https://redirect.github.com/vercel-labs/json-render/issues/297)：zod 4.4+ 被 `_zod.version.minor` 类型检查阻断（双安装冲突） | [#607](https://redirect.github.com/vercel-labs/json-render/pull/607)、[#615](https://redirect.github.com/vercel-labs/json-render/pull/615) |
+| 中（数据静默丢失） | **修复待审** | [#196](https://redirect.github.com/vercel-labs/json-render/issues/196)：parseSpecStreamLine 静默丢弃畸形 JSON 行（3 月起） | [#609](https://redirect.github.com/vercel-labs/json-render/pull/609)、[#611](https://redirect.github.com/vercel-labs/json-render/pull/611) |
+| 中（崩溃） | **已修复** | `repeat: null` 使 validateSpec 抛 TypeError | [#587](https://redirect.github.com/vercel-labs/json-render/pull/587) |
+| 中（构建） | **今日关闭** | [#573](https://redirect.github.com/vercel-labs/json-render/issues/573)：tui 在 scriptc 0.5.2 下无法构建（关联修复未在数据中体现，建议核实是否随 #581 的 tui 0.5.0 适配解决） | 待确认 |
+| 中（构建） | **已修复** | [#258](https://redirect.github.com/vercel-labs/json-render/issues/258)：dev 任务超 Turbo 并发上限致无法启动 | [#491](https://redirect.github.com/vercel-labs/json-render/pull/491) |
+| 低（边界） | **已修复** | numeric 接受 `"123abc"`、date-only 时区偏移、visibility 数字字符串比较、JSON Pointer 未转义 | [#306](https://redirect.github.com/vercel-labs/json-render/pull/306)、[#348](https://redirect.github.com/vercel-labs/json-render/pull/348)、[#349](https://redirect.github.com/vercel-labs/json-render/pull/349)、[#546](https://redirect.github.com/vercel-labs/json-render/pull/546) |
 
----
+**新增回归：无。** 今日 0 个新开 Bug，稳定性风险主要集中待审 PR 落地速度。
 
-## 6. 功能请求与路线图信号
+## 六、功能请求与路线图信号
 
-- **提示词工程（#588）**：用户隐含需求是"可约束的渲染"——让模型只使用 catalog 内组件、只渲染真实数据。这是最可能进入下一版本的高价值改进，目前是修复空白点。
-- **校验能力扩展（PR [#603](https://redirect.github.com/vercel-labs/json-render/pull/603)）**：新增 `between`/`lengthBetween` 校验器和缺参警告，属于净新增功能，合并后应出现在下个 minor 版本。
-- **校验可观测性（PR [#605](https://redirect.github.com/vercel-labs/json-render/pull/605)）**：错位属性（含 `children`/`action`/`state`）的警告机制，强化 DX（开发者体验）方向的路线图信号。
-- **AI Agent 集成纵深（PR 栈 #575–#578）**：对 Gemini、OpenAI 工具调用的兼容性投入表明项目正积极卡位 **MCP 生态与多模型 agent 工具调用**场景，这是最明确的战略方向信号。
-- **版本节奏预判**：0 个 release + 17 个待合并修复（含安全升级与 peer 范围变更 `tui >=0.5.0 <0.6.0`），若合入，下个版本（推测 0.25.0）将包含**破坏性依赖要求变更**，tui 老版本用户需注意迁移。
+| 需求 | 提出时间 | 对应 PR | 进入下一版本概率 |
+|---|---|---|---|
+| [#271](https://redirect.github.com/vercel-labs/json-render/issues/271) PromptOptions 组件过滤（省 token） | 4 月 | [#608](https://redirect.github.com/vercel-labs/json-render/pull/608) 直接实现 | 高 |
+| [#420](https://redirect.github.com/vercel-labs/json-render/issues/420) onInvalid 钩子 | 10 月 | [#609](https://redirect.github.com/vercel-labs/json-render/pull/609)（以显式行结果 + 统一诊断的超集形式实现） | 高 |
+| [#196](https://redirect.github.com/vercel-labs/json-render/issues/196) 畸形行恢复机制 | 3 月 | [#611](https://redirect.github.com/vercel-labs/json-render/pull/611) | 高 |
+| [#297](https://redirect.github.com/vercel-labs/json-render/issues/297) zod 4.4+ 支持 | 5 月 | [#607](https://redirect.github.com/vercel-labs/json-render/pull/607) | 高，**注意可能为破坏性变更**：消费者需自行安装 zod |
+| [#275](https://redirect.github.com/vercel-labs/json-render/issues/275) 泛型 Spec 类型导出 | 4 月 | 无直接 PR（[#615](https://redirect.github.com/vercel-labs/json-render/pull/615) 仅部分改善类型推断） | 低，待维护者表态 |
 
----
+**路线图信号**：prompt 分区化/可过滤 + 移除 invented-data 规则，表明 catalog.prompt() 正从"演示级"打磨为"生产级、成本可控"的系统提示生成器；SpecStream 诊断体系 + 有界修复器指向"对 LLM 不完美输出的容错流水线"。下一版本主题大概率是**可靠性 + token 成本**。
 
-## 7. 用户反馈摘要
+## 七、用户反馈摘要
 
-**痛点（负面信号）：**
-- **上手成本过高**：#258 的标题本身即是用户心声——连 clone 后 build 都频繁失败，说明文档与实际构建链路脱节，对新人极不友好。
-- **依赖版本脆弱**：tui peer 范围钉死旧版（#562）、scriptc 最新版不兼容（#573），用户被夹在本库与上游依赖的版本矩阵之间。
-- **工具链假阳性**：#296 中外部 schema 校验因 DynamicValueSchema 过窄而误报，影响依赖该校验的下游工具可靠性。
-- **AI 输出不可控**：#588 反映默认提示词鼓励模型"自由发挥"，对生产级 AI 应用是可信度硬伤。
+**痛点**
+- **上手门槛高**：[#258](https://redirect.github.com/vercel-labs/json-render/issues/258) 的标题即最尖锐表达，外部用户长期无法本地构建运行。
+- **幻觉不可接受**：[#588](https://redirect.github.com/vercel-labs/json-render/issues/588) 用户在 tool-backed/实时数据应用中发现默认 prompt 主动教模型编数据。
+- **token 成本**：[#271](https://redirect.github.com/vercel-labs/json-render/issues/271) 用户构建通用 Agent Chat UI 时指出全量 catalog 注入造成浪费与输出质量下降——说明已有生产规模使用。
+- **静默失败难调试**：[#196](https://redirect.github.com/vercel-labs/json-render/issues/196)/[#420](https://redirect.github.com/vercel-labs/json-render/issues/420) 用户对流式 patch 丢行得不到任何错误信号，只能翻源码排查。
+- **依赖锁死**：[#297](https://redirect.github.com/vercel-labs/json-render/issues/297)（zod）、[#562](https://redirect.github.com/vercel-labs/json-render/issues/562)（tui）用户被 peer range 卡住升级，甚至被迫停留在泄露版本。
 
-**正面信号：**
-- 用户反馈质量高：多个 Issue 附带完整版本号、复现代码与 commit 定位（如 #562 精确到 `package.json#L95`），社区工程素养好。
-- 用户愿意深度参与：#573 作者不仅报告了三处阻断点，还**自带两个可用的小修复**；#327 等外部 PR 也提供了回归测试覆盖。
-- Issue→PR 响应闭环快：12-10 提出的 #562、12-12 提出的 #573，均在数日内出现对应修复 PR。
+**正面信号**
+- 社区贡献意愿强：今日关闭的 PR 来自 ≥10 位不同贡献者。
+- 响应速度：安全类问题 #562 报告→修复 3 天；#588 报告→PR 2 天。
+- 使用深度：功能请求具体到 API 签名与内部函数名，存在深度集成用户。
 
----
+## 八、待处理积压
 
-## 8. 待处理积压
+**长期无维护者回应的 Issue（今日更新仅来自 PR 关联引用）**
+- [#275](https://redirect.github.com/vercel-labs/json-render/issues/275)：泛型 Spec 类型，**8 个月 0 评论**，无 PR，最需维护者定夺方向。
+- [#196](https://redirect.github.com/vercel-labs/json-render/issues/196)：畸形行静默丢弃，**9 个月 0 评论**（最长积压），已有修复 PR 挂出，请尽快 review。
+- [#297](https://redirect.github.com/vercel-labs/json-render/issues/297)：zod 4.4，**7 个月 0 评论**（👍2），[#607](https://redirect.github.com/vercel-labs/json-render/pull/607) 待审。
+- [#420](https://redirect.github.com/vercel-labs/json-render/issues/420)：onInvalid 钩子，约 2 个月 0 评论，可随 #609 合并后关闭。
 
-需维护者重点关注的事项（按紧迫度）：
+**Review 瓶颈预警**：15 个待合并 PR 中 8 个来自 lahfir 同日系列，且存在耦合（#608 与 #612 均改 generatePrompt；#609 与 #611 均改流解析）。建议明确合并顺序（如 #607 → #609 → #611 → #608 → #612 → #615 → #614 → #593），避免冲突返工。
 
-1. **[Issue #258](https://redirect.github.com/vercel-labs/json-render/issues/258)**：开放 **8.5 个月**（2026-04-02 起）、4 条评论，是项目最负面的公开信号。PR #600 已声明修复，建议优先评审并回帖确认是否覆盖全部场景。
-2. **[Issue #296](https://redirect.github.com/vercel-labs/json-render/issues/296)**：开放约 **7 个月**、长期零评论。PR #593 已提交修复，应尽快评审关闭，避免继续侵蚀外部工具开发者信任。
-3. **[PR #327](https://redirect.github.com/vercel-labs/json-render/pull/327)**（simonyang08）：开放约 **4 个月**（2026-08-21 起），内容为畸形数组路径索引拒绝。与今日的 #589/#590（JSON Pointer 语义统一）**高度重叠**，存在合并冲突与重复劳动风险，需要维护者明确表态采纳哪条线。
-4. **[Issue #573](https://redirect.github.com/vercel-labs/json-render/issues/573)**：0 条评论、维护者未回应，尽管 PR #601 已给出修复，Issue 本身仍需官方确认。
-5. **系统性风险——评审积压**：17 个待合并 PR、0 合并吞吐，且 94% 来自单一贡献者。建议维护团队尽快批量评审，否则将同时面临贡献者倦怠与修复（含 CVE 修复）滞留发布的双重风险。
-
----
-
-**健康度小结**：活跃度 ★★★★☆ ｜ 问题闭环响应 ★★★★☆ ｜ 合并吞吐 ★☆☆☆☆ ｜ 依赖安全 ★★☆☆☆（待 #598/#599 落地）｜ 社区质量 ★★★★☆
+**数据盲区**：本日 39 条 PR 更新中有 19 条未展示详情（含 12 个已关闭 PR），建议核实该批关闭是真实合并还是批量 stale 清理，以准确评估当日实际代码增量。
 
 </details>
 
@@ -493,111 +486,114 @@
 
 # CopilotKit 项目动态日报
 
-**日期：** 2026-12-16 ｜ **数据周期：** 过去 24 小时 ｜ **仓库：** [CopilotKit/CopilotKit](https://github.com/CopilotKit/CopilotKit)
+**日期**： 2026-12-16 ｜ **仓库**： [CopilotKit/CopilotKit](https://github.com/CopilotKit/CopilotKit)
 
 ---
 
 ## 1. 今日速览
 
-过去 24 小时 CopilotKit 呈现 **"PR 重、Issue 轻"** 的高活跃构建期特征：PR 侧共 21 条更新（16 条待合并、5 条完成合并/关闭），Issue 侧仅 3 条新增且全部处于开放状态，无新版本发布。最亮眼的信号是 Bug [#8816](https://redirect.github.com/CopilotKit/CopilotKit/issues/8816) 当天报告、当天即收获两个独立社区修复 PR（[#8817](https://redirect.github.com/CopilotKit/CopilotKit/pull/8817)、[#8818](https://redirect.github.com/CopilotKit/CopilotKit/pull/8818)），问题响应链路健康。核心团队（tylerslaton、AlemTuzlak）持续推进大规模文档栈重构与 Intelligence 运行时 Compose 集成。发布侧，WIP 状态的 [2.0.0 发布 PR #8185](https://redirect.github.com/CopilotKit/CopilotKit/pull/8185) 持续更新，重大版本临近但尚未落地。
+今日 CopilotKit 整体活跃度处于高位：过去 24 小时 PR 更新 32 条（待合并 22 条，合并/关闭 10 条），新开 Issue 6 条（全部仍为 OPEN，关闭 0 条），并发布新版本 v1.93.0。社区响应速度表现突出——昨日报告的两个核心 Bug（[#8816](https://redirect.github.com/CopilotKit/CopilotKit/issues/8816)、[#8828](https://redirect.github.com/CopilotKit/CopilotKit/issues/8828)）均已出现对应修复 PR，其中 #8816 的修复 [#8818](https://redirect.github.com/CopilotKit/CopilotKit/pull/8818) 已于今日关闭，issue-to-fix 周期不足 24 小时。同时项目正加速向 2.0 推进：[#8832](https://redirect.github.com/CopilotKit/CopilotKit/pull/8832) 已将 widget sandbox 安全修复同步至 2.0 分支，[#8185](https://redirect.github.com/CopilotKit/CopilotKit/pull/8185)（2.0.0 主 PR）与 [#8821](https://redirect.github.com/CopilotKit/CopilotKit/pull/8821)（MCP Apps host 架构整合）持续活跃。今日活跃贡献者超过 10 位，多个 PR 由 Claude Code 辅助生成，工程自动化程度较高。
 
 ---
 
 ## 2. 版本发布
 
-今日无新版本发布。2.0.0 版本仍在 [#8185](https://redirect.github.com/CopilotKit/CopilotKit/pull/8185)（明确标注 "Work in progress, do not merge"）中准备，详见下方路线图分析。
+### [v1.93.0](https://github.com/CopilotKit/CopilotKit/releases)
+
+- **更新内容**： 更新 `@copilotkit/mcp-apps-renderer` 中 MCP Apps widget sandbox（源自 [#8830](https://redirect.github.com/CopilotKit/CopilotKit/pull/8830)）。
+- **⚠️ 破坏性变更**： 若你的 widget 发起网络请求、嵌入 iframe 或加载远程资源，需更新 UI resource 上的 `_meta.ui.csp` 配置，否则这些行为可能被收紧后的 sandbox 默认值阻断。
+- **官方建议**： 建议所有 MCP Apps 用户升级。
+- **配套动作**： [#8832](https://redirect.github.com/CopilotKit/CopilotKit/pull/8832) 已将该修复（含回归测试与迁移指南）同步至 2.0.0 分支，表明这是安全加固性质的全线收紧，v1 与 v2 两条线保持一致。
 
 ---
 
 ## 3. 项目进展
 
-今日 5 条 PR 完成合并/关闭，集中于 **安全加固、SEO 与社区贡献收尾**：
+今日可确认的合并/关闭 PR（可见 4 条，统计数据共 10 条合并/关闭）：
 
-- **[#7971](https://redirect.github.com/CopilotKit/CopilotKit/pull/7971)**（feat(examples): langgraph-fastapi-auth starter）— 社区贡献者 devbymak 的集成示例，提供 Next.js + CopilotKit v2 + FastAPI/AG-UI 架构下的用户鉴权方案。该 PR 自 10-24 开启，历经约 53 天后今日关闭，展示了外部贡献从提交到终态的完整周期。
-- **[#8813](https://redirect.github.com/CopilotKit/CopilotKit/pull/8813)**（feat(docs): security.txt）— 按 RFC 9116 在 docs.copilotkit.ai 提供 `/.well-known/security.txt`，联系方式为 security@copilotkit.ai。补齐了安全漏洞披露的标准化入口。
-- **[#8814](https://redirect.github.com/CopilotKit/CopilotKit/pull/8814)**（feat(showcase): eval-webhook Cloudflare origin lock）— 为 eval-webhook 增加 Cloudflare 来源锁定（含 log/403 两级模式）与请求体大小上限，对齐 highwater#31 的做法，属防御性安全加固。
-- **[#8808](https://redirect.github.com/CopilotKit/CopilotKit/pull/8808)**（a2ui-playground: Bing 站点验证）— 为 A2UI Playground 添加 Bing 站点验证 meta 标签，属 SEO 基础设施。
+| PR | 内容 | 意义 |
+|---|---|---|
+| [#8818](https://redirect.github.com/CopilotKit/CopilotKit/pull/8818) ✅ | integer JSON Schema → number 参数映射修复 | 修复 #8816，响应周期 < 24h |
+| [#8832](https://redirect.github.com/CopilotKit/CopilotKit/pull/8832) ✅ | widget sandbox 默认值同步至 2.0 分支 | 与 v1.93.0 配套，含回归测试与迁移指南 |
+| [#8836](https://redirect.github.com/CopilotKit/CopilotKit/pull/8836) ✅ | 修复 main 分支 typecheck 失败 | 解决 #8730 与 #8636 两个 PR 碰撞导致的 CI 红灯，恢复主干健康 |
+| [#8835](https://redirect.github.com/CopilotKit/CopilotKit/pull/8835) ✅ | Flutter starter 改用 pub.dev 发布版 SDK | `copilotkit init --template claude-managed-agents-flutter` 不再下载 beta SDK，降低上手门槛 |
 
-**进展评估：** 今日合入的多为安全/运维/文档类改进，项目主干功能推进主要仍发生在开放 PR 中（Compose 集成、Channels SDK、文档栈重构，见第 6 节）。整体节奏稳中有进，但大型功能 PR 的评审吞吐略显不足。
+**重要进行中 PR（推进 2.0 主线）**：
+
+- [#8821](https://redirect.github.com/CopilotKit/CopilotKit/pull/8821) — 将共享 MCP Apps host 迁入 core，使 React/Vue/Angular 共用单一 `@modelcontextprotocol/ext-apps` 集成，移除独立 renderer 包。这是 2.0 架构整合的关键一步（标记为 breaking refactor）。
+- [#8185](https://redirect.github.com/CopilotKit/CopilotKit/pull/8185) — 2.0.0 主 PR，持续 WIP 状态。
+- [#8838](https://redirect.github.com/CopilotKit/CopilotKit/pull/8838) — 通过依赖升级清理 Aikido 安全扫描的 critical 发现（Spring 相关发现需框架迁移，保持 open）。
+- [#8840](https://redirect.github.com/CopilotKit/CopilotKit/pull/8840) — Spring AI showcase 从 EOL 的 Spring Boot 3.5/ Framework 6.2 升级至 Spring Boot 4.2 / Spring 7.1 / Spring AI 2.1，Java 生态保持跟进。
+- [#8837](https://redirect.github.com/CopilotKit/CopilotKit/pull/8837) — Svelte 与 React V2 在 chat/threads/memories 上的兼容性扩展。
+
+**小结**： 今日进展集中在「安全加固 + 2.0 架构收敛 + CI 稳定性恢复」三条线，主干恢复可合入状态，v1/v2 双线同步良好。
 
 ---
 
 ## 4. 社区热点
 
-**今日讨论热度最高：[#8816](https://redirect.github.com/CopilotKit/CopilotKit/issues/8816) — `jsonSchemaToActionParameters` 将 integer 属性转为 string 参数**（3 条评论，0 👍）
-
-- **问题核心：** `@copilotkit/shared` 中的 JSON Schema → Action 参数转换未处理 `type: "integer"`：单值 integer 落入 default 分支变成 `string`，integer 数组则生成非法的 `integer[]` 参数类型，直接破坏类型化工具调用的正确性。
-- **社区响应：** 当天出现两个平行修复 PR — [#8817](https://redirect.github.com/CopilotKit/CopilotKit/pull/8817)（gentil93）与 [#8818](https://redirect.github.com/CopilotKit/CopilotKit/pull/8818)（egg119）。后者特别指出同文件中的 `convertJsonSchemaToZodSchema` 已正确映射 integer，本修复实质是补齐行为一致性。
-- **诉求分析：** 这类"当天双修"说明该 Bug 定位清晰、修复面小（单文件单分支），是典型的 good-first-issue 形态；同时提示维护者需尽快裁定取舍其一，避免重复劳动。
-
-**次热点：**
-
-- **[#8820](https://redirect.github.com/CopilotKit/CopilotKit/issues/8820)**（1 条评论）— Meekohi 请求 React v2 的 👍/👎 选中态与 Automatic Learning 解耦。作者做了完整的 pre-flight 检索并引用了 v1 时代的 #2544/#2545，是一位从 v1 迁移到 v2 的老用户，其诉求本质是 **v2 迁移中丢失了 v1 已有的可视化反馈能力**。
-- **[#8815](https://redirect.github.com/CopilotKit/CopilotKit/issues/8815)**（1 条评论）— 请求在 `chatgpt-app-builder` skill 文档中固定替代方案的安装命令、裁剪已弃用的工作流指引，属文档卫生诉求。
+- **[#8816](https://redirect.github.com/CopilotKit/CopilotKit/issues/8816)（3 条评论，今日讨论最多的 Issue）**： `jsonSchemaToActionParameters` 将 integer 属性转为 string 参数、integer 数组转为非法的 `integer[]` 类型。直接影响 schema-first 的 tool 参数定义工作流，已由 [#8818](https://redirect.github.com/CopilotKit/CopilotKit/pull/8818) 快速修复。
+- **[#8820](https://redirect.github.com/CopilotKit/CopilotKit/issues/8820) → [#8844](https://redirect.github.com/CopilotKit/CopilotKit/pull/8844)**： 用户 Meekohi 指出 React v2 工具栏 thumbs-up/down 缺少独立于 Automatic Learning 的视觉选中状态——该需求在 v1 时代已由 #2545 解决，v2 出现回归。**当天即有社区 PR #8844 响应**（保留选中状态与 `aria-pressed`），诉求是评分 UI 的反馈闭环。
+- **Angular 2.0 RC 双 Issue（[manfredsteyer](https://github.com/manfredsteyer)，知名 Angular 专家）**： [#8825](https://redirect.github.com/CopilotKit/CopilotKit/issues/8825)（生产环境启动后注册 agent 崩溃）与 [#8828](https://redirect.github.com/CopilotKit/CopilotKit/issues/8828)（standardUI Text 与 A2UI 1.0 basic catalog 不兼容，官方 43 个 basic catalog 示例中 36 个受影响）。高影响力用户在 RC 阶段的深度测试，反映 Angular 支持的真实生产诉求。
+- **[#8822](https://redirect.github.com/CopilotKit/CopilotKit/issues/8822)**： Showcase 视觉回归（Sunset 渐变与 D6 fixture 不一致），由社区成员主动比对 fixture 提出，显示项目 fixture 质量文化深入人心。
 
 ---
 
 ## 5. Bug 与稳定性
 
-按严重程度排列（标注修复状态）：
+按严重程度排列：
 
-| 严重度 | 问题 | 状态 |
-|---|---|---|
-| 🔴 高 | **Agent 运行序列化竞态**：`@copilotkit/core` 在 `@ag-ui/client` 的 `await onInitialize(...)` 窗口内未序列化运行，可能触发同一 agent 并发运行 → [#8794](https://redirect.github.com/CopilotKit/CopilotKit/pull/8794)（修复 PR，12-13 起，仍开放） | 修复中 |
-| 🟠 中高 | **JSON Schema integer 类型映射错误**：工具参数类型静默退化为 string → [#8816](https://redirect.github.com/CopilotKit/CopilotKit/issues/8816) | ✅ 已有 2 个 fix PR（[#8817](https://redirect.github.com/CopilotKit/CopilotKit/pull/8817)、[#8818](https://redirect.github.com/CopilotKit/CopilotKit/pull/8818)） |
-| 🟠 中高 | **LangGraph 流提前关闭**：服务端仍在运行时流断开，`RUN_FINISHED` 早于最终状态上报，用户拿到不完整的 agent 状态 → [#8811](https://redirect.github.com/CopilotKit/CopilotKit/pull/8811)（升级 `@ag-ui/langgraph` 至 0.0.49） | 修复中 |
-| 🟡 中 | **Python SDK 载体解析过宽**：`_properties_from_carrier` 将任何含顶层 `actions`/`context` 键的非命名空间 dict 误判为 CopilotKit 载荷，与 ag-ui-langgraph ≥ 0.0.42 转发的 `configurable` 冲突 → [#8607](https://redirect.github.com/CopilotKit/CopilotKit/pull/8607)（11-30 起，仍开放） | 修复中 |
-| 🟢 低 | **架构文档过期**：`.claude/docs/architecture.md` 中 4 处陈述与 v1/v2 实际代码结构不符 → [#8812](https://redirect.github.com/CopilotKit/CopilotKit/pull/8812)（修复 PR） | 修复中 |
+| 严重度 | Issue/问题 | 描述 | 修复状态 |
+|---|---|---|---|
+| 🔴 高 | [#8825](https://redirect.github.com/CopilotKit/CopilotKit/issues/8825) | Angular 2.0 RC **生产环境崩溃**：启动后注册 self-managed agent（如 lazy route 中从配置文件加载 URL）时抛错 | ❗ 暂无 fix PR，需优先跟进 |
+| 🔴 高 | [#8828](https://redirect.github.com/CopilotKit/CopilotKit/issues/8828) | standardUI Text 拒绝 A2UI 1.0 的 `variant` 属性，36/43 官方示例丢失 Text 渲染 | 🟡 fix PR [#8829](https://redirect.github.com/CopilotKit/CopilotKit/pull/8829) 已提交（含 block markdown 渲染增强） |
+| 🟠 中 | [#8816](https://redirect.github.com/CopilotKit/CopilotKit/issues/8816) | integer 类型映射错误导致 tool 参数类型不符 | ✅ [#8818](https://redirect.github.com/CopilotKit/CopilotKit/pull/8818) 已关闭 |
+| 🟠 中 | 依赖安全 | Aikido 扫描多项 critical 发现 | 🟡 [#8838](https://redirect.github.com/CopilotKit/CopilotKit/pull/8838) 处理中（Spring 项待框架迁移） |
+| 🟡 低 | [#8822](https://redirect.github.com/CopilotKit/CopilotKit/issues/8822) | Showcase 渐变渲染不一致（仅视觉，影响面小） | 暂无 |
+| 🟡 低 | [#8815](https://redirect.github.com/CopilotKit/CopilotKit/issues/8815) | 已废弃 skill 的替代安装命令失效、指引过时 | 暂无 |
 
-**稳定性判断：** 今日暴露的均为正确性/竞态类问题而非崩溃回归，且全部已有对应修复在途（其中 #8816 实现当日响应），整体修复管线通畅；但 #8794、#8607 两个修复 PR 已滞留数日，建议加快评审。
+另注意：今日 main 分支曾因 PR 碰撞出现 typecheck 失败（#8730 + #8636），已由 [#8836](https://redirect.github.com/CopilotKit/CopilotKit/pull/8836) 当日修复——CI 稳定性风险敞口时间短，处置迅速。
 
 ---
 
 ## 6. 功能请求与路线图信号
 
-**新功能请求（尚无 PR）：**
+| 需求 | 来源 | 对应 PR | 纳入下一版本可能性 |
+|---|---|---|---|
+| React v2 thumbs 选中状态 | [#8820](https://redirect.github.com/CopilotKit/CopilotKit/issues/8820) | [#8844](https://redirect.github.com/CopilotKit/CopilotKit/pull/8844) 已提交 | 高——同日响应，直指 v2 UI 回归 |
+| HITL `respond()` 支持 per-call `followUp` 覆盖 | [#8824](https://redirect.github.com/CopilotKit/CopilotKit/pull/8824) | 本身即 PR | 中高——API 精细化方向明确 |
+| Teams Adaptive Cards 支持 Image size | [#8842](https://redirect.github.com/CopilotKit/CopilotKit/pull/8842) | 本身即 PR | 中——channels 能力持续扩展 |
+| Svelte 与 React V2 全面对齐 | [#8837](https://redirect.github.com/CopilotKit/CopilotKit/pull/8837) | 本身即 PR | 中——延续 #5905 长线工作 |
 
-- [#8820](https://redirect.github.com/CopilotKit/CopilotKit/issues/8820)：React v2 聊天工具的 👍/👎 视觉选中态与 Automatic Learning 独立。诉求明确、范围收敛，是较可能进入下一批 UI 迭代的候选。
-
-**路线图信号（按重要性）：**
-
-1. **[2.0.0 发布 PR #8185](https://redirect.github.com/CopilotKit/CopilotKit/pull/8185)**（11-03 起，WIP）— 最强版本信号。结合 [#8812](https://redirect.github.com/CopilotKit/CopilotKit/pull/8812) 揭示的 `src/v1-deprecated/` 目录结构，2.0.0 很可能正式确立 v2 为默认 API 并归档 v1。
-2. **[#8819](https://redirect.github.com/CopilotKit/CopilotKit/pull/8819)**（feat(runtime): compose 选项）— 由核心成员 AlemTuzlak 提交：Intelligence 运行时新增 `compose: { url }` 配置，agent 获得 `compose_ui` 工具，生成结果作为常规 generative UI 呈现，并与 Intelligence 的 Learning 机制联动。**指向 Intelligence 平台的战略级集成。**
-3. **[#8810](https://redirect.github.com/CopilotKit/CopilotKit/pull/8810)**（feat(channels)）— Slack/Teams 适配器可自托管、支持多 workspace/租户与 turn 外主动发帖。Channels SDK 正从单会话工具向企业级多租户消息基础设施演进。
-4. **文档栈大型重构**（[#8486](https://redirect.github.com/CopilotKit/CopilotKit/pull/8486) 按框架×前端组合补全 quickstart、[#8456](https://redirect.github.com/CopilotKit/CopilotKit/pull/8456) Vue subagent 示例、[#8309](https://redirect.github.com/CopilotKit/CopilotKit/pull/8309) Python quickstart 完整化、[#8483](https://redirect.github.com/CopilotKit/CopilotKit/pull/8483) 全栈预览）— tylerslaton 领衔的多 PR 堆栈式重构，瞄准 2.0 前的文档全面换代。
-5. **[#8683](https://redirect.github.com/CopilotKit/CopilotKit/pull/8683)** — `respond()` 支持按次调用的 `followUp` 覆盖（源自 #3206），补齐 human-in-the-loop 场景下"人决定 agent 是否重跑"的关键灵活性。
-6. **[#8388](https://redirect.github.com/CopilotKit/CopilotKit/pull/8388)** — 将 A2UI Playground 部署至 open.bot/a2ui，承接 Google A2UI 发布带来的外部流量，属生态卡位动作。
+**路线图信号判断**：① **2.0.0 临近**——sandbox 安全修复已主动回移 2.0 分支（#8832）、MCP Apps host 架构整合（#8821）落地中；② **多框架平权**是明确主线（Vue 文档栈 #8486、Svelte 兼容 #8837、Flutter 模板 #8835、Spring 升级 #8840 齐头并进）；③ **A2UI 1.0 catalog 对齐**成为当前兼容性工作的焦点（#8828/#8829）。
 
 ---
 
 ## 7. 用户反馈摘要
 
-- **类型化工具调用是刚需**（[#8816](https://redirect.github.com/CopilotKit/CopilotKit/issues/8816)）：用户在实际业务中依赖 JSON Schema 定义带 integer 参数的 agent 工具，类型静默退化为 string 会直接破坏调用契约——3 条评论也印证了该问题的受关注度。
-- **v1→v2 迁移体验存在断点**（[#8820](https://redirect.github.com/CopilotKit/CopilotKit/issues/8820)）：用户自建了 `onThumbsUp`/`onThumbsDown` 反馈记录，但官方 React v2 聊天 UI 不再展示选中态。痛点不是"功能缺失"而是"已有能力的视觉回归"，且被 Automatic Learning 强耦合。
-- **生产级工作负载正在压测核心链路**（[#8794](https://redirect.github.com/CopilotKit/CopilotKit/pull/8794)、[#8811](https://redirect.github.com/CopilotKit/CopilotKit/pull/8811)）：并发竞态与 LangGraph 流截断这类问题，通常只在真实生产部署（多用户并发、长时流式会话）中暴露，侧面说明 CopilotKit + LangGraph + AG-UI 组合已进入严肃使用阶段。
-- **文档中的弃用指引造成实操困惑**（[#8815](https://redirect.github.com/CopilotKit/CopilotKit/issues/8815)）：skill 文档一面标注 DEPRECATED 一面让用户自行拼装替代安装命令，用户体验断崖。
-- **HITL 场景灵活性诉求**（[#8683](https://redirect.github.com/CopilotKit/CopilotKit/pull/8683)）：agent 提案 → 人类批准/否决后是否重新运行 agent，需要逐次决策而非注册期静态配置。
+- **Angular 生产用户的痛点**：从配置文件延迟加载 agent URL、在 lazy route 中注册 agent 是真实部署模式，RC 在此场景直接崩溃（#8825）；A2UI 兼容性缺口会让大量标准 UI 组件“无法显示”（#8828）——这两点直接影响 Angular 用户对 2.0 的升级信心。
+- **React v2 用户的体验缺口**：`onThumbsUp`/`onThumbsDown` 能记录评分“但界面上看不见”，评分反馈闭环缺一环（#8820）。
+- **工具开发者的准确性诉求**：JSON Schema integer 被静默转为 string（#8816），暴露 schema 转换层的类型忠实度问题——所幸 `convertJsonSchemaToZodSchema` 已有正确映射，修复路径清晰。
+- **文档/上手摩擦**：DEPRECATED skill 指向已更名的替代品且安装命令失效（#8815），模板中 beta SDK 依赖已通过 #8835 消除。
+- **正面信号**：Issue 报告普遍附带完整复现步骤与 fixture 链接（如 #8822 直接比对 D6 fixture 行号），社区质量参与度高；多个修复 PR 在 24 小时内出现，用户反馈被快速消化。
 
 ---
 
 ## 8. 待处理积压
 
-**建议维护者优先关注：**
-
-| 项目 | 开启至今 | 事项 | 提醒 |
+| 项 | 开启时间 | 积压时长 | 提醒 |
 |---|---|---|---|
-| [#8185](https://redirect.github.com/CopilotKit/CopilotKit/pull/8185) | ~6 周 | 2.0.0 发布 PR | 2.0 相关文档栈（#8483/#8486/#8456）尚未合入，发布列车被文档重构阻塞，需明确合入顺序 |
-| [#8309](https://redirect.github.com/CopilotKit/CopilotKit/pull/8309) | ~5 周 | Python quickstart 修复 | 文档栈最底部 PR，是其他堆栈 PR 的前置 |
-| [#8388](https://redirect.github.com/CopilotKit/CopilotKit/pull/8388) | ~4.5 周 | A2UI Playground 上线 open.bot | 外部流量承接存在时间窗口，拖延即流失 |
-| [#8456](https://redirect.github.com/CopilotKit/CopilotKit/pull/8456) / [#8486](https://redirect.github.com/CopilotKit/CopilotKit/pull/8486) | ~4 周 | 文档栈堆叠 PR | 堆叠式 PR 链上任何一环卡住都会级联延迟 |
-| [#8607](https://redirect.github.com/CopilotKit/CopilotKit/pull/8607) | ~2.5 周 | Python SDK 载体解析修复 | 影响 ag-ui-langgraph ≥ 0.0.42 用户的兼容性 |
-| [#8683](https://redirect.github.com/CopilotKit/CopilotKit/pull/8683) | ~1.5 周 | followUp 按次覆盖 | 已有清晰动机 issue（#3206），评审价值高 |
+| [#8185](https://redirect.github.com/CopilotKit/CopilotKit/pull/8185)（2.0.0 主 PR） | 2026-11-03 | **43 天** | 主动 WIP，但体量大，建议给出阶段性拆分或里程碑说明 |
+| [#8309](https://redirect.github.com/CopilotKit/CopilotKit/pull/8309)（Python quickstart 完整化） | 2026-11-10 | 36 天 | 文档修复长期挂起，影响 Python 新用户上手 |
+| [#8456](https://redirect.github.com/CopilotKit/CopilotKit/pull/8456)（Vue subagent delegation 文档示例） | 2026-11-17 | 29 天 | 文档页已上线但缺前端示例，内容完整性缺口 |
+| [#8483](https://redirect.github.com/CopilotKit/CopilotKit/pull/8483) / [#8486](https://redirect.github.com/CopilotKit/CopilotKit/pull/8486)（shell-docs 栈） | 2026-11-19 | 27 天 | 标注 "do not merge" 的预览 PR，受 stack 结构约束，建议给出合入计划 |
+| [#8825](https://redirect.github.com/CopilotKit/CopilotKit/issues/8825)（Angular 生产崩溃） | 2026-12-15 | 1 天（新） | 虽是新 Issue，但为**生产级崩溃且暂无 fix PR**，来自高影响力贡献者，建议优先排期 |
 
-**流程观察：** #7971 从提交到关闭历时约 53 天，反映外部社区贡献的评审周期偏长；今日 #8817/#8818 两个平行修复 PR 待裁定，建议尽快择一合入并关闭另一个，避免社区重复投入。
+**积压健康度提示**： 今日 6 个新 Issue 全部 OPEN、关闭 0 条，短期 issue 关闭率承压；但其中 3 个已有在途 fix PR（#8818/#8829/#8844），实际消化能力良好。PR 侧积压以文档栈与 2.0 主线为主，属可控的结构性积压。
 
 ---
 
-*数据来源：GitHub 公开仓库动态（过去 24 小时）。本报告基于提交/Issue/PR 元数据生成，评论内容以摘要为准。*
+**健康度总评**： 🟢 良好。发布节奏稳定（v1.93.0 安全加固到位且同步 2.0 分支）、issue 响应速度处于同类项目前列（< 24h）、贡献者基础广泛、CI 问题当日修复。需重点关注：Angular 2.0 RC 生产崩溃（#8825）的修复排期，以及 2.0.0 与文档栈长尾 PR 的合入节奏。
 
 </details>
 

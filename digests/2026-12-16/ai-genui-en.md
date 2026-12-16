@@ -1,6 +1,6 @@
 # Generative UI Ecosystem Digest 2026-12-16
 
-> Issues: 62 | PRs: 98 | Projects covered: 4 | Generated: 2026-12-15 18:55 UTC
+> Issues: 47 | PRs: 138 | Projects covered: 4 | Generated: 2026-12-16 11:22 UTC
 
 - [a2ui](https://github.com/a2ui-project/a2ui)
 - [OpenUI](https://github.com/thesysdev/openui)
@@ -13,68 +13,76 @@
 
 # Generative UI Ecosystem Cross-Project Report — 2026-12-16
 
+**Projects compared:** a2ui · OpenUI (thesysdev) · json-render (Vercel Labs) · CopilotKit
+
 ---
 
 ## 1. Ecosystem Overview
 
-The generative UI space has clearly transitioned from experimentation to **production hardening**: all four projects are spending their energy on correctness (spec conformance, parser robustness, streaming reconciliation) rather than net-new surface area. The dominant convergence point is **agentic integration** — MCP tool-calling, coding-agent onboarding, and LLM-emitted-spec validation now appear as first-class workstreams in every repo. Release postures split sharply: OpenUI is shipping patch releases daily, while a2ui (v1.0) and CopilotKit (2.0.0) are accumulating breaking changes for major cuts, and json-render has stalled at zero merges despite heavy inbound work. Notably, A2UI is emerging as a shared protocol layer — CopilotKit hosts an A2UI playground (#8388) while the a2ui project syncs Google's internal catalog to its public repo (#4797), signaling early cross-project standardization.
+The generative UI space is splitting into complementary layers that are all simultaneously converging on production readiness: **a2ui** is stabilizing a vendor-neutral wire protocol, **CopilotKit** is shipping a mature full-stack framework (v1.93 → 2.0 RC), **OpenUI** is hardening an LLM-targeted UI DSL and runtime, and **json-render** is maturing a streaming JSON-render library. All four show unusually high 24-hour throughput (27–72 items touched per project), with activity concentrated in three shared workstreams: robustness against imperfect LLM output, security hardening of untrusted agent-generated content, and cross-platform renderer expansion. A notable cross-pollination signal: CopilotKit is actively aligning with the a2ui 1.0 catalog (#8828, #8841), suggesting A2UI is emerging as the de facto interop layer. Across all projects, AI coding agents have become an explicit first-class consumer — not just a build tool.
 
 ---
 
 ## 2. Activity Comparison
 
-| Project | Issues (24h) | PRs (24h) | Release Status | Throughput Signal |
+| Project | Issues (24h) | PRs (24h) | Release Status | Fix Velocity Signal |
 |---|---|---|---|---|
-| **a2ui** | 42 touched (39 open / 3 closed) | 50 touched (46 open / 4 completed) | None — 5 breaking-change PRs queued for v1.0 | Highest volume; completion ratio ~9%, review backlog 2–3+ weeks |
-| **OpenUI** | 12 new open / 0 closed | 10 active (7 open / 3 merged) | **3 patch releases shipped** (react-headless 0.20.6, react-ui 0.20.6, cli 0.6.5) | Fastest cycle: same-day issue→fix→release; issues not yet closed |
-| **json-render** | 5 updated | 17 open (16 from a single contributor) | None; npm stuck at 0.24.0, no GitHub Releases ever | **0 merges, 0 closures** — inbound value with zero outbound throughput |
-| **CopilotKit** | 3 new open | 21 touched (16 open / 5 merged/closed) | None — "2.0.0" WIP PR (#8185) open ~6 weeks | Healthiest balance: ~24% merge rate, same-day closures on small PRs |
+| **a2ui** | 22 updated · **16 closed** (~73%) | 50 updated · 10 closed · ~40 in flight | 0 repo releases (catalog-level `v1.0.0-alpha.12`) | Spec-sweep cluster filed & closed in 1–2 days |
+| **CopilotKit** | 6 open (all filed 12-15) | 32 updated · 10 merged · 22 open | ✅ **v1.93.0 shipped today** (security/CSP); 2.0.0 in flight | Bug → fix PR in ~1 day; fix #8818 already merged |
+| **json-render** | 9 updated (incl. #562, #258 closed) | 39 updated · **24 closed** · 15 open | 0 releases (last: 0.24.0; ~0.25.0 accumulating) | Fresh reports fixed in ~2 days; ⚠️ **fixes unpublished on npm** |
+| **OpenUI** | 10 updated · 0 closed | 17 updated · 5 closed · 12 open | 0 releases (Changesets #1992 queued — imminent) | 4 of 6 bugs have fix PRs within ~24h, **all unmerged** |
+
+**Takeaway:** a2ui and json-render lead raw closure volume; CopilotKit leads release discipline (only project to ship today, on both 1.x and 2.0 tracks); OpenUI leads report-to-fix-PR speed but has a landed-output deficit (0 issues closed, 0 runtime fixes merged today).
 
 ---
 
 ## 3. Shared Feature Directions
 
-| Direction | Projects | Specific Evidence |
+| Direction | Projects & Evidence | Underlying Need |
 |---|---|---|
-| **MCP / tool-calling robustness** | OpenUI, json-render, CopilotKit | OpenUI #1866 (tool results return `null`, text joined without separators); json-render #575–#578 (acyclic flat schemas for Gemini/OpenAI, JSON-stringified args, union error unwrapping); CopilotKit @​ag-ui/langgraph bumps and action-parameter typing |
-| **LLM output validity / anti-hallucination** | All four | json-render #588 (default prompt *induces* hallucinated components); a2ui's 16-issue conformance wave #4772–#4795; OpenUI lang-core #1978/#1980 (parser fragility); CopilotKit #8816 (integer→string schema coercion) |
-| **Streaming correctness & state recovery** | a2ui, CopilotKit | a2ui Express stream desync #4812/#4825 and the 7-comment reconnect API request #4620; CopilotKit run-serialization race #8794 and stream recovery #8811 |
-| **Multi-channel chat delivery** | OpenUI, CopilotKit | OpenUI's 5-channel suite + Feishu/Lark request #1951; CopilotKit hostable multi-tenant Slack/Teams adapters #8810 |
-| **Coding-agent-first DX** | OpenUI, CopilotKit, a2ui | OpenUI non-TTY key minting #1966 (167 failed agent runs cited); CopilotKit app-builder skills #8815; a2ui `simple_chat` samples refresh #4693 |
-| **Docs & onboarding debt** | All four | a2ui's 7-issue docs purge (#4805–#4811); json-render #258 (8.5-month-old "can't build the project" thread); CopilotKit's stacked docs re-architecture; OpenUI template refresh #1932 |
+| **Robustness against messy model output** | OpenUI #1978 (one apostrophe destroys full output), #1980 (exponential parse/DoS); json-render #609/#611/#614 (malformed JSONL, stream state corruption); a2ui wire error contract #4772 | LLM output is untrusted, malformed, and adversarial in practice — runtime survival is the #1 engineering concern |
+| **Security hardening of generated UI** | a2ui URL policy #4102 + DataModel hardening #4763; CopilotKit v1.93.0 CSP sandbox + Aikido findings; json-render Satori SVG injection #547 + secret masking #581 | Generated UIs embed frames, load remote assets, and render untrusted text — sandboxing is becoming baseline |
+| **AI coding agents as first-class users** | a2ui drop-in skills #4829/#4830 + assistant guide #3261; OpenUI CLI agent self-service #1986/#1987; CopilotKit skill hygiene #8815 + Claude Code attribution on PRs | Frameworks now optimize docs/CLIs/skills so coding agents can use *them* correctly — a new distribution channel |
+| **Cross-platform renderer expansion** | a2ui: Angular, Lynx/ByteDance, Dart/Swift/TS; CopilotKit: React/Vue/Angular/Svelte/Flutter/Spring; OpenUI: Swift/WidgetKit #1984; json-render: TUI + SVG | One protocol, many surfaces — native/mobile/widget targets are table stakes |
+| **Prompt fidelity & schema-constrained generation** | json-render #588 (default prompts hallucinate) + #608/#612; a2ui catalog negotiation #4697/#4831; CopilotKit #8816 (integer→string type coercion) | Preventing models from inventing components/data via catalog- and schema-driven validation |
+| **State identity & resilience** | a2ui #4620 (renderer reconnect/late-join, 10 comments); OpenUI #1989 (stable `@Each` IDs); json-render #614 (immutable stream snapshots) | Production multi-device/streaming sessions need reconstructable, identity-stable state |
+| **Standards interop (MCP / A2UI)** | CopilotKit: MCP Apps host + `ext-apps` consolidation #8821, A2UI catalog compat #8828; OpenUI: MCP tool-result handling #1866 | Ecosystem converging on MCP for tools and A2UI for UI interchange |
 
 ---
 
 ## 4. Differentiation Analysis
 
-| Dimension | a2ui | OpenUI | json-render | CopilotKit |
+| Dimension | a2ui | CopilotKit | OpenUI | json-render |
 |---|---|---|---|---|
-| **Core focus** | Protocol & wire-format specification (pre-1.0) | Component library + channel adapters + Cloud gateway | Multi-target JSON-spec renderer (8 renderers incl. Ink, PDF, Email) | Full-stack agent framework (runtime, chat UI, Learning, integrations) |
-| **Target users** | SDK/renderer implementers; enterprise (Delphi VCL #4624); multi-catalog apps | Developers shipping agent chat frontends; Chinese enterprise (Feishu) | Library adopters embedding LLM→UI; TUI/agent-terminal use cases | Production app builders; LangGraph/FastAPI/AG-UI backends |
-| **Technical approach** | Multi-SDK parity (TypeScript, Python, Dart, Swift), conformance YAML, server-side macros | React headless+UI split, lang-core DSL, channels SDK, hosted Cloud | Schema validation with self-repair (#605), satori image rendering, RFC 6901/6902 pointers | Runtime intelligence, Compose-based generative UI (#8819), open.bot playground |
-| **Governance posture** | Google-influenced, institutional spec rigor | Small core team + Changesets automation | Maintainer-silent; one external contributor carrying the fix queue | Commercial-backed, deliberate v1→v2 migration path |
+| **Layer** | Protocol + multi-SDK + catalogs | End-to-end framework/product | UI DSL + runtime + renderers | Render library (React-centric) |
+| **Target user** | Agent platform vendors, enterprises (Bloomberg, ByteDance) | App developers shipping copilots (React-first, broadening) | Developers embedding agent chat, iOS/Swift teams | Next.js/Vercel-stack developers |
+| **Technical approach** | Spec conformance suites, versioned catalogs, cross-SDK negotiation | Batteries-included: HITL, feedback, channels (Teams), Cloud/self-hosted Intelligence | Constrained DSL generated by LLMs, lang-core parser | JSON spec + streaming patch pipeline, `catalog.prompt()` |
+| **Stage** | Pre-1.0 hardening (alpha.12) | Most mature: v1.93 + 2.0 RC | 1.x with robustness debt | 0.x (0.24.0), dev-infra debt just cleared |
 
-The clearest split: **a2ui is building the protocol** others may target; **CopilotKit is building the product framework** on top of agent infra; **OpenUI is building the frontend toolkit + delivery channels**; **json-render is building the rendering substrate** that everything else could sit on.
+**Key contrasts:** a2ui competes on *interoperability guarantees* (conformance, security contracts); CopilotKit on *breadth and product surface* (6+ frameworks, channels, commercial backing); OpenUI on *language-level expressiveness with safe LLM authoring*; json-render on *streaming fidelity and lightweight integration*. Notably, they are becoming complementary rather than purely rivalrous — CopilotKit consuming the A2UI catalog is the clearest evidence.
 
 ---
 
 ## 5. Community Momentum & Maturity
 
-- **a2ui — highest volume, implementer-grade maturity.** ~30 issues in 2 days, 15+ contributors, near-instant triage (`first-line-handled` labels), and a third-party ecosystem forming (new renderer submissions, Google internal→public catalog sync). Weakness: 46 open PRs vs 4 completions — **review bandwidth, not engineering capacity, is the ceiling**; a P1 (#4009) sits untriaged for 6 weeks.
-- **CopilotKit — healthiest throughput balance.** 5 merges in 24h, two *independent* same-day fix PRs for the same bug (#8817/#8818) — a strong signal of an engaged contributor pool. Risks: 0 👍 reactions across items, an opaque 6-week "2.0.0" mega-PR, and interdependent docs stacks prone to rot.
-- **OpenUI — fastest iteration, narrowest base.** 3 releases in one day and a tight issue→fix loop, but heavily concentrated: one contributor filed 7 of 12 issues, and two critical parser bugs (#1980 exponential blowup — a DoS vector on untrusted input; #1978 apostrophe destroying full replies) sit untriaged with 0 comments.
-- **json-render — paradoxical and at-risk.** Deep external investment (16 researched fix PRs from one contributor in a day, covering a live CVE) but **zero maintainer response, zero merges, zero releases**. Users on 0.24.0 remain exposed to CVE-2026-94545 and a secret-leaking tui peer pin (#562). If throughput doesn't recover, this fix corpus will fork or rot.
+- **Momentum leader (volume):** json-render — 48 items, 24 PR closures, 10+ external authors — but heavily driven by one contributor's 8-PR series (#593–#615); sustainability depends on maintainer review capacity.
+- **Momentum leader (quality of signal):** a2ui — 72 items, 73% issue closure, and enterprise-grade contributors (Bloomberg, ByteDance/Lynx, Angular ecosystem). Risk: 4-PR Angular series and PRs aged 22–61 days (#4399, #3261) awaiting review.
+- **Most responsive to users:** CopilotKit — 1-day median bug→fix turnaround, upstream security releases on two tracks, and a prominent external educator (manfredsteyer) actively stress-testing Angular 2.0 RC — early-adopter feedback loop at production relevance.
+- **Fastest triage, slowest landing:** OpenUI — external contributors dominate both reports and fixes (4/6 bugs with PRs in ~24h), plus direct LangChain vendor engagement (#1981); but zero closures today and unmerged fixes mean community energy isn't yet converting to shipped value.
+- **Maturity ordering:** CopilotKit (shipped product, dual-track releases) > a2ui (protocol stabilizing, enterprise adoption) > OpenUI (mid-stage, robustness debt) > json-render (earliest versioning; also the weakest on release discipline — security fixes #547/#581 remain **unpublished on npm**).
 
 ---
 
 ## 6. Trend Signals
 
-1. **Coding agents are now a primary user class.** OpenUI fixed non-TTY key minting specifically because agents failed 167 times; CopilotKit maintains agent skills as docs. Design for headless, non-interactive, machine-driven workflows is no longer optional.
-2. **MCP is the interop layer of record.** Three of four projects spent today's effort on MCP/tool-schema correctness — compatibility failures with Gemini/OpenAI tool calling are the new "browser compatibility" problem.
-3. **The quality frontier is LLM-output validity.** Every project's top bugs trace to models emitting malformed or hallucinated specs (json-render #588 being the starkest: the library's own default prompt encourages hallucination). Expect validation-plus-auto-repair patterns (json-render #605) and conformance suites (a2ui) to become standard.
-4. **Protocol standardization is beginning.** A2UI's Google-backed 1.0 push, CopilotKit's A2UI playground, and multi-SDK renderer ports (including Delphi) suggest the space is consolidating around a wire format — early-mover bets matter now.
-5. **Streaming state reconciliation is the production blocker.** Reconnect/late-join recovery (a2ui #4620, 7 comments), race conditions (CopilotKit #8794), and progressive-rendering desync (a2ui #4812) all show users deploying these stacks for real-time, resilient sessions — not demos.
-6. **Review bandwidth is the ecosystem-wide constraint.** Every digest names maintainer throughput as the bottleneck (a2ui's 2–3-week PR queue, CopilotKit's 7.5-week #7971, json-render's total stall). For adopters: **contributor responsiveness, not star count, is the maturity metric to evaluate** — OpenUI and CopilotKit currently clear that bar, a2ui clears it for issues but not PRs, and json-render does not.
+1. **Untrusted-output hardening is the new baseline.** Every project touched it today: CSP sandboxing (CopilotKit v1.93.0), URL policies (a2ui #4102), parser DoS fixes (OpenUI #1980), dependency CVEs (json-render Satori). *For developers: assume generated UI content is hostile input; budget for CSP/migration work when upgrading.*
+2. **A2UI is emerging as the interop standard.** CopilotKit's catalog-compatibility work (#8828: 36/43 catalog examples losing Text elements) plus Bloomberg/ByteDance adoption signals protocol-level consolidation. *Watch A2UI 1.0 finalization; alignment now reduces future rework.*
+3. **MCP is the assumed tool backbone.** MCP Apps consolidation (CopilotKit #8821) and spec-complete tool-result handling (OpenUI #1866) show MCP support shifting from differentiator to requirement.
+4. **AI coding agents are a distribution channel.** All four projects now ship agent-readable skills, self-service CLIs, or verification guides. *Projects ignoring agent ergonomics will lose adoption to those that don't.*
+5. **Silent failures are no longer tolerated.** The top complaint mode across OpenUI (#1978, #1866), json-render (#196/#420), and a2ui (#4528) is *silent data loss*. Diagnostics and observable failure semantics are a competitive requirement.
+6. **Upstream dependency churn is a recurring operational risk.** Zod 4 (json-render #297), LangChain stream retirement (OpenUI #1981, time-bound), Spring EOL (CopilotKit #8840), tui/scriptc ranges (json-render #581/#573). *Pin versions; audit peer ranges before adopting.*
+
+**Portfolio guidance:** choose **CopilotKit** for product-grade multi-framework copilots (verify Angular RC #8825 and Helm chart ≥0.18.13 first); **a2ui** for protocol-level interop and multi-vendor agent UIs (track #4620/#4766 before v1.0); **OpenUI** for lightweight DSL-driven agent UI with strong Swift support (parser robustness fixes imminent via #1992); **json-render** for React/Next streaming UIs — but hold until 0.25.0 ships so today's security fixes reach npm.
 
 ---
 
@@ -85,115 +93,80 @@ The clearest split: **a2ui is building the protocol** others may target; **Copil
 
 # a2ui Project Digest — 2026-12-16
 
+**Repo:** [a2ui-project/a2ui](https://github.com/a2ui-project/a2ui) | **Category:** AI Agent UI Protocol (multi-language SDKs, renderers, catalogs)
+
 ---
 
 ## 1. Today's Overview
 
-a2ui shows **very high activity** for the reporting window: 42 issues (39 open, 3 closed) and 50 PRs (46 open, 4 completed) touched in the last 24 hours, with no new release published. The project is clearly in an intense **v1.0 hardening phase**: a systematic spec-conformance audit by [gspencergoog](https://github.com/gspencergoog) produced ~16 discrepancy issues on 2026-12-14 (#4772–#4795), all traced to "porting a renderer to use 1.0," and a large alignment PR ([#4798](https://redirect.github.com/a2ui-project/a2ui/pull/4798)) landed in response. Parallel workstreams include a Python macro-system overhaul (three breaking-change PRs in flight), Express stream correctness fixes, and a coordinated documentation modernization sprint to purge v0.8/v0.9 references. Project health is strong — 15+ distinct contributors, near-immediate triage (most new issues carry `first-line-handled`), and same-day fix PRs — but **review bandwidth is the emerging bottleneck**, with several community PRs sitting in `needs review` for 2–3+ weeks.
-
----
+a2ui is in an intense **v1.0 hardening phase**, with 22 issues and 50 PRs updated in the last 24 hours (72 items total) and zero releases published. Issue throughput is exceptional: 16 of 22 updated issues (~73%) were closed, driven almost entirely by a systematic spec-conformance sweep from core maintainer `gspencergoog`, who filed ~13 spec/blueprint discrepancy issues on Dec 13–14 and closed nearly all of them by Dec 15 — a 1–2 day turnaround that signals strong maintainer capacity. With 40 PRs still in flight, the dominant workstreams are Python SDK breaking changes (macros, builders), Angular renderer legacy removal, and cross-SDK catalog negotiation fixes. Community contribution flow is healthy (Lynx/ByteDance, Bloomberg, Angular, and web_core contributors all active). **Overall health: very active, high-velocity, converging toward a stable v1.0 release line.**
 
 ## 2. Releases
 
-No new releases in this period. Notably, **five breaking-change PRs are queued without a version cut** ([#4801](https://redirect.github.com/a2ui-project/a2ui/pull/4801), [#4824](https://redirect.github.com/a2ui-project/a2ui/pull/4824), [#4534](https://redirect.github.com/a2ui-project/a2ui/pull/4534), [#4528](https://redirect.github.com/a2ui-project/a2ui/pull/4528), [#4817](https://redirect.github.com/a2ui-project/a2ui/issues/4817)), signaling a significant version bump is being accumulated for the v1.0 stabilization release.
-
----
+No new releases in this window. Note that a2ui currently versions at the **catalog level** rather than via repo-level GitHub releases (e.g., Foundation Catalog tracking `v1.0.0-alpha.12` in [#4830](https://redirect.github.com/a2ui-project/a2ui/pull/4830)), so "release" signals manifest as merged spec/SDK PRs.
 
 ## 3. Project Progress
 
-**Completed/closed in last 24h:**
-- [Issue #4775](https://redirect.github.com/a2ui-project/a2ui/issues/4775) (P1) — v1.0 catalog definition schema/authoring rules alignment; closed same day the alignment PR opened.
-- [Issue #4783](https://redirect.github.com/a2ui-project/a2ui/issues/4783) (P2) — UAX 31 catalog-load error category alignment; closed.
-- [PR #4797](https://redirect.github.com/a2ui-project/a2ui/pull/4797) — Foundation catalog v0.1 → v1 schema (`1.0.0-alpha.8`), syncing Google's internal catalog into the public repo; closed.
-- [PR #3283](https://redirect.github.com/a2ui-project/a2ui/pull/3283) — docs: `RendererState`, `validate_payload`, and "cost of a response" rules for the agent module blueprint; closed after ~2 months open.
-- (1 additional closed issue and 2 completed PRs fall outside the top-ranked excerpt.)
+**10 PRs reached merged/closed state today** (3 visible in the activity window):
 
-**Advancing in flight:**
-- **v1.0 spec alignment:** [#4798](https://redirect.github.com/a2ui-project/a2ui/pull/4798) unifies wire JSON schemas, protocol docs, blueprints, and generated SDK artifacts across the settled v1.0 decisions (resolves #4772 et al.).
-- **Cross-SDK behavioral fix:** [#4801](https://redirect.github.com/a2ui-project/a2ui/pull/4801) (breaking) propagates `addCatalog` to active surfaces across TypeScript, Python, Dart, and Swift, and adds `null` literal parsing to `ExpressionParser`.
-- **Python macro pipeline:** [#4533](https://redirect.github.com/a2ui-project/a2ui/pull/4533) (TransformerPipeline + macro-safe streaming), [#4534](https://redirect.github.com/a2ui-project/a2ui/pull/4534) (pipeline pruning for hiding/compaction), [#4824](https://redirect.github.com/a2ui-project/a2ui/pull/4824) (stateless `MacroExpander`).
-- **Express stream:** [#4825](https://redirect.github.com/a2ui-project/a2ui/pull/4825) fixes the RendererState/renderer desync from [#4812](https://redirect.github.com/a2ui-project/a2ui/issues/4812) — filed the day after the bug report.
-- **Samples:** [#4693](https://redirect.github.com/a2ui-project/a2ui/pull/4693) refreshes the `simple_chat` examples for the 1.0 text-only protocol revisit.
+- [#4829](https://redirect.github.com/a2ui-project/a2ui/pull/4829) — catalog skill generator + standalone Foundation Catalog skill (closed; follow-on [#4830](https://redirect.github.com/a2ui-project/a2ui/pull/4830) syncs catalog/skill to `v1.0.0-alpha.12`)
+- [#4736](https://redirect.github.com/a2ui-project/a2ui/pull/4736) — Bloomberg adoption quote added to the "Built with A2UI" site page
+- [#4567](https://redirect.github.com/a2ui-project/a2ui/pull/4567) — **breaking:** generated Python builders now self-stamp v1.0 `@catalogId`
 
----
+**16 issues closed**, including the full v1.0 spec-discrepancy cluster (wire error contract [#4772](https://redirect.github.com/a2ui-project/a2ui/issues/4772), FunctionCall schema decoupling [#4774](https://redirect.github.com/a2ui-project/a2ui/issues/4774), surface lifecycle [#4776](https://redirect.github.com/a2ui-project/a2ui/issues/4776), ARIA mapping [#4784](https://redirect.github.com/a2ui-project/a2ui/issues/4784), plus P2s #4785/#4787/#4789/#4791/#4793/#4794/#4777), the Python `DataModel` untrusted-path hardening fix [#4763](https://redirect.github.com/a2ui-project/a2ui/issues/4763), builder `returnType` enforcement [#3607](https://redirect.github.com/a2ui-project/a2ui/issues/3607), and the long-standing Composer traceability request [#2434](https://redirect.github.com/a2ui-project/a2ui/issues/2434) (open since Aug 28 — finally resolved).
+
+**Advancing in-flight:** Typesafe Builder Phase 2 deserialization ([#4819](https://redirect.github.com/a2ui-project/a2ui/pull/4819), blueprint [#4660](https://redirect.github.com/a2ui-project/a2ui/pull/4660)), stateless v1.0 MacroExpander ([#4824](https://redirect.github.com/a2ui-project/a2ui/pull/4824)), cross-SDK `catalogId` emission on renderer actions ([#4802](https://redirect.github.com/a2ui-project/a2ui/pull/4802) — Dart/Swift/TS/Python), and a 4-PR Angular modernization series by `josemontespg` ([#4814](https://redirect.github.com/a2ui-project/a2ui/pull/4814), [#4734](https://redirect.github.com/a2ui-project/a2ui/pull/4734), [#4724](https://redirect.github.com/a2ui-project/a2ui/pull/4724), [#4721](https://redirect.github.com/a2ui-project/a2ui/pull/4721)).
 
 ## 4. Community Hot Topics
 
-**Most active issue (7 comments, highest by far):**
-- [#4620](https://redirect.github.com/a2ui-project/a2ui/issues/4620) (P1, mogera551, since 2026-12-05) — a call returning the messages needed to rebuild `RendererState` for a renderer that **reconnects or joins late**. This is a durable, real-world robustness gap (page refresh, multi-device, transient disconnects) and the clearest community priority in the data.
-
-**Second tier (2 comments each):**
-- [#4788](https://redirect.github.com/a2ui-project/a2ui/issues/4788) — `formatString` null-argument parsing and validation-time vs. evaluation-time error semantics; precision demanded by implementers.
-- [#4812](https://redirect.github.com/a2ui-project/a2ui/issues/4812) — Express stream: healed component superseded by a trailing `id="..."` is restored in state but not on the renderer (fix already posted: [#4825](https://redirect.github.com/a2ui-project/a2ui/pull/4825)).
-- [#4775](https://redirect.github.com/a2ui-project/a2ui/issues/4775) (closed), [#4781](https://redirect.github.com/a2ui-project/a2ui/issues/4781), [#4773](https://redirect.github.com/a2ui-project/a2ui/issues/4773), [#4785](https://redirect.github.com/a2ui-project/a2ui/issues/4785), [#4795](https://redirect.github.com/a2ui-project/a2ui/issues/4795) — the v1.0 spec-conformance discrepancy wave.
-
-**Underlying needs analysis:** Comment concentration reveals two distinct constituencies: (a) **SDK/renderer implementers porting to v1.0**, who need exact schema/conformance consistency and are blocked by any divergence between wire schemas, prose, blueprints, and conformance YAML; and (b) **streaming-first users**, for whom Express progressive rendering and state reconciliation on reconnect determine production viability. Both groups are sophisticated external integrators — a strong signal of an maturing ecosystem.
-
----
+- **[#4620](https://redirect.github.com/a2ui-project/a2ui/issues/4620) — API to rebuild `RendererState` for reconnecting/late-joining renderers (P1, 10 comments — by far the most-discussed item).** The underlying need: canvas agents hold one `RendererState` per conversation, but renderers that reconnect, crash-recover, or join late have no way to reconstruct their surface state. This reflects maturing production usage — multi-device sessions and resilience requirements, and possibly multi-renderer fan-out. Still open after 11 days of design debate; no implementation PR yet.
+- **[Angular renderer series (#4716–#4814 cluster)](https://redirect.github.com/a2ui-project/a2ui/pull/4814)** — a community contributor systematically removing dual-mode legacy (native vs. universal components), which reveals a maintainer-bottleneck risk: four structural PRs awaiting review.
+- **[#4716](https://redirect.github.com/a2ui-project/a2ui/pull/4716) — Lynx renderer v1.0 support docs** (`@lynx-js/genui@0.8.0`, ByteDance): community renderers are racing to track v1.0 and need the support matrix to reflect it.
+- **[#4102](https://redirect.github.com/a2ui-project/a2ui/pull/4102) — URL security policy contract + conformance suite**: the largest open feature PR (36 days old), defining `x-a2ui-url-context` annotations across catalogs — a security-posture milestone for untrusted agent output.
 
 ## 5. Bugs & Stability
 
-Ranked by severity (13 of the 30 shown issues are P1). No crashes or regressions reported; today's bugs are **correctness and conformance defects**, not outages.
+Ranked by severity (open items first):
 
-| Rank | Issue | Severity | Description | Fix status |
+| Rank | Issue | Severity | Status | Fix in flight? |
 |---|---|---|---|---|
-| 1 | [#4772](https://redirect.github.com/a2ui-project/a2ui/issues/4772) | P1 | Wire `error` contract: error codes, `surfaceId`/`functionCallId`, empty-surfaceId sentinel | Fix in [#4798](https://redirect.github.com/a2ui-project/a2ui/pull/4798) |
-| 2 | [#4773](https://redirect.github.com/a2ui-project/a2ui/issues/4773), [#4774](https://redirect.github.com/a2ui-project/a2ui/issues/4774), [#4776](https://redirect.github.com/a2ui-project/a2ui/issues/4776), [#4779](https://redirect.github.com/a2ui-project/a2ui/issues/4779), [#4780](https://redirect.github.com/a2ui-project/a2ui/issues/4780), [#4781](https://redirect.github.com/a2ui-project/a2ui/issues/4781), [#4782](https://redirect.github.com/a2ui-project/a2ui/issues/4782), [#4778](https://redirect.github.com/a2ui-project/a2ui/issues/4778) | P1 | Spec/blueprint/conformance contradictions: action schema, FunctionCall multi-catalog lock-in, surface lifecycle, CheckRule message precedence, `@index` error semantics, DynamicNumber/String coercion, agentOnly validation timing, `requiresUserActivation` pairing | Bulk fix in [#4798](https://redirect.github.com/a2ui-project/a2ui/pull/4798) |
-| 3 | [#4766](https://redirect.github.com/a2ui-project/a2ui/issues/4766) | P1 | Python macros: auto-ID collisions across messages on the same surface | Redesigned via stateless [#4824](https://redirect.github.com/a2ui-project/a2ui/pull/4824) |
-| 4 | [#4009](https://redirect.github.com/a2ui-project/a2ui/issues/4009) | P1 | Angular `SurfaceComponent` hardcodes v0.9 selector — **no fix PR** | Unaddressed since 11-05 |
-| 5 | [#4812](https://redirect.github.com/a2ui-project/a2ui/issues/4812) | P2 | Express stream: superseded healed component desync between RendererState and renderer | Fix PR [#4825](https://redirect.github.com/a2ui-project/a2ui/pull/4825) (open, filed next day) |
-| 6 | [#4785](https://redirect.github.com/a2ui-project/a2ui/issues/4785) | P2 | `addCatalog` not applied to pre-existing surfaces | Fix PR [#4801](https://redirect.github.com/a2ui-project/a2ui/pull/4801) (breaking) |
-| 7 | [#4788](https://redirect.github.com/a2ui-project/a2ui/issues/4788) | P2 | `${f(x: null)}` parses to `""` instead of `null`; validation- vs. evaluation-time error confusion | Partially addressed by `null` parsing in [#4801](https://redirect.github.com/a2ui-project/a2ui/pull/4801) |
-| 8 | [#4789](https://redirect.github.com/a2ui-project/a2ui/issues/4789), [#4791](https://redirect.github.com/a2ui-project/a2ui/issues/4791), [#4795](https://redirect.github.com/a2ui-project/a2ui/issues/4795) | P2 | DataModel primitive root/RFC 6901 paths, renderer_capabilities strictness, root combinators on catalog components | Covered by [#4798](https://redirect.github.com/a2ui-project/a2ui/pull/4798) scope |
+| 1 | [#4766](https://redirect.github.com/a2ui-project/a2ui/issues/4766) — Python macros: auto-ID collisions across messages on same surface | **P1** | Open | No dedicated PR; the stateless MacroExpander rework [#4824](https://redirect.github.com/a2ui-project/a2ui/pull/4824) touches the same subsystem |
+| 2 | [#4697](https://redirect.github.com/a2ui-project/a2ui/issues/4697) — Dart `forCatalogIds` defaults to protocol v0.9, breaking v1.0 catalog negotiation | P2 | Open | ✅ [#4831](https://redirect.github.com/a2ui-project/a2ui/pull/4831) (breaking fix, opened today) |
+| 3 | [#4788](https://redirect.github.com/a2ui-project/a2ui/issues/4788) — `formatString` null-argument parsing + validation-time vs. evaluation-time error semantics | P2 | Open | No |
+| 4 | [#4399](https://redirect.github.com/a2ui-project/a2ui/pull/4399) — web_core keeps parsing all array items after `maxItems` failure (Zod 3 perf/DoS vector) | P2 | Open PR | Self |
+| 5 | [#4763](https://redirect.github.com/a2ui-project/a2ui/issues/4763) — Python `DataModel` `ValueError` on >4300-digit array indices from untrusted JSON Pointers | P1 | **Closed today** | Resolved |
 
-**Stability-adjacent (pre-existing, still unreviewed):** [#4360](https://redirect.github.com/a2ui-project/a2ui/pull/4360) (Dart `RegExp` exponential backtracking on ambiguous nullable groups — ReDoS-class, open since 11-22) and [#4397](https://redirect.github.com/a2ui-project/a2ui/pull/4397) (unbounded number/currency formatter caches — memory leak, since 11-24).
-
----
+Also resolved today: the six **P1 spec-correctness bugs** [#4772](https://redirect.github.com/a2ui-project/a2ui/issues/4772), [#4774](https://redirect.github.com/a2ui-project/a2ui/issues/4774), [#4776](https://redirect.github.com/a2ui-project/a2ui/issues/4776), [#4779](https://redirect.github.com/a2ui-project/a2ui/issues/4779), [#4782](https://redirect.github.com/a2ui-project/a2ui/issues/4782), [#4784](https://redirect.github.com/a2ui-project/a2ui/issues/4784) (error contracts, schema lock-in, message precedence, ARIA mapping). No crash or regression reports; stability risk is concentrated in spec/conformance ambiguity, which is being aggressively retired.
 
 ## 6. Feature Requests & Roadmap Signals
 
-- **[#4620](https://redirect.github.com/a2ui-project/a2ui/issues/4620)** (P1, 7 comments) — RendererState rebuild API for reconnecting/late-joining renderers. The strongest roadmap signal in the dataset; near-essential for production streaming agents.
-- **[#4813](https://redirect.github.com/a2ui-project/a2ui/issues/4813)** (P2) — Express stream: restore healed `text` when its statement is rejected; completes the Express correctness triad with #4812/#4825.
-- **[#4823](https://redirect.github.com/a2ui-project/a2ui/issues/4823)** — ergonomic authoring/bundling/validation of prompt examples using macros (follows the #4564 macro thread).
-- **[#4811](https://redirect.github.com/a2ui-project/a2ui/issues/4811)** — CI check flagging removed A2UI APIs and deprecated MIME types in docs/READMEs.
-- **[#4806](https://redirect.github.com/a2ui-project/a2ui/issues/4806)** — `TechArticle` JSON-LD (`datePublished`/`dateModified`) on a2ui.org doc pages.
-- **[#4009](https://redirect.github.com/a2ui-project/a2ui/issues/4009)** — unified `<a2ui-surface>` Angular selector across protocol versions.
-
-**Next-version prediction:** The queued work strongly suggests the next release is a **v1.0 stabilization cut** bundling: (1) the full spec/schema alignment from [#4798](https://redirect.github.com/a2ui-project/a2ui/pull/4798); (2) breaking behavioral changes — `addCatalog` propagation ([#4801](https://redirect.github.com/a2ui-project/a2ui/pull/4801)) and the stateless MacroExpander + pipeline pruning trio ([#4824](https://redirect.github.com/a2ui-project/a2ui/pull/4824), [#4534](https://redirect.github.com/a2ui-project/a2ui/pull/4534), [#4528](https://redirect.github.com/a2ui-project/a2ui/pull/4528)); (3) Express stream fixes ([#4825](https://redirect.github.com/a2ui-project/a2ui/pull/4825)); and (4) the Foundation catalog v1. The [#4620](https://redirect.github.com/a2ui-project/a2ui/issues/4620) reconnect API is the most likely *new* feature candidate given its comment velocity and P1 status, while the docs wave (#4805–#4811) reads as pre-release cleanup.
-
----
+- **Renderer state reconnection API ([#4620](https://redirect.github.com/a2ui-project/a2ui/issues/4620))** — P1 + 10 comments + "first-line-handled" status = strongest candidate for the next version; enables late-join and reconnect UX.
+- **URL security policy ([#4102](https://redirect.github.com/a2ui-project/a2ui/pull/4102))** — comprehensive contract + conformance suite; likely a headline security feature of the next spec point release.
+- **Typesafe Builder API Phase 2 ([#4819](https://redirect.github.com/a2ui-project/a2ui/pull/4819))** — bidirectional AST deserialization targets agent-to-agent payload negotiation and incremental mutation workflows.
+- **AI-assistant skills infrastructure ([#4829](https://redirect.github.com/a2ui-project/a2ui/pull/4829)/[#4830](https://redirect.github.com/a2ui-project/a2ui/pull/4830), [#3261](https://redirect.github.com/a2ui-project/a2ui/pull/3261))** — the project is deliberately investing in drop-in coding-agent skills so AI assistants author conforming A2UI JSON.
+- **Prediction:** the next versioned release will likely bundle the Python breaking-change set (#4528 macro error raising, #4567 catalog ID stamping, #4824 stateless macros), cross-SDK `catalogId` emission (#4802), and the Dart v1.0 default fix (#4831) — i.e., a v1.0.x consistency release — with #4620 reconnection and #4102 security policy as marquee v1.1 candidates.
 
 ## 7. User Feedback Summary
 
-**Pain points:**
-- **Spec inconsistency is the #1 implementer friction.** The entire #4772–#4795 wave was generated by porting a renderer to v1.0 — third-party implementers cannot ship when wire schemas, prose, blueprints, and conformance suites disagree on details like null parsing, error codes, and coercion rules.
-- **Stale documentation after rapid evolution** (v0.8 → v0.9 → v0.9.1 → v1.0): yjbanov's seven-issue docs sweep (#4805–#4811) documents legacy links, wrong version pointers in Lit/SwiftUI/Python READMEs, and no automated guard against removed-API references — a newcomer onboarding tax.
-- **Streaming UX edge cases:** Express progressive healing leaves orphaned components/text on the renderer ([#4812](https://redirect.github.com/a2ui-project/a2ui/issues/4812), [#4813](https://redirect.github.com/a2ui-project/a2ui/issues/4813)).
-- **No state recovery on reconnect** ([#4620](https://redirect.github.com/a2ui-project/a2ui/issues/4620)) — refresh/disconnect scenarios lose surfaces.
-- **Python macro ergonomics:** statefulness, error swallowing, and ID collisions ([#4766](https://redirect.github.com/a2ui-project/a2ui/issues/4766), [#4528](https://redirect.github.com/a2ui-project/a2ui/pull/4528), [#4823](https://redirect.github.com/a2ui-project/a2ui/issues/4823)).
-
-**Use cases observed:** streaming AI-agent frontends with progressive rendering, multi-catalog UIs, server-side macro expansion for model-facing components, and enterprise desktop targets (Delphi/C++Builder VCL renderer, [#4624](https://redirect.github.com/a2ui-project/a2ui/pull/4624)).
-
-**Sentiment:** Net positive — near-instant triage on new issues, same-day fix PRs (#4825 responding to #4812), and ecosystem growth (new renderer submissions; Google internal→public catalog sync in #4797) indicate a healthy, maturing project. The main dissatisfaction vector is **review latency** for external contributions.
-
----
+- **Tooling builders need component traceability** — the A2UI Composer author ([#2434](https://redirect.github.com/a2ui-project/a2ui/issues/2434)) couldn't map rendered components back to A2UI components for selection actions; now resolved after 3.5 months.
+- **Production resilience gap** — a user with a live canvas-agent deployment needs renderer reconnection/late-join ([#4620](https://redirect.github.com/a2ui-project/a2ui/issues/4620)), the clearest signal that a2ui is being used in real multi-session, multi-device settings.
+- **External partners want standalone authoring skills** — #4829's problem statement explicitly cites developers "authoring A2UI JSON against the Foundation Catalog" needing a drop-in skill for any repository.
+- **Ergonomics pain points:** silent macro failures hurt debuggability ([#4528](https://redirect.github.com/a2ui-project/a2ui/pull/4528) — previously errors were swallowed); default-version confusion (Dart defaulting to v0.9, [#4697](https://redirect.github.com/a2ui-project/a2ui/issues/4697)) broke catalog negotiation for upgraders.
+- **Positive adoption signals:** Bloomberg (engineering manager quote published), ByteDance/Lynx moving to v1.0, and sustained Angular community engagement. Sentiment overall: **satisfied but pushing for v1.0 stability and better defaults.**
 
 ## 8. Backlog Watch
 
-Items needing maintainer attention, ordered by age × severity:
+Items aging without maintainer resolution, needing attention:
 
-| Item | Age | Status | Concern |
-|---|---|---|---|
-| [Issue #4009](https://redirect.github.com/a2ui-project/a2ui/issues/4009) (P1, Angular selector) | ~6 weeks (since 11-05) | `needs-triage`, 1 comment | P1 still untriaged; blocks unified Angular integration |
-| [PR #4360](https://redirect.github.com/a2ui-project/a2ui/pull/4360) (Dart regex backtracking) | ~3.5 weeks | open | ReDoS-class stability risk unmerged |
-| [PR #4397](https://redirect.github.com/a2ui-project/a2ui/pull/4397) (formatter cache bounds) | ~3 weeks | `needs review`, `needs-triage` | Memory-leak fix stalled |
-| [PR #4410](https://redirect.github.com/a2ui-project/a2ui/pull/4410) (function-result validation) | ~3 weeks | `needs review` | Validation gap in `web_core` |
-| [PR #4449](https://redirect.github.com/a2ui-project/a2ui/pull/4449) (Angular `data-a2ui-id`) | ~2.5 weeks | `needs review` | Blocks Composer/devtools/test integration |
-| [Issue #4620](https://redirect.github.com/a2ui-project/a2ui/issues/4620) (P1, reconnect API) | 11 days | 7 comments, open | Most-discussed item awaiting a design decision |
-| [PR #4624](https://redirect.github.com/a2ui-project/a2ui/pull/4624) (Delphi VCL renderer) | 11 days | `needs review` | Ecosystem contribution awaiting merge |
-| [PR #4667](https://redirect.github.com/a2ui-project/a2ui/pull/4667) / [#4668](https://redirect.github.com/a2ui-project/a2ui/pull/4668) (Unicode length, email validation) | ~1 week | `needs review` | Cross-SDK parity fixes |
+- **[#4102](https://redirect.github.com/a2ui-project/a2ui/pull/4102)** (open **36 days**) — URL security policy PR; large review surface, security-relevant, should be prioritized.
+- **[#3754](https://redirect.github.com/a2ui-project/a2ui/pull/3754)** (open **48 days**) — nightly CI + auto-issue on failure; directly addresses repo health monitoring.
+- **[#3261](https://redirect.github.com/a2ui-project/a2ui/pull/3261)** (open **61 days**) — Dart language version verification guide for assistants; oldest visible PR.
+- **[#4183](https://redirect.github.com/a2ui-project/a2ui/issues/4183)** (P1, open **34 days**) — example refresh checklist partially complete (2 of ~4 steps done).
+- **[#4399](https://redirect.github.com/a2ui-project/a2ui/pull/4399)** (open **22 days**) — community-submitted web_core fix awaiting review.
+- **[#4716](https://redirect.github.com/a2ui-project/a2ui/pull/4716)** (open 6 days) + the four-PR Angular series — community momentum that risks stalling without review bandwidth.
+- **[#4620](https://redirect.github.com/a2ui-project/a2ui/issues/4620)** (11 days, 10 comments) — high-visibility design discussion that needs a decision and implementation path before it becomes a churn point.
 
-**Advisory:** Review throughput is the project's current constraint — new issue creation (≈30 in two days) far outpaces PR completion (4 in 24h). Additionally, merging the spec realignment in [#4798](https://redirect.github.com/a2ui-project/a2ui/pull/4798) will likely force rebases of in-flight conformance PRs ([#4715](https://redirect.github.com/a2ui-project/a2ui/pull/4715), [#4667](https://redirect.github.com/a2ui-project/a2ui/pull/4667), [#4668](https://redirect.github.com/a2ui-project/a2ui/pull/4668)); landing it early would reduce total churn.
+**Bottom line:** a2ui shows the profile of a well-resourced project entering release stabilization — exceptional issue-closure velocity, converging multi-SDK v1.0 semantics, and growing enterprise/community adoption. The main risks are review bandwidth for community PRs and closing the two open P1 correctness gaps (#4766, #4620) before the next versioned release.
 
 </details>
 
@@ -202,104 +175,80 @@ Items needing maintainer attention, ordered by age × severity:
 
 # OpenUI Project Digest — 2026-12-16
 
-**Repo:** [thesysdev/openui](https://github.com/thesysdev/openui) | **Reporting window:** activity through 2026-12-15
+**Repo:** [thesysdev/openui](https://github.com/thesysdev/openui) · **Activity last 24h:** 10 issues updated (10 open, 0 closed) · 17 PRs updated (12 open, 5 closed) · 0 new releases
 
 ---
 
 ## 1. Today's Overview
 
-OpenUI shows a healthy, fast-cycle maintenance posture: **12 open issues** (0 closed), **10 PRs active** (7 open / 3 merged-closed), and **3 patch releases shipped in a single day**. The project exhibits an unusually tight issue→fix loop — several bugs filed on 12-15 (GFM rendering, DatePicker a11y, ScatterChart domain padding) already have same-day fix PRs from the community. Core maintainer activity (Aditya-thesys, AbhinRustagi) is visible in both releases and open fixes, while a single QA-heavy contributor (shtefcs) filed 7 of the 12 issues, all detailed and reproducible. The one caution flag: **no issues were closed today**, so the fix pipeline is accumulating in open PRs rather than resolving issues; and a cluster of fresh `lang-core` parser bugs (exponential expansion, apostrophe fragility) remains untriaged with 0 comments.
+OpenUI shows high, healthy activity: 27 items touched in 24 hours across the full stack — lang-core parser, react-ui rendering, the Swift renderer, MCP tool handling, the LangChain adapter, Cloud, CLI, and docs. The standout signal is triage-to-fix velocity: **4 of the 6 bugs updated today already have community-authored fix PRs** ([#1979](https://redirect.github.com/thesysdev/openui/pull/1979), [#1983](https://redirect.github.com/thesysdev/openui/pull/1983), [#1990](https://redirect.github.com/thesysdev/openui/pull/1990), [#1991](https://redirect.github.com/thesysdev/openui/pull/1991)), some filed within ~24h of the original report. External contributors dominate new issue *and* fix authorship, and an upstream vendor (LangChain) engaged directly. Caveats: zero issues were closed today, none of the fix PRs have merged yet, and today's closed PRs were docs/DX/maintenance rather than runtime fixes — so the fix pipeline is fast but unlanded. A Changesets version PR ([#1992](https://redirect.github.com/thesysdev/openui/pull/1992)) is queued, signaling a release is imminent.
 
----
+## 2. Project Progress
 
-## 2. Releases
+**Closed today (5 PRs)** — mostly docs, CLI/DX, and dependency maintenance; no core runtime fixes landed:
 
-Three patch releases, cut via the Changesets bot ([PR #1969](https://redirect.github.com/thesysdev/openui/pull/1969)). **No breaking changes; migration is a routine patch bump.**
+- [#1994](https://redirect.github.com/thesysdev/openui/pull/1994) — Docs: default `reasoningEffort: "low"` for Gemini 4 Neon dashboard examples across docs/Python snippets.
+- [#1993](https://redirect.github.com/thesysdev/openui/pull/1993) — Docs: added a verify step to the Cloud Reliability setup prompt.
+- [#1986](https://redirect.github.com/thesysdev/openui/pull/1986) / [#1987](https://redirect.github.com/thesysdev/openui/pull/1987) — CLI/templates: teach coding agents to run `generate-api-key` themselves; the pair overlaps heavily and at least one appears superseded by the other.
+- [#1932](https://redirect.github.com/thesysdev/openui/pull/1932) — Bot-driven template/example dependency refresh, closed and immediately replaced by the equivalent open [#1988](https://redirect.github.com/thesysdev/openui/pull/1988).
 
-| Package | Version | Change |
-|---|---|---|
-| `@openuidev/react-headless` | 0.20.6 | [#1965](https://redirect.github.com/thesysdev/openui/pull/1965) — a failed frontend-token mint now surfaces the mint route's own error message instead of a generic failure |
-| `@openuidev/react-ui` | 0.20.6 | Dependency bump to `react-headless@0.20.6` |
-| `@openuidev/cli` | 0.6.5 | [#1966](https://redirect.github.com/thesysdev/openui/pull/1966) — `generate-api-key` now works without a TTY, so coding agents (Claude Code, Codex, Cursor) can mint keys non-interactively |
+**Open but advancing (selected):** fix PRs for [#1978](https://redirect.github.com/thesysdev/openui/issues/1978), [#1980](https://redirect.github.com/thesysdev/openui/issues/1980), [#1967](https://redirect.github.com/thesysdev/openui/issues/1967), [#1968](https://redirect.github.com/thesysdev/openui/issues/1968) (see §4); the Swift package split [#1985](https://redirect.github.com/thesysdev/openui/pull/1985); Intelligent-UI QA fixes [#1953](https://redirect.github.com/thesysdev/openui/pull/1953) (item read/write on `$variable` bindings, flashcard state); single-request dashboards via `toolChoice: "none"` [#1730](https://redirect.github.com/thesysdev/openui/pull/1730) (open since 11-26, still active); Cloud 400 fix for spec `promptOptions` [#1974](https://redirect.github.com/thesysdev/openui/pull/1974); `artifactAutoOpen` opening at tool-call start [#1982](https://redirect.github.com/thesysdev/openui/pull/1982); Observability docs rebuild [#1848](https://redirect.github.com/thesysdev/openui/pull/1848).
 
-The CLI change is the most operationally significant: previously every non-TTY run failed with `INTERACTIVE_REQUIRED` (the PR cites 167 failed agent-initiated runs), blocking agentic onboarding.
+## 3. Community Hot Topics
 
----
+- [#1968](https://redirect.github.com/thesysdev/openui/issues/1968) (4 comments, most-discussed) — `MarkDownRenderer` renders GFM tables/strikethrough/bare links as raw text while `TextContent` handles them. **Underlying need:** renderer parity — models emit GFM constantly, and inconsistency *within the same library* is worse than a uniform gap. Community fix already proposed in [#1979](https://redirect.github.com/thesysdev/openui/pull/1979) (add `remarkPlugins`).
+- [#1866](https://redirect.github.com/thesysdev/openui/issues/1866) (4 comments, open since 12-08) — `extractToolResult` returns null for MCP `image`/`audio`/`resource` results and joins text blocks without separators. **Underlying need:** spec-complete MCP tool-result handling — users run real MCP servers whose results are not text-only.
+- [#1981](https://redirect.github.com/thesysdev/openui/issues/1981) — filed by a LangChain/LangGraph team member: the event-streaming API `@openuidev/langchain` is built on is being retired; migration to `runs/stream` endpoints recommended. Direct vendor engagement is a strong ecosystem-health signal, but this is a time-bound compatibility task.
+- [#390](https://redirect.github.com/thesysdev/openui/issues/390) — the long-idled "registered formatting functions" request (~9 months old) saw activity on 12-15, suggesting renewed interest in host-exposed safe functions for generated UI.
 
-## 3. Project Progress
+## 4. Bugs & Stability
 
-**Merged/closed today:**
-- [#1965](https://redirect.github.com/thesysdev/openui/pull/1965) — templates (`openui-cloud`, LangGraph, Vercel AI SDK) now show the Gateway's explanatory refusal message in chat instead of a bare `500 Internal Server Error` (e.g., paid model selected on an org with no credits).
-- [#1966](https://redirect.github.com/thesysdev/openui/pull/1966) — non-interactive `generate-api-key` for coding agents; released as `cli@0.6.5`.
-- [#1969](https://redirect.github.com/thesysdev/openui/pull/1969) — release/versioning PR; produced the three releases above.
+All 6 bugs below are open; fixes are authored but **unmerged**, so every issue is live in current published packages.
 
-**In-flight fixes (open PRs) advancing the codebase:**
-- [#1979](https://redirect.github.com/thesysdev/openui/pull/1979) — GFM (tables, strikethrough, bare URLs) enabled by default in `MarkDownRenderer` (fixes #1968).
-- [#1973](https://redirect.github.com/thesysdev/openui/pull/1973) — accessible `<button>` trigger replacing the click-only `<div>` in `FloatingDatePickerRenderer` (fixes #1972).
-- [#1971](https://redirect.github.com/thesysdev/openui/pull/1971) — domain padding for `ScatterChart` scales (fixes #1970).
-- [#1974](https://redirect.github.com/thesysdev/openui/pull/1974) — spec `promptOptions` sent as `systemPromptOptions`, fixing a 400 rejection from OpenUI Cloud in `generateSystemPrompt({ cloud: true })`.
-- [#1953](https://redirect.github.com/thesysdev/openui/pull/1953) — batch of Intelligent UI QA fixes (flashcard state, `$variable` item binding read/write in lang-core).
-- [#1932](https://redirect.github.com/thesysdev/openui/pull/1932) / [#1961](https://redirect.github.com/thesysdev/openui/pull/1961) — template/dependency refresh and integrations docs additions.
-
----
-
-## 4. Community Hot Topics
-
-- **[#1968 — GFM rendering in MarkDownRenderer](https://redirect.github.com/thesysdev/openui/issues/1968)** (4 comments): the day's most-discussed issue. `TextContent` renders GFM tables but `MarkDownRenderer` outputs raw pipes — a parity gap that directly degrades chat UI quality. Community response was immediate: fix PR [#1979](https://redirect.github.com/thesysdev/openui/pull/1979) landed within hours. Underlying need: **rendering consistency across all markdown surfaces**, since the component already ships table components that were simply never fed GFM-parsed ASTs.
-- **[#1866 — `extractToolResult` mishandles MCP results](https://redirect.github.com/thesysdev/openui/issues/1866)** (4 comments, open since 12-08): image/audio/resource tool results come back `null`; multi-block text results are joined without separators. This is the oldest active issue and reflects a **correctness requirement for MCP-based agent integrations** — users passing MCP clients as `toolProvider` are losing tool output.
-- **[#1951 — Feishu/Lark channel request](https://redirect.github.com/thesysdev/openui/issues/1951)** (1 comment): `@openuidev/channels` covers Slack, Teams, Discord, Telegram, WhatsApp — Feishu users want native Card JSON 2.0 support. Signals demand from the **Chinese enterprise ecosystem**.
-- **[#1924 — austere-axi adoption listing](https://redirect.github.com/thesysdev/openui/issues/1924)** (1 comment): a third-party tool giving coding agents a review-page workflow wants to be listed in `ADOPTERS.md`/integrations; PR [#1961](https://redirect.github.com/thesysdev/openui/pull/1961) already closes it. Healthy signal of real downstream adoption.
-
----
-
-## 5. Bugs & Stability
-
-Ranked by severity (🔴 high → 🟢 low):
-
-1. 🔴 **[#1980](https://redirect.github.com/thesysdev/openui/issues/1980) — Exponential parse-time/heap blowup in lang-core 1.3.0.** Unresolved or cyclic references cause shared statements to be re-expanded at every use — unbounded CPU/memory growth, effectively a denial-of-service vector on untrusted program input. **No fix PR; 0 comments; needs immediate triage.**
-2. 🔴 **[#1978](https://redirect.github.com/thesysdev/openui/issues/1978) — One apostrophe or open bracket silently destroys the entire model reply.** Models routinely prefix programs with prose like "I'll check the records first"; the parser swallows everything after the apostrophe as a string. High-frequency, silent data loss. **No fix PR; 0 comments.**
-3. 🟠 **[#1866](https://redirect.github.com/thesysdev/openui/issues/1866) — MCP tool results (image/audio/resource) returned as null; text blocks joined without separator.** Functional data loss in agent integrations; 8 days old with active discussion but no fix PR.
-4. 🟠 **[#1967](https://redirect.github.com/thesysdev/openui/issues/1967) — lang-core 1.x regression: union-typed array items (e.g., `Series.values: (number|null)[]`) no longer type-checked.** Programs that previously failed as `type-mismatch` now pass — a type-safety regression versus pre-1.x.
-5. 🟡 **[#1972](https://redirect.github.com/thesysdev/openui/issues/1972) — DatePicker unreachable by keyboard** (a11y/WCAG). **Fix PR [#1973](https://redirect.github.com/thesysdev/openui/pull/1973) open.**
-6. 🟡 **[#1968](https://redirect.github.com/thesysdev/openui/issues/1968) — GFM tables/strikethrough/links as raw text.** **Fix PR [#1979](https://redirect.github.com/thesysdev/openui/pull/1979) open.**
-7. 🟡 **[#1970](https://redirect.github.com/thesysdev/openui/issues/1970) — ScatterChart points clipped at plot edges.** **Fix PR [#1971](https://redirect.github.com/thesysdev/openui/pull/1971) open.**
-8. 🟢 **[#1964](https://redirect.github.com/thesysdev/openui/issues/1964)** (`node="[object Object]"` attribute leaking to DOM), **[#1962](https://redirect.github.com/thesysdev/openui/issues/1962)** (citation markers with no backing source delete surrounding text), **[#1963](https://redirect.github.com/thesysdev/openui/issues/1963)** (citations lack visible numbering) — rendering polish items. No fix PRs yet.
-
-**Stability note:** the two 🔴 items both sit in lang-core's parser robustness — a pattern worth a maintainer-level review.
-
----
-
-## 6. Feature Requests & Roadmap Signals
-
-- **Feishu/Lark channel** ([#1951](https://redirect.github.com/thesysdev/openui/issues/1951)) — the strongest forward-looking signal. The channels architecture already supports five platforms; Feishu is the natural next target. **Prediction: likely a near-term minor version feature** given the request's specificity (Card JSON 2.0) and existing precedent.
-- **Integrations catalog growth** ([#1961](https://redirect.github.com/thesysdev/openui/pull/1961)) — PaperButterfly + austere-axi listings, merges imminently.
-- **Coding-agent-first DX** — today's merged CLI work (#1966) plus austere-axi adoption shows deliberate investment in agentic workflows; expect further agent onboarding polish.
-- **Prediction for next patch cycle:** given the same-day issue→PR pattern, `react-ui@0.20.7` will likely bundle #1979 (GFM), #1973 (datepicker a11y), and #1971 (scatter padding); `#1974`'s `systemPromptOptions` fix is a candidate for a lang-core/py-server patch.
-
----
-
-## 7. User Feedback Summary
-
-- **Pain points cluster around rendering parity and parser robustness:** `MarkDownRenderer` vs `TextContent` behavioral divergence (#1968, #1963, #1964) is the single most recurring theme; silent parse failures on model prose (#1978) undermine trust in streaming output.
-- **Integration friction is real but being addressed fast:** onboarding errors (bare 500s, #1965) and agent key minting (#1966) were both fixed and released same-day — strong satisfaction signal for responsiveness.
-- **Use cases emerging:** chat frontends for coding agents (Claude Code/Codex/Cursor), MCP-based tool provider setups, enterprise messaging channels (Slack/Teams…, requesting Feishu), and review-page UX for agent outputs.
-- **Tone:** issue reports are unusually high-quality (repro snippets, package versions, root-cause hypotheses), indicating an engineering-savvy user base. Dissatisfaction is mild and specific; nothing suggests systemic abandonment.
-
----
-
-## 8. Backlog Watch
-
-| Item | Age | Status | Concern |
+| Rank | Issue | Impact | Fix status |
 |---|---|---|---|
-| [#1866](https://redirect.github.com/thesysdev/openui/issues/1866) (MCP `extractToolResult`) | 8 days, 4 comments | No fix PR | Oldest active issue; MCP data loss — top triage priority |
-| [#1980](https://redirect.github.com/thesysdev/openui/issues/1980) (exponential parse) | 1 day, 0 comments | Untriaged | Severe resource-consumption bug; risk of stalling |
-| [#1978](https://redirect.github.com/thesysdev/openui/issues/1978) (apostrophe kills reply) | 1 day, 0 comments | Untriaged | Silent total-output loss; high user impact |
-| [#1967](https://redirect.github.com/thesysdev/openui/issues/1967) (union-array type-check regression) | 1 day, 1 comment | No fix PR | lang-core correctness regression |
-| [#1951](https://redirect.github.com/thesysdev/openui/issues/1951) (Feishu channel) | 2 days, 1 comment | Awaiting maintainer response | Feature request needing a yes/no roadmap signal |
-| [PR #1932](https://redirect.github.com/thesysdev/openui/pull/1932) (templates refresh) | 5 days open | Bot-maintained | Stale-ish; needs review/merge |
-| [PR #1953](https://redirect.github.com/thesysdev/openui/pull/1953) (Intelligent UI QA batch) | 2 days open | Under review | Multi-fix commit series; merge would unblock several QA issues |
+| 1 — Critical | [#1978](https://redirect.github.com/thesysdev/openui/issues/1978) | One apostrophe or open bracket in a model's prose note silently consumes the entire reply — total output loss, no error. Trivially common trigger (`"I'll"`). | [#1991](https://redirect.github.com/thesysdev/openui/pull/1991) (open) |
+| 2 — High | [#1980](https://redirect.github.com/thesysdev/openui/issues/1980) | Unresolved/cyclic references cause exponential parse time and heap growth — an OOM/DoS vector when parsing untrusted model output server-side. | [#1990](https://redirect.github.com/thesysdev/openui/pull/1990) (open) |
+| 3 — High (ecosystem) | [#1981](https://redirect.github.com/thesysdev/openui/issues/1981) | Upstream LangGraph event-streaming retirement will break `@openuidev/langchain`. | **No fix PR yet** |
+| 4 — Medium | [#1866](https://redirect.github.com/thesysdev/openui/issues/1866) | MCP non-text tool results silently dropped; text blocks concatenated without separator. 8 days old, 4 comments. | **No fix PR yet** |
+| 5 — Medium | [#1968](https://redirect.github.com/thesysdev/openui/issues/1968) | GFM rendered as raw text in `MarkDownRenderer`. | [#1979](https://redirect.github.com/thesysdev/openui/pull/1979) (open) |
+| 6 — Medium | [#1967](https://redirect.github.com/thesysdev/openui/issues/1967) | lang-core 1.x regression: union-typed array items (e.g. `(number \| null)[]`) skip item type-checking. | [#1983](https://redirect.github.com/thesysdev/openui/pull/1983) (open) |
 
-**Maintainer attention recommended:** triage the two 🔴 lang-core parser bugs (#1980, #1978) and respond to #1866 and #1951 — the rest of the pipeline is moving well on its own.
+Notable pattern: the two critical parser bugs (#1978, #1980) are both about **robustness against real, messy model output** — the highest-stakes class for a generative-UI runtime.
+
+## 5. Feature Requests & Roadmap Signals
+
+- [#1995](https://redirect.github.com/thesysdev/openui/issues/1995) — built-in `Timer` statement for time-based UI state (self-closing checklist cards); filed today.
+- [#1989](https://redirect.github.com/thesysdev/openui/issues/1989) — stable item IDs for `@Each` in the Swift renderer (row identity vs. position); filed today.
+- [#1984](https://redirect.github.com/thesysdev/openui/issues/1984) — Swift: split app-only products, synchronous snapshots, host-provided button actions for WidgetKit — **already implemented** in open PR [#1985](https://redirect.github.com/thesysdev/openui/pull/1985).
+- [#390](https://redirect.github.com/thesysdev/openui/issues/390) — registered formatting functions (long-standing).
+
+**Roadmap read:** open Changesets PR [#1992](https://redirect.github.com/thesysdev/openui/pull/1992) makes a release imminent; the likely payload is the four parser/renderer fixes plus [#1974](https://redirect.github.com/thesysdev/openui/pull/1974) (Cloud 400), [#1982](https://redirect.github.com/thesysdev/openui/pull/1982), and [#1953](https://redirect.github.com/thesysdev/openui/pull/1953). Active themes: (a) lang-core robustness hardening, (b) Swift/WidgetKit as a first-class platform, (c) single-request dashboard generation (#1730) for latency/cost, (d) Cloud observability docs push. Prediction: next version ships the bug-fix cluster; the Swift split follows as its own release; `Timer` and `@Each` stable IDs are plausible next language features; a LangGraph migration PR is likely prioritized given the upstream clock.
+
+## 6. User Feedback Summary
+
+**Pain points (from issue/PR text):**
+- Real model output breaks the parser: prose notes with contractions destroy programs (#1978) — users paste genuine LLM replies, not sanitized code.
+- Silent failures are the top complaint mode: no errors on total output loss (#1978), null tool results (#1866), and even coding agents misreading CLI next-steps ([#1987](https://redirect.github.com/thesysdev/openui/pull/1987)).
+- MCP fidelity in production: non-text tool results dropped (#1866).
+- Renderer inconsistency across components (#1968) and Cloud integration friction (400 on `promptOptions`, per [#1974](https://redirect.github.com/thesysdev/openui/pull/1974)).
+- Platform constraints: WidgetKit's synchronous first frame and cross-process taps constrain Swift users (#1984, #1989).
+
+**Observed use cases:** flashcards/intelligent UI, self-closing timed cards, Gemini-powered dashboards, iOS widget extensions, and agent-driven scaffolding via `openui create` — notably, AI coding agents are now an explicit end-user persona the project optimizes for.
+
+**Positives:** reporters file repro-quality issues; fixes arrive within a day; upstream vendors engage directly. Satisfaction with responsiveness appears high; dissatisfaction concentrates on parser robustness and silent failure modes.
+
+## 7. Backlog Watch
+
+- [#390](https://redirect.github.com/thesysdev/openui/issues/390) — **~9 months old** (2026-03-25), 1 comment, no PR. Needs a maintainer position on host-exposed formatting functions — a recurring extensibility ask.
+- [#1866](https://redirect.github.com/thesysdev/openui/issues/1866) — 8 days, 4 comments, highest-engagement unresolved bug, no fix PR. MCP result handling deserves assignment.
+- [#1981](https://redirect.github.com/thesysdev/openui/issues/1981) — time-bound upstream deprecation; needs a migration plan (event streaming → `runs/stream`) before LangChain removes it.
+- [#1730](https://redirect.github.com/thesysdev/openui/pull/1730) — 20 days open; substantial server feature (`toolChoice: "none"`), still awaiting merge decision.
+- [#1848](https://redirect.github.com/thesysdev/openui/pull/1848) — 10 days open, stacked on #1839; Observability docs rebuild pending review.
+
+---
+
+**Health verdict:** Strong. High throughput, diverse external contribution, fast bug-to-fix turnaround, and mature release automation — offset by a parser-robustness debt cluster, two unresolved high-severity bugs without fixes, and one externally-imposed compatibility deadline.
 
 </details>
 
@@ -308,77 +257,73 @@ Ranked by severity (🔴 high → 🟢 low):
 
 # json-render Project Digest — 2026-12-16
 
-**Repo:** [vercel-labs/json-render](https://github.com/vercel-labs/json-render) · **Current published version:** 0.24.0 (npm; no GitHub Releases used)
-
----
-
 ## 1. Today's Overview
 
-json-render shows high inbound volume but zero throughput: 22 items were updated in the last 24h (5 issues, 17 PRs), yet **nothing was merged, closed, or released**. Activity is heavily concentrated in a single contributor ([lahfir](https://github.com/vercel-labs/json-render/pulls?q=is:pr+author:lahfir)), who authored 16 of the 17 PRs — 13 of them opened on 2026-12-15 alone, largely as a stacked/dependent chain. Four of the five open issues now have matching open fix PRs; only the newest hallucination bug ([#588](https://redirect.github.com/vercel-labs/json-render/issues/588)) lacks one. Health signal: strong external investment in the codebase, but a growing review backlog — 17 PRs awaiting first merge and no release cadence visible on GitHub.
+json-render is experiencing a burst of high-intensity maintenance: 48 items (39 PRs + 9 issues) were updated in the last 24 hours, with 24 PRs leaving the open state against 15 still open — an unusually high throughput day. The activity is driven by two forces: a coordinated series of 8 core-package PRs from contributor `lahfir` ([#593](https://redirect.github.com/vercel-labs/json-render/pull/593)–[#615](https://redirect.github.com/vercel-labs/json-render/pull/615)) targeting streaming correctness, prompt generation, and Zod 4 compatibility, and a mass closure of community-contributed fixes dating back to January. Notably, **zero releases were cut despite the merge volume**, so a substantial changelog is accumulating toward what appears to be an imminent minor release. Overall health is mixed-positive: resolution throughput and contributor diversity are strong, but triage latency on older feature requests (several open 7–9 months with no maintainer comment) remains a visible weakness.
 
 ## 2. Releases
 
-No new releases in the last 24h. The repository has no GitHub Releases at all; issue reports indicate the current npm version is 0.24.0 (`@json-render/core`, `@json-render/react`, `@json-render/tui`).
+No new releases today; the latest referenced version remains `@json-render/core` 0.24.0. With 24 PR closures and no publish, today's fixes (including a security dependency bump) are unreleased on npm — a release should be prioritized to surface them to consumers.
 
 ## 3. Project Progress
 
-**Merged/closed today: 0.** All progress is in-flight, unmerged work:
+**Closed today (12 of 24 visible):**
 
-- **MCP tool-calling robustness** (visible parts of a 4-part stack, [#575–#578](https://redirect.github.com/vercel-labs/json-render/pull/578)): [#576](https://redirect.github.com/vercel-labs/json-render/pull/576) accepts JSON-stringified `spec` args; [#577](https://redirect.github.com/vercel-labs/json-render/pull/577) unwraps Zod union errors into actionable messages; [#578](https://redirect.github.com/vercel-labs/json-render/pull/578) makes flat-tree tool schemas acyclic/compact so Gemini and OpenAI tool calling stop breaking on `$ref` cycles and oversized `$defs`.
-- **Security:** [#598](https://redirect.github.com/vercel-labs/json-render/pull/598) upgrades satori 0.19.3/0.25.0 → 0.65.0 (CVE-2026-94545) and fixes border-box layout in `@json-render/image`.
-- **Core hardening:** [#589](https://redirect.github.com/vercel-labs/json-render/pull/589) canonical RFC 6901/6902 pointer codec (escapes `/` and `~` in state-store keys); [#592](https://redirect.github.com/vercel-labs/json-render/pull/592) validates `repeat` shape before traversal; [#594](https://redirect.github.com/vercel-labs/json-render/pull/594) supports numeric strings in `gt/gte/lt/lte` visibility conditions; [#593](https://redirect.github.com/vercel-labs/json-render/pull/593) aligns `DynamicValueSchema` with `resolveActionParam`.
-- **New features:** [#603](https://redirect.github.com/vercel-labs/json-render/pull/603) adds `between`/`lengthBetween` validators + missing-arg warnings; [#605](https://redirect.github.com/vercel-labs/json-render/pull/605) drives misplaced-prop validation and auto-repair from one `MISPLACED_ELEMENT_FIELDS` table.
-- **Cross-renderer parity:** [#590](https://redirect.github.com/vercel-labs/json-render/pull/590) replaces hand-rolled state-path walking in 8 renderers (React, Ink, Solid, Vue, Svelte, React Native, React PDF, React Email) with `getByPath`.
-- **Long-dormant community PR revived:** [#327](https://redirect.github.com/vercel-labs/json-render/pull/327) (malformed array path indexes, open since 2026-08-21) was touched today but still unmerged.
+- **Security & packaging:** [#581](https://redirect.github.com/vercel-labs/json-render/pull/581) raised the `tui` peer range to `>=0.3.0 <0.6.0` to mask secrets in snapshots (closes [#562](https://redirect.github.com/vercel-labs/json-render/issues/562)), also adapting to tui 0.5.0's `frame.traps`→`frame.trapIds` rename; [#547](https://redirect.github.com/vercel-labs/json-render/pull/547) bumped Satori past 0.33.5 to patch an SVG-injection flaw; [#491](https://redirect.github.com/vercel-labs/json-render/pull/491) raised the dev-task concurrency cap 50→64 to unblock local development (refs [#258](https://redirect.github.com/vercel-labs/json-render/issues/258)).
+- **Validation subsystem (large cluster):** [#587](https://redirect.github.com/vercel-labs/json-render/pull/587) (report malformed `repeat` instead of throwing), [#306](https://redirect.github.com/vercel-labs/json-render/pull/306) (reject `"123abc"` as numeric; clamp `truncate`), [#214](https://redirect.github.com/vercel-labs/json-render/pull/214) (`between`/`lengthBetween` validators), [#215](https://redirect.github.com/vercel-labs/json-render/pull/215) (LLM-error spec validators), plus long-queued [#50](https://redirect.github.com/vercel-labs/json-render/pull/50) and [#52](https://redirect.github.com/vercel-labs/json-render/pull/52) from January.
+- **Correctness:** [#546](https://redirect.github.com/vercel-labs/json-render/pull/546) (RFC 6901 JSON Pointer escaping), [#348](https://redirect.github.com/vercel-labs/json-render/pull/348) (date-only ISO day-shifting), [#349](https://redirect.github.com/vercel-labs/json-render/pull/349) (numeric-string coercion in visibility comparisons).
+
+**In-flight (open, same-day authoring by `lahfir`):** immutable streaming state snapshots ([#614](https://redirect.github.com/vercel-labs/json-render/pull/614)), unified stream diagnostics + patch guards ([#609](https://redirect.github.com/vercel-labs/json-render/pull/609)), trailing-brace patch repair ([#611](https://redirect.github.com/vercel-labs/json-render/pull/611)), prompt-generation refactor with section/component filters ([#608](https://redirect.github.com/vercel-labs/json-render/pull/608)), catalog-derived prompt examples ([#612](https://redirect.github.com/vercel-labs/json-render/pull/612)), Zod literal fixes ([#615](https://redirect.github.com/vercel-labs/json-render/pull/615)), zod-as-peer-only ([#607](https://redirect.github.com/vercel-labs/json-render/pull/607)), and `DynamicValueSchema` alignment ([#593](https://redirect.github.com/vercel-labs/json-render/pull/593)).
 
 ## 4. Community Hot Topics
 
-- **[#258 — "How is anyone able to run this project?"](https://redirect.github.com/vercel-labs/json-render/issues/258)** (4 comments, open since 2026-04-02, most-discussed item). Re-activated today via fix PR [#600](https://redirect.github.com/vercel-labs/json-render/pull/600) ("Fixes #258"). *Underlying need:* reproducible builds and onboarding docs — the reporter's frustration ("This isn't a trick question") is a loud DX signal.
-- **[#588 — catalog.prompt() default prompt induces hallucination](https://redirect.github.com/vercel-labs/json-render/issues/588)** (2 comments, filed 2026-12-14). *Underlying need:* guardrails ensuring models emit only catalog components and real data — a core quality requirement for an LLM-to-UI library, and the only open issue with no fix PR.
-- **[#562 — tui peer range leaks `agent: "secret"` in snapshots](https://redirect.github.com/vercel-labs/json-render/issues/562)** (2 comments). *Underlying need:* dependency hygiene for agent TUIs that handle secret inputs.
-- Notably, all 17 open PRs show **zero reactions and no comment threads** — discussion is not happening on the contribution side; review bandwidth is the bottleneck.
+- **[#258](https://redirect.github.com/vercel-labs/json-render/issues/258) "How is anyone able to run this project?" (closed, 4 comments)** — the most-discussed item today. The blunt title reflects genuine onboarding pain; the root cause (Turbo rejecting a 55-task graph under a 50 cap) was fixed via #491. Underlying need: reliable local dev/DX. Resolution took ~8.5 months.
+- **[#588](https://redirect.github.com/vercel-labs/json-render/issues/588) (open, 2 comments)** — the default `catalog.prompt()` tells models to invent data and name off-catalog components. Underlying need: production-grade prompt fidelity for real apps, not demos. Fix PR #612 is already open within 48 hours.
+- **[#562](https://redirect.github.com/vercel-labs/json-render/issues/562) (closed, 2 comments)** — npm users on `tui ^0.2.1` got `agent: "secret"` leaked into `snapshot.screen`. Underlying need: trustworthy peer-range hygiene.
+- **[#297](https://redirect.github.com/vercel-labs/json-render/issues/297) (open, 2 👍)** — Zod 4.4+ blocked by `_zod.version.minor` type checks; the most-reacted open issue, now addressed by #607/#615.
 
-## 5. Bugs & Stability (ranked by severity)
+## 5. Bugs & Stability
 
-| # | Severity | Bug | Fix PR |
-|---|----------|-----|--------|
-| 1 | **High — security (dependency)** | Vulnerable satori 0.19.3/0.25.0 (GHSA-wx4j-mvgx-mqwp / CVE-2026-94545) in root, `@json-render/image`, `examples/image` | [#598](https://redirect.github.com/vercel-labs/json-render/pull/598) (open) |
-| 2 | **High — privacy/security** | [#562](https://redirect.github.com/vercel-labs/json-render/issues/562): peer range `tui ^0.2.1` pins users to a tui that leaks `agent: "secret"` text into `snapshot.screen` (masked only since tui 0.3.0) | [#599](https://redirect.github.com/vercel-labs/json-render/pull/599) (open; bumps peer to `>=0.5.0 <0.6.0`) |
-| 3 | **High — onboarding blocker** | [#258](https://redirect.github.com/vercel-labs/json-render/issues/258): fresh clones fail to build (root `dev` hardcodes `--concurrency 50`, breaks under Turborepo) | [#600](https://redirect.github.com/vercel-labs/json-render/pull/600) (open) |
-| 4 | Medium — compatibility | [#573](https://redirect.github.com/vercel-labs/json-render/issues/573): `@json-render/tui` won't build/run under scriptc 0.5.2 (`Promise.race` iterator typing in `src/machine.ts` ~L1043, dynamic `frame.theme` indexing, `Object.defineProperty` patch) | [#601](https://redirect.github.com/vercel-labs/json-render/pull/601) (open) |
-| 5 | Medium — correctness, **no fix yet** | [#588](https://redirect.github.com/vercel-labs/json-render/issues/588): default prompt tells the model to invent data and name components outside the catalog | none |
-| 6 | Medium — correctness | [#296](https://redirect.github.com/vercel-labs/json-render/issues/296): `DynamicValueSchema` false-positives vs. `resolveActionParam` runtime contract | [#593](https://redirect.github.com/vercel-labs/json-render/pull/593) (open) |
+| Rank | Bug | Status |
+|---|---|---|
+| 1 | **Secret exposure** — tui ≤0.2.x prints `agent: "secret"` in snapshots ([#562](https://redirect.github.com/vercel-labs/json-render/issues/562)) | ✅ Fixed via [#581](https://redirect.github.com/vercel-labs/json-render/pull/581) (closed today) |
+| 2 | **Dependency security** — Satori SVG injection pre-0.33.5 ([#547](https://redirect.github.com/vercel-labs/json-render/pull/547)) | ✅ Bumped, closed today; **unreleased** |
+| 3 | **Streaming state corruption** — in-place array mutation leaves `repeat` lists empty until stream end ([#614](https://redirect.github.com/vercel-labs/json-render/pull/614)) | 🔧 Fix PR open |
+| 4 | **Silent data loss** — `parseSpecStreamLine` drops malformed JSONL with no recovery/diagnostics ([#196](https://redirect.github.com/vercel-labs/json-render/issues/196), [#420](https://redirect.github.com/vercel-labs/json-render/issues/420)) | 🔧 Fix PRs #609/#611 open |
+| 5 | **Prompt correctness** — hallucination-inducing defaults ([#588](https://redirect.github.com/vercel-labs/json-render/issues/588)) | 🔧 Fix PR #612 open |
+| 6 | **Type-level breakage** — Zod 4.4+ dual-install conflicts ([#297](https://redirect.github.com/vercel-labs/json-render/issues/297)) | 🔧 Fix PRs #607/#615 open |
+| 7 | **TUI build failure under scriptc 0.5.2** ([#573](https://redirect.github.com/vercel-labs/json-render/issues/573)) | Closed; contributor-supplied fixes included |
+| 8 | **Local dev unusable** ([#258](https://redirect.github.com/vercel-labs/json-render/issues/258)) | ✅ Fixed via #491 |
 
-**Regressions surfaced inside PR descriptions:** date-only `$format` shifts a day in negative UTC offsets + `RangeError` on invalid dates ([#595](https://redirect.github.com/vercel-labs/json-render/pull/595), from #348); `$truncate` suffix exceeds the length budget ([#596](https://redirect.github.com/vercel-labs/json-render/pull/596), from #306); `repeat: null` crashes `validateSpec` ([#592](https://redirect.github.com/vercel-labs/json-render/pull/592)); MCP schema `$ref` cycles break Gemini/OpenAI ([#578](https://redirect.github.com/vercel-labs/json-render/pull/578)); JSON-stringified spec args rejected ([#576](https://redirect.github.com/vercel-labs/json-render/pull/576)); union errors collapse to "Invalid input" ([#577](https://redirect.github.com/vercel-labs/json-render/pull/577)).
-
-**Takeaway:** every major bug has an open fix PR, but with 0 merges, users on 0.24.0 remain exposed to all of the above.
+Also fixed today: `validateSpec` crash on `"repeat": null` ([#587](https://redirect.github.com/vercel-labs/json-render/pull/587)).
 
 ## 6. Feature Requests & Roadmap Signals
 
-- **Agent interop as a strategic axis:** the 4-part MCP flat-tree tool schema stack ([#575–#578](https://redirect.github.com/vercel-labs/json-render/pull/578)) targets real-world agent tool-calling failures — the next version will likely materially improve MCP reliability.
-- **Validator expansion:** [#603](https://redirect.github.com/vercel-labs/json-render/pull/603) (`between`, `lengthBetween`, missing-arg warnings) suggests a roadmap of richer declarative validation.
-- **Self-healing specs:** [#605](https://redirect.github.com/vercel-labs/json-render/pull/605)'s single-table validation + repair points toward more auto-fix tooling.
-- **Implicit feature request from [#588](https://redirect.github.com/vercel-labs/json-render/issues/588):** a catalog-constrained, anti-hallucination default prompt — a strong candidate for the next release given activity (2 comments in 2 days) and its centrality to the library's purpose.
-- **Prediction for next version:** a robustness-focused 0.25.0 bundling the satori security bump, the tui peer tightening (effectively a **breaking dependency requirement** for users on tui 0.2.x), pointer codec canonicalization, and the core validation batch — contingent on maintainers reviewing the stack.
+- **[#271](https://redirect.github.com/vercel-labs/json-render/issues/271)** — filter `catalog.prompt()` components via `PromptOptions`: directly implemented by open [#608](https://redirect.github.com/vercel-labs/json-render/pull/608).
+- **[#420](https://redirect.github.com/vercel-labs/json-render/issues/420)** / **[#196](https://redirect.github.com/vercel-labs/json-render/issues/196)** — diagnostics and recovery for unparseable patch lines: covered by #609/#611.
+- **[#297](https://redirect.github.com/vercel-labs/json-render/issues/297)** — Zod 4.4+ support: covered by #607/#615.
+- **[#275](https://redirect.github.com/vercel-labs/json-render/issues/275)** — generic `Spec` type export: no PR, no maintainer response; unlikely near-term.
+
+**Prediction:** the next minor (likely 0.25.0) bundles the `lahfir` release train — prompt overhaul (#608, #612), stream resilience (#609, #611, #614), Zod 4 compat (#607, #615). **Migration notes to expect:** `tui` peer range `>=0.3.0 <0.6.0` and `zod` becoming peer-only are install-graph breaking changes for consumers pinning older versions.
 
 ## 7. User Feedback Summary
 
-- **Pain points:**
-  - *First-run experience:* repeated failed build attempts from a fresh clone ([#258](https://redirect.github.com/vercel-labs/json-render/issues/258), 4 comments, ~8.5 months old) — the loudest complaint.
-  - *LLM conformance:* the default prompt actively undermines spec validity ([#588](https://redirect.github.com/vercel-labs/json-render/issues/588)) — the library's core value proposition is at risk when models hallucinate components/data.
-  - *Dependency hygiene:* users can be pinned to a leaky tui ([#562](https://redirect.github.com/vercel-labs/json-render/issues/562)) or a vulnerable satori ([#598](https://redirect.github.com/vercel-labs/json-render/pull/598)).
-  - *Cross-environment compatibility:* scriptc 0.5.2 users cannot build `@json-render/tui` ([#573](https://redirect.github.com/vercel-labs/json-render/issues/573)).
-  - *False positives* in schema validation block downstream tooling ([#296](https://redirect.github.com/vercel-labs/json-render/issues/296)).
-- **Use cases visible in the data:** rendering agent-generated JSON UI specs across 8 renderer targets; MCP-driven UI generation for LLM agents; TUI agents handling secret inputs; satori-based image rendering.
-- **Sentiment:** technically engaged but frustrated on onboarding; the flood of deeply-researched fix PRs from one external contributor signals strong perceived value, while zero 👍 reactions across all 22 items indicates thin broader engagement — value is high, community surface area is narrow, and maintainer throughput is the constraint.
+**Pain points:**
+- Onboarding friction was severe enough to prompt the bluntly-titled #258 (4 comments) — now resolved.
+- A recurring **peer-dependency hygiene** theme: consumers hit by leaking tui (#562), Zod conflicts (#297), and scriptc breakage (#573).
+- **Production prompt quality**: both #588 and #271 flag that demo-oriented defaults (invented data, full-catalog injection) degrade real agent-chat UIs via token waste and hallucination.
+- **Silent failure modes** in streaming (#196, #420) complicate debugging of LLM output.
+
+**Positive signals:** strong contributor diversity (10+ external authors in today's set: haranishi, RealAdhi, nabo-prog, mstruebing, nil957, fix2015, kevin9327, CJstate, markedwards, tzarebczan); fast turnaround on fresh reports (#581 and #587 resolved within ~2 days of filing; #588 has a fix PR in 48 hours).
 
 ## 8. Backlog Watch
 
-- **[#258](https://redirect.github.com/vercel-labs/json-render/issues/258)** — open since 2026-04-02 (~8.5 months), 4 comments. Onboarding blocker; fix PR [#600](https://redirect.github.com/vercel-labs/json-render/pull/600) opened today — needs review/merge plus a docs follow-up.
-- **[#296](https://redirect.github.com/vercel-labs/json-render/issues/296)** — open since 2026-05-23 (~7 months) with **0 comments ever**; fix PR [#593](https://redirect.github.com/vercel-labs/json-render/pull/593) arrived only today. Long silence on a schema-contract bug.
-- **[PR #327](https://redirect.github.com/vercel-labs/json-render/pull/327)** (simonyang08, open since 2026-08-21, ~4 months unmerged) — overlaps with today's pointer/path work ([#589](https://redirect.github.com/vercel-labs/json-render/pull/589), [#590](https://redirect.github.com/vercel-labs/json-render/pull/590)). Maintainers should merge, fold in, or close with attribution to avoid divergent array-index semantics.
-- **Aging items receiving fixes only now:** #306 (truncate), #348 (date formatting), #491 (dev concurrency) — evidence of a deep fix queue that has lagged reporting by months.
-- **Triage next:** [#588](https://redirect.github.com/vercel-labs/json-render/issues/588) has no fix PR and is the most strategically important open bug (prompt-induced hallucination) — if agent UX quality is the project's direction, it should not wait months like its predecessors.
+- **[#275](https://redirect.github.com/vercel-labs/json-render/issues/275)** (generic `Spec` type): open since 2026-04-18, **0 comments**, 1 👍 — needs triage.
+- **[#196](https://redirect.github.com/vercel-labs/json-render/issues/196)**: open since 2026-03-10, 0 comments — PRs #609/#611 now target it; ensure closure on merge.
+- **[#271](https://redirect.github.com/vercel-labs/json-render/issues/271)**: open since 2026-04-15, 0 comments — should close when #608 merges.
+- **[#297](https://redirect.github.com/vercel-labs/json-render/issues/297)**: open since 2026-05-25, 2 👍, 0 comments — PRs #607/#615 address it.
+- **PR review latency**: #50 and #52 (filed January 2026) closed only today (~11 months in queue); improving this cadence would aid contributor retention.
+- **Release backlog**: 24 closures with zero publishes — cutting a release promptly would deliver the Satori security fix (#547) and secret-masking fix (#581) to npm users.
 
 </details>
 
@@ -389,88 +334,96 @@ No new releases in the last 24h. The repository has no GitHub Releases at all; i
 
 ## 1. Today's Overview
 
-CopilotKit shows strong, healthy velocity over the past 24 hours: 21 pull requests updated (16 open, 5 merged/closed) against 3 new open issues, with no release published. The standout dynamic is community responsiveness — issue [#8816](https://redirect.github.com/CopilotKit/CopilotKit/issues/8816), a JSON Schema integer-to-string conversion bug, was reported yesterday and attracted **two independent same-day fix PRs** ([#8817](https://redirect.github.com/CopilotKit/CopilotKit/pull/8817), [#8818](https://redirect.github.com/CopilotKit/CopilotKit/pull/8818)). Activity concentrates on three fronts: a large docs re-architecture stack, runtime/SDK correctness fixes, and major feature work (hostable Slack/Teams channels, a Compose-based generative UI tool). The long-open "2.0.0" WIP PR ([#8185](https://redirect.github.com/CopilotKit/CopilotKit/pull/8185)) remains the clearest signal that a major version is being assembled. Engagement is contributor-heavy but light on reactions (0 👍 across all items), indicating an active contributor core rather than broad casual engagement.
+CopilotKit is in a **high-activity phase**, with 32 PRs updated in the last 24 hours (22 open, 10 merged/closed) against 6 open issues — a strong PR-to-issue ratio indicating heavy active development rather than bug-triage mode. The project is clearly running **dual-track development**: maintenance of the 1.x line (today's v1.93.0 security release) alongside the in-progress 2.0.0 ([#8185](https://redirect.github.com/CopilotKit/CopilotKit/pull/8185)). Work streams today spanned security hardening (CSP sandboxing, dependency vulnerabilities), multi-framework expansion (Angular, Svelte, Flutter, Spring), the A2UI ecosystem, and a large docs restructuring. Notably, community bug reports from yesterday already have fix PRs filed or merged, signaling healthy maintainer responsiveness. Several PRs carry Claude Code / AI-assisted attribution, showing the project is itself a heavy consumer of AI coding agents.
 
 ## 2. Releases
 
-No new releases in this period. Notable forward signal: PR [#8185](https://redirect.github.com/CopilotKit/CopilotKit/pull/8185) ("2.0.0", open since 2026-11-03, marked WIP/do-not-merge) suggests a major version is in preparation.
+**[v1.93.0](https://github.com/CopilotKit/CopilotKit/releases)** — Released today.
+
+- **What changed:** Updates the MCP Apps widget sandbox in `@copilotkit/mcp-apps-renderer` ([PR #8830](https://redirect.github.com/CopilotKit/CopilotKit/pull/8830)).
+- **Breaking change / Migration note:** If your widget **makes requests, embeds frames, or loads remote assets**, you must update `_meta.ui.csp` on the UI resource after upgrading. This is a security-driven tightening of the sandbox default (content security policy).
+- **Recommendation:** Maintain-ers explicitly recommend upgrading.
+- **2.0 track:** The same sandbox fix was backported to the 2.0.0 branch via [#8832](https://redirect.github.com/CopilotKit/CopilotKit/pull/8832) (closed today), including regression tests, example-server declarations, and a migration guide — evidence the 2.0 release is being kept current with 1.x security fixes.
+
+Related signal: [#8843](https://redirect.github.com/CopilotKit/CopilotKit/pull/8843) (open) steers new self-hosted Intelligence installs to Helm chart **0.18.13+**, explicitly warning against 0.18.11/0.18.12 and `-rc` versions — self-hosters should verify their chart version.
 
 ## 3. Project Progress
 
-**Closed/merged today (5 total; 4 visible in top-20):**
-- [#7971](https://redirect.github.com/CopilotKit/CopilotKit/pull/7971) — `langgraph-fastapi-auth` integration starter (Next.js + CopilotKit v2 + LangGraph via FastAPI/AG-UI, user authentication before agent interaction). Closed after ~7.5 weeks open.
-- [#8814](https://redirect.github.com/CopilotKit/CopilotKit/pull/8814) — Showcase eval-webhook hardened: Cloudflare origin lock with mode-based enforcement (`off`/`log`/`1`) and request body caps. Closed same day as creation.
-- [#8813](https://redirect.github.com/CopilotKit/CopilotKit/pull/8813) — RFC 9116 `security.txt` served at `docs.copilotkit.ai/.well-known/security.txt`. Closed same day.
-- [#8808](https://redirect.github.com/CopilotKit/CopilotKit/pull/8808) — Bing site verification meta tag for the A2UI playground. Closed same day.
+**Closed/merged today (10 PRs closed total; key items):**
 
-**Features advancing:**
-- [#8819](https://redirect.github.com/CopilotKit/CopilotKit/pull/8819) — `compose: { url }` option on the Intelligence runtime gives agents a `compose_ui` tool; results render as generative UI and are linked to chat for Learning. Fresh maintainer PR.
-- [#8810](https://redirect.github.com/CopilotKit/CopilotKit/pull/8810) — Hostable Slack/Teams channel adapters: multi-workspace/tenant support, Socket Mode, outside-turn posting (all opt-in).
-- [#8683](https://redirect.github.com/CopilotKit/CopilotKit/pull/8683) — Per-call `followUp` override in `respond()` for human-in-the-loop (implements #3206).
-- [#8388](https://redirect.github.com/CopilotKit/CopilotKit/pull/8388) — A2UI playground served at open.bot/a2ui.
+- [PR #8818](https://redirect.github.com/CopilotKit/CopilotKit/pull/8818) — `fix(shared): map integer JSON schema properties to number parameters`. Fixes the type-conversion bug from [Issue #8816](https://redirect.github.com/CopilotKit/CopilotKit/issues/8816); also corrects integer arrays producing the invalid `integer[]` parameter type.
+- [PR #8832](https://redirect.github.com/CopilotKit/CopilotKit/pull/8832) — Backports the widget sandbox security fix (v1.93.0) to 2.0.0.
+- [PR #8836](https://redirect.github.com/CopilotKit/CopilotKit/pull/8836) — Fixes a `main`-branch typecheck break in showcase scripts caused by a collision between #8730 (search-nav surface table) and #8636 (new Flutter frontend). A good example of CI integrity being maintained proactively.
+- [PR #8835](https://redirect.github.com/CopilotKit/CopilotKit/pull/8835) — The `claude-managed-agents-flutter` starter template now pulls the published `copilotkit_flutter` 0.1.0 from pub.dev instead of downloading a beta SDK via workspace paths.
 
-**Fixes advancing:** [#8794](https://redirect.github.com/CopilotKit/CopilotKit/pull/8794) (agent run serialization race), [#8811](https://redirect.github.com/CopilotKit/CopilotKit/pull/8811) (@​ag-ui/langgraph 0.0.49 bump for stream recovery), #8817/#8818 (integer schema fix).
+**Advanced today (open PRs):**
 
-**Docs in flight:** [#8486](https://redirect.github.com/CopilotKit/CopilotKit/pull/8486), [#8456](https://redirect.github.com/CopilotKit/CopilotKit/pull/8456), [#8483](https://redirect.github.com/CopilotKit/CopilotKit/pull/8483), [#8309](https://redirect.github.com/CopilotKit/CopilotKit/pull/8309), [#8812](https://redirect.github.com/CopilotKit/CopilotKit/pull/8812) — per-framework quickstarts, Vue delegation-log examples, the full docs-stack preview, Python quickstart auth completion, and architecture doc corrections.
+- **2.0 preparation:** [#8821](https://redirect.github.com/CopilotKit/CopilotKit/pull/8821) (breaking refactor) moves the MCP Apps host into core so React/Vue/Angular share one `@modelcontextprotocol/ext-apps` integration without a separate renderer package.
+- **Svelte:** [#8837](https://redirect.github.com/CopilotKit/CopilotKit/pull/8837) — major React V2 compatibility expansion (suggestions, threads, memories, renderers).
+- **Java/Spring:** [#8840](https://redirect.github.com/CopilotKit/CopilotKit/pull/8840) — jumps the Spring AI showcase from EOL Spring Boot 3.5/FW 6.2 to Boot 4.2 / Framework 7.1 / Spring AI 2.1 with the current AG-UI Java SDK.
+- **Security:** [#8838](https://redirect.github.com/CopilotKit/CopilotKit/pull/8838) clears open Aikido critical dependency findings (Spring findings deferred to the framework migration).
+- **UX/HITL:** [#8824](https://redirect.github.com/CopilotKit/CopilotKit/pull/8824) adds per-call `followUp` override in human-in-the-loop `respond()`; [#8844](https://redirect.github.com/CopilotKit/CopilotKit/pull/8844) fixes thumbs-up/down state persistence.
+- **A2UI ecosystem:** [#8841](https://redirect.github.com/CopilotKit/CopilotKit/pull/8841) links the A2UI Canvas demo from the playground; [#8839](https://redirect.github.com/CopilotKit/CopilotKit/pull/8839) fixes a virtualization-related tool-activity rendering bug (fixes #7404).
+- **Docs overhaul:** the long-running shell-docs stack ([#8483](https://redirect.github.com/CopilotKit/CopilotKit/pull/8483), [#8486](https://redirect.github.com/CopilotKit/CopilotKit/pull/8486), [#8456](https://redirect.github.com/CopilotKit/CopilotKit/pull/8456), [#8309](https://redirect.github.com/CopilotKit/CopilotKit/pull/8309)) remains active, building per-framework quickstarts (Vue/Angular/RN/React SPA).
 
 ## 4. Community Hot Topics
 
-- **[#8816](https://redirect.github.com/CopilotKit/CopilotKit/issues/8816) (3 comments — most active item):** `jsonSchemaToActionParameters` in `@copilotkit/shared` converts `integer` properties to `string` parameters and integer arrays to an invalid `integer[]` parameter type. Prompted two same-day community fix PRs: [#8817](https://redirect.github.com/CopilotKit/CopilotKit/pull/8817) (gentil93) and [#8818](https://redirect.github.com/CopilotKit/CopilotKit/pull/8818) (egg119). *Underlying need:* correctly typed action parameters are foundational for reliable LLM tool-calling — silent type coercion breaks downstream validation. Maintainers must now arbitrate between the two overlapping fixes.
-- **[#8820](https://redirect.github.com/CopilotKit/CopilotKit/issues/8820) (1 comment):** React v2 should display thumbs-up/down selection state independently of Automatic Learning; v1 had this via #2545. *Underlying need:* v1→v2 feature parity in the stock chat UI — apps using custom `onThumbsUp`/`onThumbsDown` handlers currently give users no visual confirmation.
-- **[#8815](https://redirect.github.com/CopilotKit/CopilotKit/issues/8815) (1 comment):** Pin replacement skill install commands and trim deprecated workflow guidance in the `chatgpt-app-builder` skill docs. *Underlying need:* documentation currency as showcase examples evolve; deprecated paths with stale commands confuse contributors.
+All 6 active issues were created 2026-12-15 and remain open; the most-discussed:
 
-*Note: PR comment counts are unavailable in this dataset, so PR activity ranking reflects update recency rather than discussion volume.*
+1. **[Issue #8816](https://redirect.github.com/CopilotKit/CopilotKit/issues/8816)** (3 comments) — `jsonSchemaToActionParameters` converting `integer` → `string`. **Most active issue of the day.** Underlying need: developers using JSON-Schema-driven tool/action definitions (a core CopilotKit workflow) need correct type fidelity for LLM tool calling. Rapidly addressed — fix already merged in [#8818](https://redirect.github.com/CopilotKit/CopilotKit/pull/8818).
+2. **[Issue #8828](https://redirect.github.com/CopilotKit/CopilotKit/issues/8828)** (1 comment, by manfredsteyer) — Angular 2.0 RC `standardUI` Text incompatibility with the A2UI 1.0 basic catalog; 36 of 43 official catalog examples lose at least one Text element. Underlying need: **A2UI protocol compatibility is a major adoption path**, and component-catalog alignment is critical. Fix in flight: [#8829](https://redirect.github.com/CopilotKit/CopilotKit/pull/8829).
+3. **[Issue #8820](https://redirect.github.com/CopilotKit/CopilotKit/issues/8820)** (1 comment) — React v2 thumbs-up/down visual state decoupled from Automatic Learning. Underlying need: teams want **explicit feedback controls without being forced into the learning pipeline**. Fix PR filed same day: [#8844](https://redirect.github.com/CopilotKit/CopilotKit/pull/8844).
+4. **[Issue #8825](https://redirect.github.com/CopilotKit/CopilotKit/issues/8825)** — Angular 2.0 RC production crash (see Bugs section).
+5. **[Issue #8815](https://redirect.github.com/CopilotKit/CopilotKit/issues/8815)** — docs/skill hygiene: pin replacement skill install commands, trim deprecated workflow guidance. Indicates an active open-source skill ecosystem around the project's examples.
 
 ## 5. Bugs & Stability
 
-Ranked by severity — notably, **every reported bug already has at least one open fix PR**:
+Ranked by severity:
 
-1. **High — [#8816](https://redirect.github.com/CopilotKit/CopilotKit/issues/8816):** Integer JSON Schema properties become string parameters; integer arrays become an invalid `Parameter["type"]`. Affects type correctness of all schema-derived actions. **Fixes exist:** #8817, #8818 (both open, same-day).
-2. **High — [#8794](https://redirect.github.com/CopilotKit/CopilotKit/pull/8794):** Race in `@copilotkit/core` — during `@ag-ui/client`'s `await onInitialize(...)` window, `isRunning` is set synchronously but runs aren't serialized, permitting overlapping/duplicate agent runs. **Fix PR open, updated today.**
-3. **Medium-High — [#8811](https://redirect.github.com/CopilotKit/CopilotKit/pull/8811):** With `@ag-ui/langgraph` 0.0.46, a closed stream can trigger `RUN_FINISHED` before the final state arrives — silent loss of final agent state. **Fix: pin 0.0.49.**
-4. **Medium — [#8607](https://redirect.github.com/CopilotKit/CopilotKit/pull/8607):** Python middleware's `_properties_from_carrier` fallback treats any `context`/`configurable` dict with top-level `actions`/`context` keys as a CopilotKit payload, misfiring when other middleware (ag-ui-langgraph ≥ 0.0.42) forwards config. **Fix open since 2026-11-30 — aging.**
-5. **Low — [#8812](https://redirect.github.com/CopilotKit/CopilotKit/pull/8812):** Stale `.claude/docs/architecture.md` (v1/v2 layout, agent class, debug). **Fix PR open.**
+| Severity | Issue | Description | Fix Status |
+|---|---|---|---|
+| **High** | [#8825](https://redirect.github.com/CopilotKit/CopilotKit/issues/8825) | **Angular 2.0 RC throws in production** when self-managed agents are registered after startup (lazy routes, config-file URLs, empty `provideCopilotKit({ agents: {} })`) | ⚠️ **No fix PR visible yet** — needs maintainer attention |
+| **Medium** | [#8816](https://redirect.github.com/CopilotKit/CopilotKit/issues/8816) | `integer` JSON Schema properties → `string` action parameters; integer arrays produce invalid `integer[]` type | ✅ Fixed — [#8818](https://redirect.github.com/CopilotKit/CopilotKit/pull/8818) merged/closed |
+| **Medium** | [#8828](https://redirect.github.com/CopilotKit/CopilotKit/issues/8828) | A2UI 1.0 basic-catalog Text `variant` prop rejected by `standardUI`, dropping components silently | 🔧 Fix open — [#8829](https://redirect.github.com/CopilotKit/CopilotKit/pull/8829) |
+| **Low** | [#8822](https://redirect.github.com/CopilotKit/CopilotKit/issues/8822) | Showcase visual mismatch: LangGraph TS Sunset gradient differs from D6 fixture | Cosmetic; tracked against fixture |
+| **Low** | (fixed pre-emptively) | `main` typecheck break from Flutter/search-nav PR collision | ✅ Fixed — [#8836](https://redirect.github.com/CopilotKit/CopilotKit/pull/8836) |
 
-No crashes or regressions reported today; issues are correctness/concurrency bugs, and response latency is same-day.
+**Stability notes:** v1.93.0's sandbox change is itself a stability/security-relevant tightening — widgets doing network requests or embedding frames will **break unless CSP is updated** (see Releases). The Intelligence Helm chart guidance in [#8843](https://redirect.github.com/CopilotKit/CopilotKit/pull/8843) implicitly confirms known problems in chart 0.18.11/0.18.12 for self-hosters.
 
 ## 6. Feature Requests & Roadmap Signals
 
-**User requests:** [#8820](https://redirect.github.com/CopilotKit/CopilotKit/issues/8820) (visual rating state in React v2) — small, well-scoped, with v1 precedent (#2545); a strong candidate for the next release. [#8815](https://redirect.github.com/CopilotKit/CopilotKit/issues/8815) is a docs-only fix likely resolved quickly.
-
-**Maintainer-side direction signals:**
-- [#8185](https://redirect.github.com/CopilotKit/CopilotKit/pull/8185) — "2.0.0" WIP: a major version is in preparation, likely consolidating v1 deprecation (see the `v1-deprecated/` layout documented in #8812) and the docs re-architecture.
-- [#8819](https://redirect.github.com/CopilotKit/CopilotKit/pull/8819) — Compose integration via the Intelligence runtime signals external-composer generative UI as a strategic direction.
-- [#8810](https://redirect.github.com/CopilotKit/CopilotKit/pull/8810) — Hostable multi-tenant Slack/Teams channels: expansion beyond web chat.
-- [#8683](https://redirect.github.com/CopilotKit/CopilotKit/pull/8683) / [#8388](https://redirect.github.com/CopilotKit/CopilotKit/pull/8388) — HITL flexibility and the Google A2UI partnership play.
-
-**Prediction for next release:** the integer schema fix (#8817/#8818), the @​ag-ui/langgraph 0.0.49 bump (#8811), and the run-serialization fix (#8794) are small, targeted, and ready — likely near-term merges feeding into the 2.0.0 cycle.
+- **Thumbs-up/down independent selection state** ([#8820](https://redirect.github.com/CopilotKit/CopilotKit/issues/8820) → PR [#8844](https://redirect.github.com/CopilotKit/CopilotKit/pull/8844), includes `aria-pressed` accessibility) — fix PR filed within a day; **very likely in the next React v2 patch release**.
+- **Per-call `followUp` override in human-in-the-loop `respond()`** ([#8824](https://redirect.github.com/CopilotKit/CopilotKit/pull/8824)) — finer-grained HITL control; plausibly next minor.
+- **Adaptive Card `Image.size` mapping for Teams channel** ([#8842](https://redirect.github.com/CopilotKit/CopilotKit/pull/8842)) — channels product line continues to mature.
+- **Svelte React-V2 parity** ([#8837](https://redirect.github.com/CopilotKit/CopilotKit/pull/8837)) — Svelte looks set to become a first-class v2 framework.
+- **2.0.0 signals** ([#8185](https://redirect.github.com/CopilotKit/CopilotKit/pull/8185), open since 11-03): MCP Apps host consolidated into core ([#8821](https://redirect.github.com/CopilotKit/CopilotKit/pull/8821)), sandbox security defaults already backported ([#8832](https://redirect.github.com/CopilotKit/CopilotKit/pull/8832)) — the 2.0 release appears to be stabilizing around security + core consolidation, with Angular in RC.
+- **Ecosystem modernization:** Spring Boot 4.2/Spring AI 2.1 showcase ([#8840](https://redirect.github.com/CopilotKit/CopilotKit/pull/8840)) signals continued Java-ecosystem investment.
 
 ## 7. User Feedback Summary
 
-- **Typed tool parameters silently wrong** (goul4rt, #8816): developers building schema-derived actions hit invalid parameter types — a foundational correctness pain, though the fast community fix response indicates a healthy ecosystem.
-- **React v2 feature parity** (Meekohi, #8820): v2 dropped a v1 nicety; users wiring custom rating handlers want UI feedback decoupled from the Learning pipeline.
-- **Docs drift** (Dimooyoyo, #8815): deprecated skill instructions with stale install commands create contributor friction.
-- **Production-scale reliability** (implicit in #8811, #8794, #8607): LangGraph stream termination, agent run races, and Python config collisions reflect real-backend usage pain rather than toy apps.
-- **Auth patterns in demand** (devbymak, #7971): a ~7.5-week community PR for FastAPI/LangGraph auth integration closed today — sustained interest in authenticating users before agent interaction.
+**Pain points (real usage):**
+- **Type fidelity in schema-driven tool definitions** (#8816) — users rely on JSON Schema conversion for LLM-facing action parameters; silent `integer→string` coercion degrades tool-calling quality.
+- **Angular 2.0 RC production readiness gap** (#8825, #8828) — both filed by manfredsteyer (a prominent Angular educator), representing the Angular early-adopter cohort: lazy agent registration with runtime-discovered URLs crashes in prod; A2UI basic-catalog components get dropped.
+- **Feedback UI coupled to Automatic Learning** (#8820) — users want rating buttons without the learning feature.
+- **Self-hoster friction:** version-pinning guidance needed for Intelligence charts (#8843) and deprecated skill workflow confusion in the open-mcp-client skill files (#8815).
 
-**Sentiment:** constructive and technical. No architectural complaints; dissatisfaction clusters around edge-case correctness and v2 parity. Satisfaction signals: same-day fix PRs on #8816 and rapid turnaround on #8813/#8814/#8808.
+**Positive signals:**
+- Median time from bug report → fix PR is roughly **one day** (3 of 6 issues already have fixes filed or merged) — excellent responsiveness.
+- **Use cases visible in the wild:** self-managed agents on lazy routes, A2UI agent-driven generative UI, Teams-channel deployment, HITL approval flows with dynamic follow-up, self-hosted Intelligence, Flutter/React Native/Svelte/Vue frontends — a notably broad framework footprint.
+- Notable tension: **breaking changes are arriving via security hardening** (v1.93.0 CSP) — users embedding remote assets should budget migration effort, though migration guides are being shipped alongside.
 
 ## 8. Backlog Watch
 
-Items needing maintainer attention, by age:
+Items needing maintainer attention:
 
-- **[#8185](https://redirect.github.com/CopilotKit/CopilotKit/pull/8185) "2.0.0"** (open 2026-11-03, ~6 weeks): explicitly WIP, but the community would benefit from visibility into scope and timing.
-- **[#8309](https://redirect.github.com/CopilotKit/CopilotKit/pull/8309) Python quickstart fix** (2026-11-10, ~5 weeks): missing `azure-identity` install and auth scope guidance directly affects onboarding — should be prioritized.
-- **[#8388](https://redirect.github.com/CopilotKit/CopilotKit/pull/8388) A2UI playground** (2026-11-13, ~4.5 weeks): A2UI launch traffic to open.bot remains unconverted.
-- **[#8456](https://redirect.github.com/CopilotKit/CopilotKit/pull/8456) / [#8483](https://redirect.github.com/CopilotKit/CopilotKit/pull/8483) / [#8486](https://redirect.github.com/CopilotKit/CopilotKit/pull/8486) docs stack** (2026-11-17/19, ~4 weeks): stacked and interdependent; #8483 is preview-only — risk of stack rot the longer it sits.
-- **[#8607](https://redirect.github.com/CopilotKit/CopilotKit/pull/8607) sdk-python carrier fix** (2026-11-30, ~2.5 weeks): correctness fix aging without merge, interacting with ag-ui-langgraph ≥ 0.0.42 behavior.
-- **[#8683](https://redirect.github.com/CopilotKit/CopilotKit/pull/8683) per-call `followUp`** (2026-12-07, ~9 days): implements long-requested #3206.
-
-**Process note:** #7971 sat ~7.5 weeks before closure, while today's smaller PRs closed same-day — triage latency for larger community contributions is the recurring pattern to watch.
+- **[Issue #8825](https://redirect.github.com/CopilotKit/CopilotKit/issues/8825)** — Angular production crash with **no linked fix PR**; highest-priority open bug given it blocks production deployment of a 2.0 RC pattern (dynamic/lazy agent registration).
+- **[PR #8185](https://redirect.github.com/CopilotKit/CopilotKit/pull/8185)** — the 2.0.0 umbrella PR, open since **2026-11-03** (~6 weeks). Progress is visible (sandbox backport merged today), but it remains the critical-path item; expect increasing merge pressure on the stacked PRs below it.
+- **Docs stack (open ~4 weeks, stacked on each other):** [#8483](https://redirect.github.com/CopilotKit/CopilotKit/pull/8483) (explicit "do not merge" preview of full stack), [#8486](https://redirect.github.com/CopilotKit/CopilotKit/pull/8486) (per-framework quickstarts), [#8456](https://redirect.github.com/CopilotKit/CopilotKit/pull/8456) (Vue sub-agent delegation example), [#8309](https://redirect.github.com/CopilotKit/CopilotKit/pull/8309) (Python quickstart incl. security-hardening `authorization_scope_resolver` guidance, open since 11-10). These are self-coordinated but long-lived; risk of stack drift/merge conflicts grows with age (today's #8836 collision is a warning sign).
+- **Spring Aikido findings** ([#8838](https://redirect.github.com/CopilotKit/CopilotKit/pull/8838)) — dependency-based criticals cleared, but Spring findings remain open pending the framework migration in [#8840](https://redirect.github.com/CopilotKit/CopilotKit/pull/8840); that PR's merge is the unblocker.
 
 ---
 
-**Project health assessment:** Good. High throughput (24 items touched in 24h), same-day bug-to-fix-PR turnaround, and multiple external contributors. Risks: zero 👍 reactions and modest issue volume suggest engagement concentrated in a contributor core; the interdependent docs stack and the opaque 2.0.0 mega-PR are the main coordination risks heading into the next release cycle.
+**Health assessment:** 🟢 **Strong.** High merge throughput (10 PRs closed in 24h), security releases shipping on both 1.x and 2.0 tracks, and near-immediate fix responses to community bugs. Watch items: the unaddressed Angular production crash (#8825) and the aging 2.0/docs PR stacks.
 
 </details>
 
